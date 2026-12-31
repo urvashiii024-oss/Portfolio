@@ -109,6 +109,14 @@ const memories = [
   "/photos/mem-06.jpg",
 ];
 
+/* hand-drawn white + pink chalk loop traced around each photo */
+const chalkOutline = (
+  <svg className="chalk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M11 15 C 24 7, 76 6, 89 12 C 96 32, 95 68, 88 85 C 75 94, 27 95, 12 88 C 5 66, 6 34, 11 15 Z" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+    <path d="M14 18 C 26 11, 74 10, 85 15 C 91 33, 90 65, 84 81 C 72 88, 31 89, 17 83 C 10 63, 11 37, 14 18 Z" fill="none" stroke="#ff4fa3" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
+  </svg>
+);
+
 const EMAIL = "urvashiii024@gmail.com";
 
 const twinkles = Array.from({ length: 26 }, (_, i) => ({
@@ -330,22 +338,27 @@ export default function About() {
           {/* hero formal portrait — big taped print at centre stage */}
           <span className="cf-wrap cf-hero" data-drag>
             <img src="/photos/mem-07.jpg" alt="" draggable={false} />
+            {chalkOutline}
             <i className="tape tl" /><i className="tape tr" />
           </span>
           <span className="cf-wrap cf3" data-drag>
             <img src="/photos/cutout3.png" alt="" draggable={false} />
+            {chalkOutline}
             <i className="tape tl" />
           </span>
           <span className="cf-wrap cf4" data-drag>
             <img src="/photos/cutout4-v2.png" alt="" draggable={false} />
+            {chalkOutline}
             <i className="tape br" />
           </span>
           <span className="cf-wrap cf2" data-drag>
             <img src="/photos/cutout2.png" alt="" draggable={false} />
+            {chalkOutline}
             <i className="tape tr" />
           </span>
           <span className="cf-wrap cf1" data-drag>
             <img src="/photos/cutout1.png" alt="" draggable={false} />
+            {chalkOutline}
             <i className="tape tl" />
           </span>
           <svg className="ec-arrow" viewBox="0 0 24 24" fill="#2b1530" style={{ "--depth": 0.75 } as CSSProperties}><path d="M4 2 L4 19 L8.5 15.5 L11.5 21 L14 19.8 L11 14.5 L17 14 Z" /></svg>
@@ -385,6 +398,53 @@ export default function About() {
             <path d="M24 6 A 18 18 0 0 1 41 15" stroke="#ff4fa3" strokeWidth="3" fill="none" strokeLinecap="round" />
           </svg>
           <span className="ec-extra ec-x4 floaty" style={{ "--r": "-10deg", "--fd": "6s" } as CSSProperties}>{icons.flower}</span>
+
+          {/* vintage print clippings layered into the seams (behind photos) */}
+          <div className="ec-seam ec-news" aria-hidden="true">
+            <div className="news-mast">The City Gazette</div>
+            <div className="news-date">est. mmxxiv · ahmedabad</div>
+            <p className="news-body">
+              local student juggles deadlines, gallery shows and theatre<br />
+              rehearsals — sources say the coffee intake is "concerning"<br />
+              polaroid roll found developing behind the studio couch
+            </p>
+          </div>
+          <div className="ec-seam ec-check" aria-hidden="true">
+            <span className="ck-head">GUEST CHECK</span>
+            <span className="ck-sub">TABLE 07 · 2 GUESTS</span>
+            <span className="ck-lines"><i /><i /><i /><i /></span>
+            <span className="ck-total">TOTAL ★ 42.00</span>
+          </div>
+          <div className="ec-seam ec-bgtype" aria-hidden="true">✿ memory archive ✿</div>
+
+          {/* y2k digicam doodles tucked into the seams */}
+          <svg className="ec-extra ec-d1" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 20 m0 -3 a3 3 0 1 1 -3 3 a6 6 0 1 1 6 -6 a10 10 0 1 1 -10 10 a14 14 0 1 1 14 -14" stroke="#ff4fa3" strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
+          <svg className="ec-extra ec-d2" viewBox="0 0 48 24" fill="none" aria-hidden="true">
+            <g stroke="#0e7490" strokeWidth="2.6" strokeLinecap="round">
+              <path d="M7 5l9 14M16 5l-9 14" /><path d="M24 5l9 14M33 5l-9 14" />
+              <path d="M14 20l8 5M22 20l-8 5" opacity="0.9" />
+            </g>
+          </svg>
+          <svg className="ec-extra ec-d3" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#ffd23f" stroke="#2b1530" strokeWidth="1.6" strokeLinejoin="round" />
+          </svg>
+          <svg className="ec-extra ec-d4" viewBox="0 0 96 36" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="93" height="33" rx="5" fill="#2b1530" stroke="#ff4fa3" strokeWidth="1.5" />
+            <text x="9" y="14" fontFamily="var(--font-plex-mono), monospace" fontSize="8" letterSpacing="1.5" fill="#ff9ecb">CANON IXY</text>
+            <text x="9" y="28" fontFamily="var(--font-plex-mono), monospace" fontSize="9" fill="#f7f7f8">▶ 98 10 24 ▸ REC</text>
+          </svg>
+          <svg className="ec-extra ec-d5" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3 L24.2 15.4 L37 15.6 L27 23.4 L31 36 L20 28.4 L9 36 L13 23.4 L3 15.6 L15.8 15.4 Z" fill="#ffd23f" stroke="#2b1530" strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="20" cy="20.5" r="4.2" fill="#fffdf2" opacity="0.85" />
+          </svg>
+          <svg className="ec-extra ec-d6" viewBox="0 0 46 34" fill="none" aria-hidden="true">
+            <path d="M21 17 C 9 3, 2 7, 6 15 C 9 21, 16 19, 21 17 Z" fill="#ff8fc7" stroke="#2b1530" strokeWidth="1.6" strokeLinejoin="round" />
+            <path d="M25 17 C 37 3, 44 7, 40 15 C 37 21, 30 19, 25 17 Z" fill="#c9a7f5" stroke="#2b1530" strokeWidth="1.6" strokeLinejoin="round" />
+            <path d="M21.5 15.5 L24.5 15.5 L23.5 29 L22.5 29 Z" fill="#2b1530" />
+            <path d="M19 9 q-4 -6 -8 -7 M27 9 q4 -6 8 -7" stroke="#2b1530" strokeWidth="1.4" strokeLinecap="round" />
+          </svg>
         </motion.div>
 
         {/* memory roll — polaroid prints from the archives */}

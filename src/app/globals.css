@@ -175,6 +175,8 @@ body {
 .cf-field {
   position: relative;
   height: clamp(430px, 50vw, 540px);
+  max-width: 56rem;
+  margin-inline: auto;
 }
 /* faint graph-paper texture so the empty margins read as a notebook page */
 .cf-field::before {
@@ -279,6 +281,51 @@ body {
 .ec-x3 { width: 48px; left: 27%; top: 27%; transform: rotate(12deg); }
 .ec-x4 { width: 40px; height: 40px; left: 9%; bottom: 13%; transform: rotate(-12deg); }
 .ec-x4 svg { width: 100%; height: auto; display: block; }
+
+/* hand-drawn chalk loop traced around each photo (lives inside .cf-wrap) */
+.chalk {
+  position: absolute; inset: -7% -5%; width: 110%; height: 114%;
+  z-index: -1; pointer-events: none;
+}
+
+/* vintage print clippings — layered into the seams behind the photos */
+.ec-seam { position: absolute; z-index: 0; pointer-events: none; }
+.ec-news {
+  left: 25%; top: 21%; width: 170px; transform: rotate(-5deg);
+  background: #ece1c6; padding: 9px 11px 10px;
+  box-shadow: 0 8px 18px rgba(20,10,25,.3);
+  font-family: Georgia, 'Times New Roman', serif; color: #3a2c20;
+}
+.news-mast { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border-bottom: 2.5px solid #3a2c20; padding-bottom: 4px; }
+.news-date { font-size: 8.5px; letter-spacing: .18em; text-transform: uppercase; margin: 4px 0 6px; opacity: .75; }
+.news-body { font-size: 8px; line-height: 1.55; margin: 0; columns: 2; column-gap: 8px; opacity: .85; text-align: justify; }
+.ec-check {
+  right: 30%; top: 37%; width: 106px; transform: rotate(4deg);
+  background: #fffdf4; padding: 9px 10px 12px;
+  font-family: var(--font-plex-mono), monospace; color: #2b1530;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 95% 100%, 90% calc(100% - 7px), 85% 100%, 80% calc(100% - 7px), 75% 100%, 70% calc(100% - 7px), 65% 100%, 60% calc(100% - 7px), 55% 100%, 50% calc(100% - 7px), 45% 100%, 40% calc(100% - 7px), 35% 100%, 30% calc(100% - 7px), 25% 100%, 20% calc(100% - 7px), 15% 100%, 10% calc(100% - 7px), 5% 100%, 0 calc(100% - 7px));
+  filter: drop-shadow(0 8px 14px rgba(20,10,25,.3));
+  display: flex; flex-direction: column; gap: 3px;
+}
+.ck-head { font-size: 10px; font-weight: 700; letter-spacing: .2em; }
+.ck-sub { font-size: 7.5px; opacity: .7; letter-spacing: .08em; }
+.ck-lines { display: flex; flex-direction: column; gap: 4px; margin: 5px 0; }
+.ck-lines i { height: 1px; background: repeating-linear-gradient(90deg, #2b1530 0 3px, transparent 3px 6px); opacity: .5; }
+.ck-total { font-size: 9px; font-weight: 700; text-align: right; }
+.ec-bgtype {
+  left: 30%; bottom: 1%; transform: rotate(-4deg); white-space: nowrap;
+  font-family: var(--font-plex-mono), monospace; font-size: 30px; letter-spacing: .35em;
+  color: transparent; -webkit-text-stroke: 1px rgba(255,79,163,.4);
+}
+.dark .ec-bgtype { -webkit-text-stroke: 1px rgba(255,158,203,.35); }
+
+/* y2k digicam doodles tucked into the seams */
+.ec-d1 { width: 38px; left: 36%; top: 20%; }
+.ec-d2 { width: 52px; right: 27%; top: 12%; }
+.ec-d3 { width: 26px; right: 23%; bottom: 19%; }
+.ec-d4 { width: 96px; left: 28%; bottom: 12%; }
+.ec-d5 { width: 44px; right: 26%; top: 40%; filter: drop-shadow(0 0 7px rgba(255,79,163,.75)); }
+.ec-d6 { width: 46px; left: 29%; top: 59%; }
 .ec-word small { display: block; font-size: .62em; opacity: .75; }
 .ec-w-pink { color: #d61f7f; } .ec-w-teal { color: #0e7490; }
 .ec-w-green { color: #15803d; }
@@ -306,6 +353,7 @@ body {
 .mem-roll {
   display: flex; flex-wrap: wrap; justify-content: center;
   gap: 16px 18px; padding: 6px 4px 8px;
+  max-width: 56rem; margin: -16px auto 0;
 }
 .mem-ph {
   position: relative; margin: 0;
@@ -361,7 +409,7 @@ body {
     width: 78%; margin: 0 auto 6px; height: auto;
     transform: rotate(-2deg); z-index: auto;
   }
-  .ec-extra { display: none; }
+  .ec-extra, .ec-seam { display: none; }
   .cf1 { transform: rotate(-3deg) translateY(12px); }
   .cf2 { transform: rotate(3deg) translateY(-10px) scale(1.12); }
   .cf3 { transform: rotate(2deg); }
