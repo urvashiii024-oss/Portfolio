@@ -434,7 +434,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.55, delay: i * 0.05, ease }}
-                className="group rounded-2xl border border-line bg-card p-6 transition-transform duration-300 hover:-translate-y-1"
+                className="scroll-tilt group rounded-2xl border border-line bg-card p-6 transition-transform duration-300 hover:-translate-y-1"
               >
                 <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-bubble">
                   {String(i + 1).padStart(2, "0")} — hobby
@@ -521,7 +521,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.55, delay: i * 0.07, ease }}
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-card px-6 py-5 transition-transform duration-300 hover:-translate-y-1"
+                className="scroll-tilt group flex items-center justify-between gap-4 rounded-2xl border border-line bg-card px-6 py-5 transition-transform duration-300 hover:-translate-y-1"
               >
                 <span className="min-w-0">
                   <span className="block font-mono text-[9px] tracking-[0.24em] uppercase text-bubble">

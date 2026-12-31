@@ -19,7 +19,7 @@ const GLYPHS = "!<>-_/[]{}=+*^?#·—";
 function Thumb({ project, className }: { project: Project; className?: string }) {
   return (
     <span
-      className={`scroll-tilt pointer-events-none relative block overflow-hidden rounded-lg border border-line ${className ?? ""}`}
+      className={`pointer-events-none relative block overflow-hidden rounded-lg border border-line ${className ?? ""}`}
     >
       <ProjectArt project={project} className="absolute inset-0 h-full w-full" />
       {project.file ? (
@@ -146,7 +146,7 @@ function Row({
           setHovered(false);
           onHover(null);
         }}
-        className="prow group relative grid w-full grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 px-3 py-6 text-left transition-colors duration-300 sm:px-5 md:grid-cols-[88px_1fr_190px_auto] md:gap-x-6 md:px-8 md:py-8"
+        className="prow scroll-tilt group relative grid w-full grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 px-3 py-6 text-left transition-colors duration-300 sm:px-5 md:grid-cols-[88px_1fr_190px_auto] md:gap-x-6 md:px-8 md:py-8"
         style={vars}
       >
         {/* index tile */}
