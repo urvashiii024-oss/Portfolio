@@ -164,6 +164,19 @@ export default function GlassHero() {
           initial="hidden"
           animate="show"
           custom={6}
+          className="mt-6"
+        >
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card/70 px-4 py-1.5 font-mono text-[10px] tracking-[0.22em] uppercase text-muted backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-bubble pulse-dot" />
+            open for roles • ahmedabad, in
+          </span>
+        </motion.div>
+
+        <motion.div
+          variants={reveal}
+          initial="hidden"
+          animate="show"
+          custom={7}
           className="mt-10 flex flex-wrap items-center gap-4"
         >
           <a

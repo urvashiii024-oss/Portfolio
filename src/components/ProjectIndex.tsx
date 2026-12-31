@@ -11,6 +11,7 @@ import type { CSSProperties } from "react";
 import { projectsByCategory, type Project } from "@/lib/projects";
 import ProjectArt from "./ProjectArt";
 import CaseFile from "./CaseFile";
+import { ViewfinderCorners } from "./Viewfinder";
 
 const GLYPHS = "!<>-_/[]{}=+*^?#·—";
 
@@ -52,6 +53,7 @@ function Thumb({ project, className }: { project: Project; className?: string })
       <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-full bg-ink/85 px-2 py-0.5 font-mono text-[8px] tracking-[0.18em] uppercase text-white">
         open ↗
       </span>
+      <ViewfinderCorners />
     </span>
   );
 }

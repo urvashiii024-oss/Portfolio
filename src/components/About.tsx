@@ -2,8 +2,9 @@
 
 import { useCallback, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { projects } from "@/lib/projects";
+import { ViewfinderCorners } from "./Viewfinder";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -128,6 +129,46 @@ export default function About() {
   const [brokenClips, setBrokenClips] = useState<Record<number, boolean>>({});
   const [playingClips, setPlayingClips] = useState<Record<number, boolean>>({});
   const [copied, setCopied] = useState(false);
+  const glowRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ el: HTMLElement; sx: number; sy: number; bx: number; by: number } | null>(null);
+
+  /* cursor spotlight — soft pink glow trailing the pointer over the grid */
+  const onGlowMove = (e: ReactPointerEvent<HTMLElement>) => {
+    const el = glowRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+
+  /* draggable collage stickers — desktop pointers only, touch stays locked */
+  const onDragDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") return;
+    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-drag]");
+    if (!el) return;
+    e.preventDefault();
+    const bx = parseFloat(el.dataset.tx ?? "") || 0;
+    const by = parseFloat(el.dataset.ty ?? "") || 0;
+    drag.current = { el, sx: e.clientX, sy: e.clientY, bx, by };
+    el.setPointerCapture(e.pointerId);
+    el.style.zIndex = "40";
+  };
+  const onDragMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = d.bx + e.clientX - d.sx;
+    const dy = d.by + e.clientY - d.sy;
+    d.el.style.translate = `${dx}px ${dy}px`;
+    d.el.dataset.tx = String(dx);
+    d.el.dataset.ty = String(dy);
+  };
+  const onDragEnd = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    drag.current = null;
+    try { d.el.releasePointerCapture(e.pointerId); } catch { /* already released */ }
+    d.el.style.zIndex = "";
+  };
 
   const copyEmail = useCallback(async () => {
     try {
@@ -161,7 +202,7 @@ export default function About() {
   }, []);
 
   return (
-    <main ref={hostRef} onClick={onClick} className="bg-grid relative overflow-hidden pt-24 md:pt-28">
+    <main ref={hostRef} onClick={onClick} onPointerMove={onGlowMove} className="bg-grid relative overflow-hidden pt-24 md:pt-28">
       {/* twinkling starfield */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {twinkles.map((t, i) => (
@@ -179,6 +220,17 @@ export default function About() {
           </span>
         ))}
       </div>
+
+      {/* cursor spotlight — desktop only */}
+      <div
+        ref={glowRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden md:block"
+        style={{
+          background:
+            "radial-gradient(560px circle at var(--mx, 50%) var(--my, 35%), rgba(255,79,163,0.09), transparent 65%)",
+        }}
+      />
 
       {/* hero */}
       <section className="relative mx-auto max-w-[1600px] px-5 pb-16 md:px-[6%] md:pb-24">
@@ -234,25 +286,29 @@ export default function About() {
           transition={{ duration: 1, delay: 0.7 }}
           className="cf-field pointer-events-none mt-14"
           aria-hidden="true"
+          onPointerDown={onDragDown}
+          onPointerMove={onDragMove}
+          onPointerUp={onDragEnd}
+          onPointerCancel={onDragEnd}
         >
-          <div className="ec-graffiti">ME!!!</div>
+          <div className="ec-graffiti" data-drag>ME!!!</div>
           <span className="ec-spark floaty" style={{ left: "7%", top: "9%", "--r": "-10deg", "--fd": "5s" } as CSSProperties}>✦</span>
           <span className="ec-spark s2 floaty" style={{ left: "20%", top: "4%", "--r": "14deg", "--fd": "6.5s" } as CSSProperties}>✧</span>
           <span className="ec-spark s3 floaty" style={{ right: "30%", top: "5%", "--r": "-8deg", "--fd": "4.5s" } as CSSProperties}>✦</span>
           <span className="ec-spark s4 floaty" style={{ right: "8%", top: "38%", "--r": "10deg", "--fd": "5.8s" } as CSSProperties}>✧</span>
           <span className="ec-spark floaty" style={{ left: "34%", bottom: "4%", "--r": "6deg", "--fd": "6s" } as CSSProperties}>✦</span>
           <span className="ec-spark s3 floaty" style={{ left: "2%", top: "55%", "--r": "-14deg", "--fd": "5.2s" } as CSSProperties}>✧</span>
-          <img className="cf-cut cf3" src="/photos/cutout3.png" alt="" />
-          <img className="cf-cut cf4" src="/photos/cutout4-v2.png" alt="" />
-          <img className="cf-cut cf2" src="/photos/cutout2.png" alt="" />
-          <img className="cf-cut cf1" src="/photos/cutout1.png" alt="" />
+          <img className="cf-cut cf3" src="/photos/cutout3.png" alt="" draggable={false} data-drag />
+          <img className="cf-cut cf4" src="/photos/cutout4-v2.png" alt="" draggable={false} data-drag />
+          <img className="cf-cut cf2" src="/photos/cutout2.png" alt="" draggable={false} data-drag />
+          <img className="cf-cut cf1" src="/photos/cutout1.png" alt="" draggable={false} data-drag />
           <svg className="ec-arrow" viewBox="0 0 24 24" fill="#2b1530"><path d="M4 2 L4 19 L8.5 15.5 L11.5 21 L14 19.8 L11 14.5 L17 14 Z" /></svg>
-          <div className="ec-note ec-n1">this one!! ↴</div>
-          <div className="ec-note ec-n2">iconic.</div>
-          <div className="ec-scrib">urvashi ✿ est. mmxxiv</div>
-          <div className="ec-word ec-w-pink ec-wo">professional<br />overthinker</div>
-          <div className="ec-word ec-w-teal ec-wc">camera roll menace</div>
-          <div className="ec-word ec-w-green ec-wd">deadline<br />survivor</div>
+          <div className="ec-note ec-n1" data-drag>this one!! ↴</div>
+          <div className="ec-note ec-n2" data-drag>iconic.</div>
+          <div className="ec-scrib" data-drag>urvashi ✿ est. mmxxiv</div>
+          <div className="ec-word ec-w-pink ec-wo" data-drag>professional<br />overthinker</div>
+          <div className="ec-word ec-w-teal ec-wc" data-drag>camera roll menace</div>
+          <div className="ec-word ec-w-green ec-wd" data-drag>deadline<br />survivor</div>
         </motion.div>
       </section>
 
@@ -375,7 +431,7 @@ export default function About() {
           <div className="grid gap-4 sm:grid-cols-3">
             {clips.map((c, i) => (
               <figure key={c.src}>
-                <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] dark:from-[#2a1a12] dark:to-[#241422]">
+                <div className="group relative aspect-video overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] dark:from-[#2a1a12] dark:to-[#241422]">
                   <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[10px] leading-relaxed tracking-[0.2em] uppercase text-muted/60">
                     drop your clip<br />→ /videos/clip{i + 1}.mp4
                   </div>
@@ -399,6 +455,7 @@ export default function About() {
                       </span>
                     </span>
                   )}
+                  <ViewfinderCorners />
                 </div>
                 <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] uppercase text-muted">
                   {c.cap}
