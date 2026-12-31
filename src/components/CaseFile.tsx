@@ -82,9 +82,9 @@ export default function CaseFile({
                 </p>
 
                 {project.videos && project.videos.length > 1 && (
-                  <div className="mt-6 grid grid-cols-3 gap-2">
+                  <div className="mt-6 flex gap-3 overflow-x-auto pb-2">
                     {project.videos.map((v, vi) => (
-                      <figure key={v}>
+                      <figure key={v} className="w-32 shrink-0">
                         <video
                           src={v}
                           controls
@@ -145,15 +145,15 @@ export default function CaseFile({
               </div>
 
               {/* preview — real PDF, film, or generative art */}
-              <div className="min-w-0">
+              <div className="order-first min-w-0 md:order-none">
                 {project.file ? (
                   <iframe
                     src={pdfView(project.file)}
                     title={`${project.title} preview`}
-                    className="h-[62vh] w-full rounded-xl border border-line bg-white"
+                    className="h-[46vh] w-full rounded-xl border border-line bg-white md:h-[62vh]"
                   />
                 ) : project.audio ? (
-                  <div className="flex h-[62vh] flex-col items-center justify-center gap-6 rounded-xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] p-8 text-center dark:from-[#2a1a12] dark:to-[#1c1210]">
+                  <div className="flex h-[46vh] flex-col items-center justify-center gap-6 rounded-xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] p-8 text-center dark:from-[#2a1a12] dark:to-[#1c1210] md:h-[62vh]">
                     <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-muted">
                       now playing · radio spot
                     </p>
@@ -173,7 +173,7 @@ export default function CaseFile({
                     controls
                     playsInline
                     preload="metadata"
-                    className="h-[62vh] w-full rounded-xl border border-line bg-black object-contain"
+                    className="h-[46vh] w-full rounded-xl border border-line bg-black object-contain md:h-[62vh]"
                   />
                 ) : (
                   <div className="overflow-hidden rounded-xl border border-line">
