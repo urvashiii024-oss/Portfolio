@@ -95,9 +95,9 @@ const hobbies = [
 ];
 
 const clips = [
-  { src: "/videos/clip1.mp4", cap: "clip 01 — wherever i was" },
-  { src: "/videos/clip2.mp4", cap: "clip 02 — things i record" },
-  { src: "/videos/clip3.mp4", cap: "clip 03 — styling session" },
+  { src: "/videos/clip1.mp4", poster: "/videos/posters/clip1.jpg", cap: "clip 01 — wherever i was" },
+  { src: "/videos/clip2.mp4", poster: "/videos/posters/clip2.jpg", cap: "clip 02 — things i record" },
+  { src: "/videos/clip3.mp4", poster: "/videos/posters/clip3.jpg", cap: "clip 03 — styling session" },
 ];
 
 const EMAIL = "urvashiii024@gmail.com";
@@ -126,6 +126,7 @@ const skills = [
 export default function About() {
   const hostRef = useRef<HTMLElement>(null);
   const [brokenClips, setBrokenClips] = useState<Record<number, boolean>>({});
+  const [playingClips, setPlayingClips] = useState<Record<number, boolean>>({});
   const [copied, setCopied] = useState(false);
 
   const copyEmail = useCallback(async () => {
@@ -375,25 +376,35 @@ export default function About() {
             {clips.map((c, i) => (
               <figure key={c.src}>
                 <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] dark:from-[#2a1a12] dark:to-[#241422]">
+                  <img
+                    src={c.poster}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-[0.75]"
+                  />
                   <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[10px] leading-relaxed tracking-[0.2em] uppercase text-muted/60">
                     drop your clip<br />→ /videos/clip{i + 1}.mp4
                   </div>
                   <video
                     src={c.src}
-                    poster={c.src.replace("/videos/", "/videos/posters/").replace(/\.[^.]+$/, ".jpg")}
-                    controls
+                    poster={c.poster}
+                    controls={playingClips[i] ?? false}
                     playsInline
                     preload="metadata"
+                    onPlay={() => setPlayingClips((p) => ({ ...p, [i]: true }))}
+                    onPause={() => setPlayingClips((p) => ({ ...p, [i]: false }))}
                     onError={() => setBrokenClips((b) => ({ ...b, [i]: true }))}
-                    className={`absolute inset-0 h-full w-full object-cover ${brokenClips[i] ? "hidden" : ""}`}
+                    className={`absolute inset-0 h-full w-full object-contain ${brokenClips[i] ? "hidden" : ""}`}
                   />
-                  <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-md backdrop-blur-sm">
-                      <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4 fill-[#2b1530]" aria-hidden="true">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
+                  {!(playingClips[i]) && (
+                    <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-md backdrop-blur-sm">
+                        <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4 fill-[#2b1530]" aria-hidden="true">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
                     </span>
-                  </span>
+                  )}
                 </div>
                 <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] uppercase text-muted">
                   {c.cap}
