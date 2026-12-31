@@ -2,34 +2,68 @@
 
 import { useEffect } from "react";
 
-const MAX_UNDERCURVE = 1.4;
+const MAX_TILT = 10;
+const MAX_DEPTH = 90;
+const MIN_SCALE = 0.95;
+const PERSPECTIVE = 1200;
 const PARALLAX = 0.025;
-const EASE = 0.08;
+const RESCAN_MS = 500;
+
+type Card = { el: HTMLElement; mid: number };
 
 export default function ScrollFX() {
   useEffect(() => {
     const root = document.documentElement.style;
-    let lastY = window.scrollY;
-    let lastT = performance.now();
-    let curve = 0;
+    let cards: Card[] = [];
+    let lastPick = 0;
+    let lastY = -1;
     let raf = 0;
 
-    const tick = (t: number) => {
+    const pick = () => {
       const y = window.scrollY;
-      const dt = Math.min(Math.max(t - lastT, 1), 100);
-      const v = ((y - lastY) / dt) * 16.7;
-      lastY = y;
-      lastT = t;
+      cards = Array.from(
+        document.querySelectorAll<HTMLElement>(".scroll-tilt")
+      )
+        .filter((el) => el.isConnected)
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return { el, mid: r.top + r.height / 2 + y };
+        });
+      lastPick = performance.now();
+    };
+    pick();
 
-      curve +=
-        (Math.max(-MAX_UNDERCURVE, Math.min(MAX_UNDERCURVE, v * 0.5)) - curve) *
-        EASE;
-      root.setProperty("--uv", `${curve.toFixed(3)}deg`);
+    const tick = () => {
+      const y = window.scrollY;
+      const vh = window.innerHeight;
       root.setProperty("--p", `${(y * PARALLAX).toFixed(1)}px`);
+
+      if (performance.now() - lastPick > RESCAN_MS) pick();
+
+      if (y !== lastY) {
+        lastY = y;
+        const cy = y + vh / 2;
+        const half = vh / 2;
+        for (const c of cards) {
+          if (!c.el.isConnected) continue;
+          const d = Math.max(-1, Math.min(1, (c.mid - cy) / half));
+          const ad = Math.abs(d);
+          c.el.style.transform =
+            `perspective(${PERSPECTIVE}px) rotateX(${(-d * MAX_TILT).toFixed(2)}deg)` +
+            ` translateZ(${(-ad * MAX_DEPTH).toFixed(1)}px)` +
+            ` scale(${(1 - ad * (1 - MIN_SCALE)).toFixed(4)})`;
+        }
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+
+    const onResize = () => pick();
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   return null;

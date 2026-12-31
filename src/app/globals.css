@@ -302,10 +302,9 @@ body {
   .parallax { translate: none; }
 }
 
-/* subtle under-curve on media cards — driven by ScrollFX via --uv */
+/* 3D drum curve on media cards — transform written per-frame by ScrollFX */
 .scroll-tilt {
-  transform: perspective(1200px) rotateX(var(--uv, 0deg));
-  transform-origin: 50% 62%;
+  transform-origin: 50% 50%;
   will-change: transform;
 }
 .parallax {
