@@ -114,6 +114,10 @@ body {
   0%, 55% { transform: translateX(-135%); }
   82%, 100% { transform: translateX(135%); }
 }
+@keyframes field-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
 
 @keyframes marquee {
   from { transform: translateX(0); }
@@ -176,7 +180,7 @@ body {
 .casefile .case-tag { border-color: color-mix(in srgb, var(--acc) 45%, transparent); color: var(--acc); }
 
 @media (prefers-reduced-motion: reduce) {
-  .floaty, .marquee-track, .spin-slow, .pulse-dot, .ec-graffiti, .cf-wrap::after, .mem-ph::after { animation: none !important; }
+  .floaty, .marquee-track, .spin-slow, .pulse-dot, .ec-graffiti, .cf-wrap::after, .mem-ph::after, .cf-field::after { animation: none !important; }
 }
 
 /* ---------- about page — transparent cutout collage ---------- */
@@ -222,6 +226,15 @@ body {
     linear-gradient(rgba(247,247,248,.07) 1px, transparent 1px),
     linear-gradient(90deg, rgba(247,247,248,.07) 1px, transparent 1px);
 }
+/* ambient purple-pink glow breathing in the collage corners */
+.cf-field::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 32% 42% at 7% 18%, rgba(196,150,255,.15), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 93% 82%, rgba(255,143,199,.13), transparent 70%);
+  animation: field-breathe 9s ease-in-out infinite;
+  pointer-events: none;
+}
 /* scattered y2k sparkles in the margins */
 .ec-spark {
   position: absolute; z-index: 1; line-height: 1;
@@ -246,12 +259,12 @@ body {
 }
 .cf-wrap > img { display: block; height: 100%; width: auto; }
 
-/* golden shine sweep across every photo — subtle celebrity flash, staggered per print */
+/* soft purple shimmer drifting across every photo — slow and effortless, staggered per print */
 .cf-wrap::after {
   content: ""; position: absolute; inset: -12%; z-index: 4;
-  background: linear-gradient(115deg, transparent 44%, rgba(255,240,190,.55) 50%, transparent 56%);
+  background: linear-gradient(115deg, transparent 32%, rgba(196,150,255,.26) 46%, rgba(255,159,214,.18) 54%, transparent 72%);
   transform: translateX(-135%);
-  animation: photo-glint 6.5s ease-in-out infinite;
+  animation: photo-glint 9s ease-in-out infinite;
   pointer-events: none;
 }
 .cf-hero::after { animation-delay: 0.7s; }
@@ -331,14 +344,14 @@ body {
   display: block; text-align: center;
   font-family: var(--font-marker), cursive;
   font-size: clamp(58px, 7.5vw, 100px);
-  background: linear-gradient(100deg, #ff4fa3 0%, #ffd23f 25%, #ff4fa3 50%, #ffd23f 75%, #ff4fa3 100%);
+  background: linear-gradient(100deg, #ff4fa3 0%, #c9a7f5 25%, #ff4fa3 50%, #c9a7f5 75%, #ff4fa3 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text; background-clip: text;
   color: transparent; -webkit-text-fill-color: transparent;
   text-shadow: 5px 5px 0 #c9a7f5, 10px 10px 0 rgba(43,21,48,.9);
   white-space: nowrap; user-select: none;
   transform: rotate(-6deg); margin: 0 auto 20px;
-  animation: graffiti-shine 4.5s linear infinite;
+  animation: graffiti-shine 6.5s ease-in-out infinite;
 }
 /* zine ephemera layer — only the corner accents remain */
 .ec-extra { position: absolute; z-index: 3; pointer-events: none; }
