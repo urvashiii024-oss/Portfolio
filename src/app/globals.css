@@ -281,22 +281,13 @@ body {
   font-size: clamp(58px, 7.5vw, 100px); color: #ff4fa3;
   text-shadow: 5px 5px 0 #c9a7f5, 10px 10px 0 rgba(43,21,48,.9);
   white-space: nowrap; user-select: none;
-  transform: rotate(-6deg); margin: 0 auto 10px;
+  transform: rotate(-6deg); margin: 0 auto 20px;
 }
 /* zine ephemera layer — only the corner accents remain */
 .ec-extra { position: absolute; z-index: 3; pointer-events: none; }
 
 /* vintage print clippings — corner accents */
 .ec-seam { position: absolute; z-index: 0; pointer-events: none; }
-.ec-news {
-  width: 170px;
-  background: #ece1c6; padding: 9px 11px 10px;
-  box-shadow: 0 8px 18px rgba(20,10,25,.3);
-  font-family: Georgia, 'Times New Roman', serif; color: #3a2c20;
-}
-.news-mast { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border-bottom: 2.5px solid #3a2c20; padding-bottom: 4px; }
-.news-date { font-size: 8.5px; letter-spacing: .18em; text-transform: uppercase; margin: 4px 0 6px; opacity: .75; }
-.news-body { font-size: 8px; line-height: 1.55; margin: 0; columns: 2; column-gap: 8px; opacity: .85; text-align: justify; }
 .ec-check {
   width: 106px;
   background: #fffdf4; padding: 9px 10px 12px;
@@ -316,14 +307,21 @@ body {
 
 /* corner zine accents — pinned to the frame edges, tucked on photo corners */
 .zc-canon { top: 4px; right: 1.2%; width: 88px; z-index: 4; transform: rotate(5deg); }
-.zc-news {
-  left: 0.5%; bottom: 0.5%; width: 158px; z-index: 4;
-  transform: rotate(-6deg);
-}
 .zc-check {
   right: 0.5%; bottom: 1.5%; width: 96px; z-index: 4;
   transform: rotate(5deg);
 }
+.zc-iconic {
+  position: absolute; top: 8px; left: 1.2%; z-index: 4;
+  font-family: var(--font-marker), cursive; font-size: clamp(20px, 2.6vw, 30px);
+  color: #0e7490; background: #fffdf2; padding: 4px 12px 5px;
+  border-radius: 3px; box-shadow: 0 4px 0 rgba(20,10,25,.15);
+  transform: rotate(-6deg); pointer-events: none; white-space: nowrap;
+}
+.zc-star { position: absolute; z-index: 4; pointer-events: none; height: auto; display: block; filter: drop-shadow(0 0 6px rgba(255,79,163,.55)); }
+.zs1 { top: 10px; left: 14%; width: 36px; transform: rotate(12deg); }
+.zs2 { bottom: 2%; left: 5%; width: 32px; transform: rotate(-10deg); }
+.zs3 { bottom: 4%; left: 13%; width: 26px; transform: rotate(8deg); }
 
 /* dark mode */
 .dark .ec-graffiti { text-shadow: 5px 5px 0 #c9a7f5, 10px 10px 0 rgba(0,0,0,.65); }
@@ -382,8 +380,12 @@ body {
   .card-tag { font-size: 10px; padding: 2px 7px 3px; bottom: -9px; }
   .ec-graffiti { font-size: 44px; margin-bottom: 4px; }
   .zc-canon { width: 62px; top: 0; right: 0; }
-  .zc-news { width: 118px; left: 0; bottom: 0; }
   .zc-check { width: 74px; right: 0; bottom: 0; }
+  .zc-iconic { font-size: 19px; top: 0; left: 0; padding: 3px 9px 4px; }
+  .zc-star { position: absolute; }
+  .zs1 { top: auto; bottom: 5%; left: 22%; width: 28px; }
+  .zs2 { bottom: 1%; left: 3%; width: 26px; }
+  .zs3 { bottom: 3.5%; left: 11%; width: 22px; }
   /* memory roll — compact 3 + 2 cluster on phones */
   .mem-roll { grid-template-columns: repeat(6, 1fr); gap: 10px; }
   .mem-ph { grid-column: span 2; }

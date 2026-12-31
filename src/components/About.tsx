@@ -300,21 +300,27 @@ export default function About() {
             <text x="9" y="14" fontFamily="var(--font-plex-mono), monospace" fontSize="8" letterSpacing="1.5" fill="#ff9ecb">CANON IXY</text>
             <text x="9" y="28" fontFamily="var(--font-plex-mono), monospace" fontSize="9" fill="#f7f7f8">▶ 98 10 24 ▸ REC</text>
           </svg>
-          <div className="ec-seam ec-news zc-news" aria-hidden="true">
-            <div className="news-mast">The City Gazette</div>
-            <div className="news-date">est. mmxxiv · ahmedabad</div>
-            <p className="news-body">
-              local student juggles deadlines, gallery shows and theatre<br />
-              rehearsals — sources say the coffee intake is "concerning"<br />
-              polaroid roll found developing behind the studio couch
-            </p>
-          </div>
           <div className="ec-seam ec-check zc-check" aria-hidden="true">
             <span className="ck-head">GUEST CHECK</span>
             <span className="ck-sub">TABLE 07 · 2 GUESTS</span>
             <span className="ck-lines"><i /><i /><i /><i /></span>
             <span className="ck-total">TOTAL ★ 42.00</span>
           </div>
+
+          {/* curated y2k accents — iconic note + glossy stars in the empty corners */}
+          <div className="zc-iconic">iconic.</div>
+          <svg className="zc-star zs1" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3 L24.2 15.4 L37 15.6 L27 23.4 L31 36 L20 28.4 L9 36 L13 23.4 L3 15.6 L15.8 15.4 Z" fill="#ffd23f" stroke="#2b1530" strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="20" cy="20.5" r="4.2" fill="#fffdf2" opacity="0.85" />
+          </svg>
+          <svg className="zc-star zs2" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3 L24.2 15.4 L37 15.6 L27 23.4 L31 36 L20 28.4 L9 36 L13 23.4 L3 15.6 L15.8 15.4 Z" fill="#ff8fc7" stroke="#2b1530" strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="20" cy="20.5" r="4.2" fill="#fffdf2" opacity="0.85" />
+          </svg>
+          <svg className="zc-star zs3" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3 L24.2 15.4 L37 15.6 L27 23.4 L31 36 L20 28.4 L9 36 L13 23.4 L3 15.6 L15.8 15.4 Z" fill="#c9a7f5" stroke="#2b1530" strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="20" cy="20.5" r="4.2" fill="#fffdf2" opacity="0.85" />
+          </svg>
 
           {/* tight editorial spread — hero polaroid centre, cutouts flanking */}
           <div className="cf-grid">
