@@ -93,7 +93,7 @@ export default function Hud() {
           Urvashi<span className="text-muted">®</span>
         </a>
 
-        <nav className="hidden items-center gap-5 font-mono text-[10px] tracking-[0.22em] uppercase sm:flex">
+        <nav className="flex items-center gap-4 font-mono text-[10px] tracking-[0.18em] uppercase sm:gap-5">
           <a
             href="/"
             className={
