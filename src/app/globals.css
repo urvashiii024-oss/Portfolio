@@ -211,18 +211,6 @@ body {
 /* portrait cutouts (3:4) */
 .cf2 { height: 320px; right: 13%; top: 0.5%; transform: rotate(3deg); z-index: 2; }
 .cf4 { height: 205px; right: 7%; bottom: 7%; transform: rotate(4deg); z-index: 1; }
-@media (max-width: 700px) {
-  .cf-field { height: 600px; }
-  .cf1 { height: 160px; }
-  .cf2 { height: 210px; right: 3%; }
-  .cf3 { height: 150px; left: 0; }
-  .cf4 { height: 155px; right: 26%; }
-  .ec-graffiti { font-size: 52px; top: 8%; }
-  .ec-word { font-size: 14px; }
-  .ec-n1 { font-size: 19px; } .ec-n2 { font-size: 17px; }
-  .ec-scrib { font-size: 20px; right: 5%; }
-  .ec-arrow { width: 32px; height: 32px; }
-}
 .ec-graffiti {
   position: absolute; left: 50%; top: 16%;
   transform: translate(-50%,-50%) rotate(-6deg);
@@ -252,6 +240,10 @@ body {
 .ec-word small { display: block; font-size: .62em; opacity: .75; }
 .ec-w-pink { color: #d61f7f; } .ec-w-teal { color: #0e7490; }
 .ec-w-green { color: #15803d; }
+/* margin notes anchored to photo edges */
+.ec-wo { left: 4%; top: 52%; transform: rotate(-6deg); }
+.ec-wc { right: 3%; bottom: 1%; transform: rotate(-3deg); font-size: clamp(15px,1.8vw,22px); }
+.ec-wd { left: 1.5%; bottom: 3%; transform: rotate(3deg); }
 .ec-arrow { position: absolute; top: 24%; left: 30%; width: 44px; height: 44px; z-index: 5; transform: rotate(-15deg); }
 .ec-scrib {
   position: absolute; bottom: 26px; right: 26%; z-index: 4;
@@ -267,3 +259,27 @@ body {
 .dark .ec-scrib { color: #ff9ecb; text-shadow: 2px 2px 0 rgba(15,8,20,.85); }
 .dark .ec-graffiti { text-shadow: 5px 5px 0 #c9a7f5, 10px 10px 0 rgba(0,0,0,.65); }
 .dark .ec-arrow path { fill: #f7f7f8; }
+
+@media (max-width: 700px) {
+  /* scrapbook grid — cutouts flow in a staggered 2x2, notes anchor to corners */
+  .cf-field {
+    height: auto;
+    display: flex; flex-wrap: wrap;
+    align-items: flex-start; justify-content: center;
+    gap: 22px 14px;
+    padding: 4px 2px 34px;
+  }
+  .cf-cut { position: static; height: auto; width: 44%; z-index: auto; }
+  .cf1 { transform: rotate(-3deg) translateY(12px); }
+  .cf2 { transform: rotate(3deg) translateY(-10px); }
+  .cf3 { transform: rotate(2deg); }
+  .cf4 { transform: rotate(-2deg) translateY(10px); }
+
+  .ec-graffiti { font-size: 42px; top: 0; }
+  .ec-n1, .ec-n2, .ec-arrow { display: none; }
+  .ec-word { font-size: 15px; }
+  .ec-wo { left: 1%; top: 4%; transform: rotate(-5deg); }
+  .ec-wc { right: 1%; top: 4%; bottom: auto; transform: rotate(4deg); font-size: 13px; }
+  .ec-wd { left: 1%; bottom: 7%; transform: rotate(-3deg); }
+  .ec-scrib { left: 50%; right: auto; bottom: 8px; transform: translateX(-50%) rotate(-3deg); font-size: 17px; }
+}

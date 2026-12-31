@@ -249,9 +249,9 @@ export default function About() {
           <div className="ec-note ec-n1">this one!! ↴</div>
           <div className="ec-note ec-n2">iconic.</div>
           <div className="ec-scrib">urvashi ✿ est. mmxxiv</div>
-          <div className="ec-word ec-w-pink" style={{ left: "4%", top: "52%", transform: "rotate(-6deg)" }}>professional<br />overthinker</div>
-          <div className="ec-word ec-w-teal" style={{ right: "3%", bottom: "1%", transform: "rotate(-3deg)", fontSize: "clamp(15px,1.8vw,22px)" }}>camera roll menace</div>
-          <div className="ec-word ec-w-green" style={{ left: "1.5%", bottom: "3%", transform: "rotate(3deg)" }}>deadline<br />survivor</div>
+          <div className="ec-word ec-w-pink ec-wo">professional<br />overthinker</div>
+          <div className="ec-word ec-w-teal ec-wc">camera roll menace</div>
+          <div className="ec-word ec-w-green ec-wd">deadline<br />survivor</div>
         </motion.div>
       </section>
 
@@ -374,8 +374,8 @@ export default function About() {
           <div className="grid gap-4 sm:grid-cols-3">
             {clips.map((c, i) => (
               <figure key={c.src}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-[#17111f]">
-                  <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[10px] leading-relaxed tracking-[0.2em] uppercase text-white/30">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] dark:from-[#2a1a12] dark:to-[#241422]">
+                  <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[10px] leading-relaxed tracking-[0.2em] uppercase text-muted/60">
                     drop your clip<br />→ /videos/clip{i + 1}.mp4
                   </div>
                   <video
@@ -385,8 +385,15 @@ export default function About() {
                     playsInline
                     preload="metadata"
                     onError={() => setBrokenClips((b) => ({ ...b, [i]: true }))}
-                    className={`absolute inset-0 h-full w-full object-cover ${brokenClips[i] ? "hidden" : ""}`}
+                    className={`absolute inset-0 h-full w-full object-contain ${brokenClips[i] ? "hidden" : ""}`}
                   />
+                  <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-md backdrop-blur-sm">
+                      <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4 fill-[#2b1530]" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                  </span>
                 </div>
                 <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] uppercase text-muted">
                   {c.cap}
