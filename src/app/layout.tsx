@@ -4,6 +4,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollFX from "@/components/ScrollFX";
 import Hud from "@/components/Hud";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Hud />
           {children}
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );
