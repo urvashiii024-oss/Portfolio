@@ -40,7 +40,7 @@ export default function CaseFile({
           transition={{ duration: 0.3 }}
           onClick={onClose}
           data-lenis-prevent
-          className="fixed inset-0 z-50 overflow-y-auto bg-ink/60 backdrop-blur-sm"
+          className="fixed inset-0 z-50 overflow-y-auto bg-[#2b1530]/60 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={`${project.title} case file`}

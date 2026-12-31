@@ -181,7 +181,7 @@ export default function GlassHero() {
         >
           <a
             href="#work"
-            className="group inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-bg transition-transform hover:scale-[1.04] active:scale-95"
+            className="group inline-flex items-center gap-2 rounded-full bg-bubble px-6 py-3 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-[#2b1530] shadow-[0_10px_30px_-10px_rgba(255,79,163,0.7)] transition-transform hover:scale-[1.04] active:scale-95"
           >
             View work
             <span className="transition-transform group-hover:translate-y-0.5">↓</span>

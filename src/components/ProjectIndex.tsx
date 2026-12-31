@@ -16,12 +16,24 @@ import { ViewfinderCorners } from "./Viewfinder";
 
 const GLYPHS = "!<>-_/[]{}=+*^?#·—";
 
+const tickerItems = [
+  "Photography",
+  "Press & PR",
+  "Writing",
+  "Screenplay",
+  "Short Film",
+  "Field Notes",
+  "Thrift Fits",
+];
+
 function Thumb({ project, className }: { project: Project; className?: string }) {
   return (
     <span
       className={`pointer-events-none relative block overflow-hidden rounded-lg border border-line ${className ?? ""}`}
     >
-      <ProjectArt project={project} className="absolute inset-0 h-full w-full" />
+      {!project.file && (
+        <ProjectArt project={project} className="absolute inset-0 h-full w-full" />
+      )}
       {project.file ? (
         <span className="absolute inset-0 flex items-center justify-center bg-white/5 p-2">
           <img
@@ -51,7 +63,7 @@ function Thumb({ project, className }: { project: Project; className?: string })
           </span>
         </>
       ) : null}
-      <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-full bg-ink/85 px-2 py-0.5 font-mono text-[8px] tracking-[0.18em] uppercase text-white">
+      <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-full bg-[#2b1530]/85 px-2 py-0.5 font-mono text-[8px] tracking-[0.18em] uppercase text-white">
         open ↗
       </span>
       <ViewfinderCorners />
@@ -162,11 +174,11 @@ function Row({
           <span className="mt-2 block font-mono text-[10px] tracking-[0.26em] uppercase text-muted">
             {project.field}
           </span>
-          <Thumb project={project} className="mt-3 aspect-[10/7] w-52 md:hidden" />
+          <Thumb project={project} className="mt-3 aspect-[10/7] w-full max-w-52 md:hidden" />
         </div>
 
         {/* persistent art thumbnail — the actual "file" */}
-        <Thumb project={project} className="hidden aspect-[10/7] w-[210px] transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-[1.04] md:block" />
+        <Thumb project={project} className="hidden aspect-[10/7] w-full transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-[1.04] md:block" />
 
         {/* meta + arrow */}
         <span className="flex items-center gap-5">
@@ -225,6 +237,18 @@ export default function ProjectIndex() {
         <p className="hidden max-w-[220px] text-right font-mono text-[10px] leading-relaxed tracking-[0.14em] uppercase text-muted md:block">
           Hover for preview — click to open the case file
         </p>
+      </div>
+
+      {/* discipline marquee — sits inside the section so it curves with the page */}
+      <div className="marquee my-12 overflow-hidden border-y border-line py-3">
+        <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap font-mono text-[11px] tracking-[0.3em] uppercase text-muted">
+          {[...tickerItems, ...tickerItems].map((t, i) => (
+            <span key={i} className="flex items-center gap-8">
+              {t}
+              <span className="text-bubble">✦</span>
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* floating doodles */}
