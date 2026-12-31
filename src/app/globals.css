@@ -184,7 +184,7 @@ body {
   filter: drop-shadow(8px 10px 0 rgba(20,10,25,.45)) saturate(1.1) contrast(1.03);
 }
 .cf-desktop .cf-hero {
-  left: 50%; top: 63%;
+  left: 49%; top: 63%;
   transform: translate(-50%,-50%) rotate(-2deg);
   z-index: 6;
 }
@@ -340,7 +340,7 @@ body {
   background: #fffdf2; padding: 2px 9px 3px; border-radius: 3px;
   box-shadow: 0 3px 0 rgba(20,10,25,.13);
 }
-.ec-n1 { top: 12.5%; left: 27%; font-size: clamp(18px,2.4vw,30px); color: #7c3aed; transform: rotate(-8deg); }
+.ec-n1 { top: 35%; left: 68%; font-size: clamp(14px,1.7vw,20px); color: #7c3aed; transform: rotate(-8deg); }
 .ec-n2 { top: auto; right: auto; bottom: 2.5%; left: 19%; font-size: clamp(16px,2vw,26px); color: #0e7490; transform: rotate(7deg); }
 .ec-word {
   position: absolute; z-index: 5;
@@ -353,20 +353,17 @@ body {
 .ec-word small { display: block; font-size: .62em; opacity: .75; }
 .ec-w-pink { color: #d61f7f; } .ec-w-teal { color: #0e7490; }
 .ec-w-green { color: #15803d; }
-.ec-wo { left: 3%; top: 57%; transform: rotate(-6deg); }
+.ec-wo { left: 32.5%; top: 30%; writing-mode: vertical-rl; transform: rotate(4deg); font-size: clamp(13px,1.5vw,17px); }
 .ec-wc { right: 3%; bottom: 0.5%; transform: rotate(-3deg); font-size: clamp(15px,1.8vw,22px); }
 .ec-wd { left: 1.5%; bottom: 3%; transform: rotate(3deg); }
 .ec-scrib-a { width: 250px; left: 22%; top: 42%; transform: rotate(-5deg); }
-.ec-scrib-b { width: 150px; right: 23%; top: 14.5%; transform: rotate(4deg); }
 .ec-x2 { width: 66px; right: 22%; bottom: 12%; transform: rotate(-9deg); }
 .ec-x3 { width: 48px; left: 27%; top: 27%; transform: rotate(12deg); }
 .ec-x4 { width: 40px; height: 40px; left: 9%; bottom: 13%; transform: rotate(-12deg); }
 .ec-x4 svg { width: 100%; height: auto; display: block; }
-.ec-d1 { width: 38px; left: 36%; top: 20%; }
-.ec-d2 { width: 52px; right: 27%; top: 12%; }
+.ec-d1 { width: 38px; left: 30%; top: 18%; }
 .ec-d3 { width: 26px; right: 23%; bottom: 19%; }
-.ec-d5 { width: 44px; right: 26%; top: 40%; filter: drop-shadow(0 0 7px rgba(255,79,163,.75)); }
-.ec-d6 { width: 46px; left: 29%; top: 59%; }
+.ec-d6 { width: 46px; left: 25%; top: 59%; }
 .ec-scrap {
   padding: 4px 10px 5px; background: #fffdf4; color: #2b1530;
   font-family: var(--font-marker), cursive; font-size: 15px; line-height: 1.1;
@@ -375,7 +372,6 @@ body {
 }
 .ec-s1 { left: 63%; top: 21%; transform: rotate(-7deg); font-family: Georgia, serif; font-style: italic; font-size: 13px; }
 .ec-s2 { left: 33%; bottom: 12%; transform: rotate(5deg); color: #d61f7f; }
-.ec-s4 { left: 30%; top: 33%; transform: rotate(3deg); font-size: 13px; color: #15803d; }
 .ec-sticker {
   z-index: 7;
   padding: 6px 14px 7px; border-radius: 999px;
@@ -386,17 +382,17 @@ body {
 }
 .ec-st1 { right: 22%; top: 14%; transform: rotate(-5deg); background: #ffd9ec; }
 .ec-st2 { right: 25%; top: 26%; transform: rotate(3deg); background: #e3d4ff; font-size: 12px; }
-.ec-st3 { left: 33%; top: 4.5%; transform: rotate(-2deg); background: #d2f5e3; font-size: 12px; }
-.ec-st4 { left: 3%; bottom: 13%; transform: rotate(-3deg); background: #fff0bf; font-size: 11.5px; max-width: 34%; white-space: normal; text-align: center; line-height: 1.2; }
-.ec-sun { width: 58px; height: 58px; right: 31%; top: 33%; transform: rotate(-8deg); filter: drop-shadow(0 0 6px rgba(255,210,63,.5)); }
+.ec-st3 { left: auto; right: 3%; top: 50%; transform: rotate(-2deg); background: #d2f5e3; font-size: 12px; }
+.ec-st4 { left: 3%; bottom: 20%; transform: rotate(-3deg); background: #fff0bf; font-size: 11.5px; max-width: 34%; white-space: normal; text-align: center; line-height: 1.2; }
+.ec-sun { width: 58px; height: 58px; right: 24%; bottom: 13%; transform: rotate(-8deg); filter: drop-shadow(0 0 6px rgba(255,210,63,.5)); }
 .ec-sun svg, .ec-star1 svg, .ec-star2 svg { width: 100%; height: auto; display: block; }
 .ec-star1 { width: 34px; height: 34px; left: 23%; top: 15%; transform: rotate(12deg); }
 .ec-star2 { width: 30px; height: 30px; right: 33%; bottom: 16%; transform: rotate(-14deg); }
-.ec-arrow { position: absolute; top: 24%; left: 30%; width: 44px; height: 44px; z-index: 5; transform: rotate(-15deg); }
+.ec-arrow { position: absolute; top: 24%; left: 27%; width: 44px; height: 44px; z-index: 5; transform: rotate(-15deg); }
 .ec-scrib {
-  position: absolute; bottom: 26px; right: 26%; z-index: 4;
+  position: absolute; bottom: 2%; right: 30%; z-index: 4;
   font-family: var(--font-marker), cursive;
-  font-size: clamp(20px,2.6vw,34px); color: #ff4fa3;
+  font-size: clamp(15px,1.9vw,24px); color: #ff4fa3;
   transform: rotate(-3deg); text-shadow: 2px 2px 0 #fff;
 }
 /* dark mode — collage ephemera */

@@ -418,7 +418,7 @@ export default function About() {
           <div className="ec-note ec-n1">this one!! ↴</div>
           <div className="ec-note ec-n2">iconic.</div>
           <div className="ec-scrib">urvashi ✿ est. mmxxiv</div>
-          <div className="ec-word ec-w-pink ec-wo">professional<br />overthinker</div>
+          <div className="ec-word ec-w-pink ec-wo">professional overthinker</div>
           <div className="ec-word ec-w-teal ec-wc">camera roll menace</div>
           <div className="ec-word ec-w-green ec-wd">deadline<br />survivor</div>
 
@@ -426,10 +426,6 @@ export default function About() {
           <svg className="ec-extra ec-scrib-a" viewBox="0 0 220 90" fill="none" aria-hidden="true">
             <path d="M14 52 C 30 30, 70 22, 112 26 C 160 30, 196 40, 208 58 C 200 74, 150 82, 100 78 C 60 75, 26 68, 14 52 Z" stroke="#ff4fa3" strokeWidth="3.5" strokeLinecap="round" opacity="0.75" />
           </svg>
-          <svg className="ec-extra ec-scrib-b" viewBox="0 0 160 30" fill="none" aria-hidden="true">
-            <path d="M6 18 C 30 8, 55 24, 82 14 C 108 6, 132 20, 154 12" stroke="#0e7490" strokeWidth="3.5" strokeLinecap="round" opacity="0.7" />
-          </svg>
-
           {/* retro ephemera — cassette, CD, flower (no ticket, no xoxo) */}
           <svg className="ec-extra ec-x2" viewBox="0 0 66 42" aria-hidden="true">
             <rect x="2" y="4" width="62" height="34" rx="5" fill="#c9a7f5" stroke="#2b1530" strokeWidth="2" />
@@ -456,7 +452,6 @@ export default function About() {
           {/* torn phrase scraps — no xoxo */}
           <div className="ec-extra ec-scrap ec-s1">free as the ocean</div>
           <div className="ec-extra ec-scrap ec-s2">thank you!! ↴</div>
-          <div className="ec-extra ec-scrap ec-s4">manifesting ✿</div>
 
           {/* pinteresty phrase pills + flower/star stickers */}
           <div className="ec-extra ec-sticker ec-st1">camera is her best friend</div>
@@ -471,12 +466,6 @@ export default function About() {
           <svg className="ec-extra ec-d1" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M20 20 m0 -3 a3 3 0 1 1 -3 3 a6 6 0 1 1 6 -6 a10 10 0 1 1 -10 10 a14 14 0 1 1 14 -14" stroke="#ff4fa3" strokeWidth="2.4" strokeLinecap="round" />
           </svg>
-          <svg className="ec-extra ec-d2" viewBox="0 0 48 24" fill="none" aria-hidden="true">
-            <g stroke="#0e7490" strokeWidth="2.6" strokeLinecap="round">
-              <path d="M7 5l9 14M16 5l-9 14" /><path d="M24 5l9 14M33 5l-9 14" />
-              <path d="M14 20l8 5M22 20l-8 5" opacity="0.9" />
-            </g>
-          </svg>
           <svg className="ec-extra ec-d3" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#ffd23f" stroke="#2b1530" strokeWidth="1.6" strokeLinejoin="round" />
           </svg>
@@ -484,10 +473,6 @@ export default function About() {
             <rect x="1.5" y="1.5" width="93" height="33" rx="5" fill="#2b1530" stroke="#ff4fa3" strokeWidth="1.5" />
             <text x="9" y="14" fontFamily="var(--font-plex-mono), monospace" fontSize="8" letterSpacing="1.5" fill="#ff9ecb">CANON IXY</text>
             <text x="9" y="28" fontFamily="var(--font-plex-mono), monospace" fontSize="9" fill="#f7f7f8">▶ 98 10 24 ▸ REC</text>
-          </svg>
-          <svg className="ec-extra ec-d5" viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M20 3 L24.2 15.4 L37 15.6 L27 23.4 L31 36 L20 28.4 L9 36 L13 23.4 L3 15.6 L15.8 15.4 Z" fill="#ffd23f" stroke="#2b1530" strokeWidth="2" strokeLinejoin="round" />
-            <circle cx="20" cy="20.5" r="4.2" fill="#fffdf2" opacity="0.85" />
           </svg>
           <svg className="ec-extra ec-d6" viewBox="0 0 46 34" fill="none" aria-hidden="true">
             <path d="M21 17 C 9 3, 2 7, 6 15 C 9 21, 16 19, 21 17 Z" fill="#ff8fc7" stroke="#2b1530" strokeWidth="1.6" strokeLinejoin="round" />
