@@ -110,10 +110,6 @@ body {
 @keyframes graffiti-shine {
   to { background-position: 100% 0; }
 }
-@keyframes photo-glint {
-  0%, 55% { transform: translateX(-135%); }
-  82%, 100% { transform: translateX(135%); }
-}
 @keyframes field-breathe {
   0%, 100% { opacity: 0.45; }
   50% { opacity: 1; }
@@ -180,7 +176,7 @@ body {
 .casefile .case-tag { border-color: color-mix(in srgb, var(--acc) 45%, transparent); color: var(--acc); }
 
 @media (prefers-reduced-motion: reduce) {
-  .floaty, .marquee-track, .spin-slow, .pulse-dot, .ec-graffiti, .cf-wrap::after, .mem-ph::after, .cf-field::after { animation: none !important; }
+  .floaty, .marquee-track, .spin-slow, .pulse-dot, .ec-graffiti, .cf-field::after { animation: none !important; }
 }
 
 /* ---------- about page — transparent cutout collage ---------- */
@@ -258,25 +254,6 @@ body {
     saturate(1.1) contrast(1.03);
 }
 .cf-wrap > img { display: block; height: 100%; width: auto; }
-
-/* soft purple shimmer drifting across every photo — slow and effortless, staggered per print */
-.cf-wrap::after {
-  content: ""; position: absolute; inset: -12%; z-index: 4;
-  background: linear-gradient(115deg, transparent 32%, rgba(196,150,255,.26) 46%, rgba(255,159,214,.18) 54%, transparent 72%);
-  transform: translateX(-135%);
-  animation: photo-glint 9s ease-in-out infinite;
-  pointer-events: none;
-}
-.cf-hero::after { animation-delay: 0.7s; }
-.cf1::after { animation-delay: 1.3s; }
-.cf2::after { animation-delay: 2.1s; }
-.cf3::after { animation-delay: 2.9s; }
-.cf4::after { animation-delay: 3.7s; }
-.mem-ph::after { animation-delay: 1.8s; }
-.mem-ph:nth-child(2)::after { animation-delay: 2.6s; }
-.mem-ph:nth-child(3)::after { animation-delay: 3.4s; }
-.mem-ph:nth-child(4)::after { animation-delay: 4.2s; }
-.mem-ph:nth-child(n+5)::after { animation-delay: 5s; }
 
 /* structured photo grid — left/right columns of cutouts, hero dead centre */
 .cf-grid {

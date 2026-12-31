@@ -172,14 +172,44 @@ export default function About() {
   const [playingClips, setPlayingClips] = useState<Record<number, boolean>>({});
   const [copied, setCopied] = useState(false);
   const glowRef = useRef<HTMLDivElement>(null);
+  const lastSpark = useRef(0);
 
-  /* cursor spotlight — soft pink glow trailing the pointer over the grid */
+  /* tiny pop of joy — sparkles wherever the pointer touches */
+  const spawnSparks = useCallback((x: number, y: number, count = 7) => {
+    const chars = ["✦", "✧", "✩", "♡", "✿"];
+    const colors = ["#ff4fa3", "#6fc3ff", "#c9a7f5", "#a855f7", "#5eead4", "#ffd23f"];
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement("span");
+      s.className = "click-spark";
+      s.textContent = chars[Math.floor(Math.random() * chars.length)];
+      s.style.left = `${x}px`;
+      s.style.top = `${y}px`;
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = `${10 + Math.random() * 14}px`;
+      s.style.setProperty("--sx", `${(Math.random() * 120 - 60)}px`);
+      s.style.setProperty("--sy", `${(-20 - Math.random() * 80)}px`);
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 950);
+    }
+  }, []);
+
+  /* cursor spotlight — soft pink glow trailing the pointer over the grid,
+     plus a light sprinkle of sparkles while touching the photos */
   const onGlowMove = (e: ReactPointerEvent<HTMLElement>) => {
     const el = glowRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    if (el) {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }
+    const t = e.target as HTMLElement;
+    if (t.closest?.(".cf-wrap, .mem-ph")) {
+      const now = performance.now();
+      if (now - lastSpark.current > 110) {
+        lastSpark.current = now;
+        spawnSparks(e.clientX, e.clientY, 2);
+      }
+    }
   };
 
   const copyEmail = useCallback(async () => {
@@ -194,24 +224,8 @@ export default function About() {
 
   /* click sparkles — tiny pop of joy wherever you click */
   const onClick = useCallback((e: React.MouseEvent) => {
-    const host = hostRef.current;
-    if (!host) return;
-    const chars = ["✦", "✧", "✩", "♡", "✿"];
-    const colors = ["#ff4fa3", "#6fc3ff", "#c9a7f5", "#a855f7", "#5eead4"];
-    for (let i = 0; i < 7; i++) {
-      const s = document.createElement("span");
-      s.className = "click-spark";
-      s.textContent = chars[Math.floor(Math.random() * chars.length)];
-      s.style.left = `${e.clientX}px`;
-      s.style.top = `${e.clientY}px`;
-      s.style.color = colors[Math.floor(Math.random() * colors.length)];
-      s.style.fontSize = `${10 + Math.random() * 14}px`;
-      s.style.setProperty("--sx", `${(Math.random() * 120 - 60)}px`);
-      s.style.setProperty("--sy", `${(-20 - Math.random() * 80)}px`);
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 950);
-    }
-  }, []);
+    spawnSparks(e.clientX, e.clientY);
+  }, [spawnSparks]);
 
   return (
     <>
