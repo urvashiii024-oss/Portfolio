@@ -100,7 +100,7 @@ const clips = [
   { src: "/videos/clip3.mp4", cap: "clip 03 — styling session" },
 ];
 
-const EMAIL = "hello@urvashi.studio";
+const EMAIL = "urvashiii024@gmail.com";
 
 const twinkles = Array.from({ length: 26 }, (_, i) => ({
   left: `${(i * 37 + 11) % 96}%`,
