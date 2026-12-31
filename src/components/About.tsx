@@ -117,6 +117,25 @@ const chalkOutline = (
   </svg>
 );
 
+/* glossy Y2K star sticker */
+const starSticker = (
+  <svg viewBox="0 0 40 40" aria-hidden="true">
+    <path d="M20 3 L24.2 15.4 L37 15.6 L27 23.4 L31 36 L20 28.4 L9 36 L13 23.4 L3 15.6 L15.8 15.4 Z" fill="#ffd23f" stroke="#2b1530" strokeWidth="2" strokeLinejoin="round" />
+    <circle cx="20" cy="20.5" r="4.2" fill="#fffdf2" opacity="0.85" />
+  </svg>
+);
+
+/* hand-drawn sunflower sticker */
+const sunflowerSticker = (
+  <svg viewBox="0 0 60 60" aria-hidden="true">
+    {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => (
+      <ellipse key={r} cx="30" cy="17" rx="6.5" ry="12" fill="#ffd23f" stroke="#2b1530" strokeWidth="1.6" transform={`rotate(${r} 30 30)`} />
+    ))}
+    <circle cx="30" cy="30" r="11" fill="#8a5a2b" stroke="#2b1530" strokeWidth="2" />
+    <circle cx="26" cy="28" r="1.4" fill="#5d3a1a" /><circle cx="32" cy="27" r="1.4" fill="#5d3a1a" /><circle cx="29" cy="33" r="1.4" fill="#5d3a1a" /><circle cx="34" cy="32" r="1.4" fill="#5d3a1a" />
+  </svg>
+);
+
 const EMAIL = "urvashiii024@gmail.com";
 
 const twinkles = Array.from({ length: 26 }, (_, i) => ({
@@ -425,6 +444,15 @@ export default function About() {
           {/* loose washi tape strips stuck straight onto the grid */}
           <i className="ec-extra tape ec-tl1" />
           <i className="ec-extra tape ec-tl2" />
+
+          {/* pinteresty phrase stickers + flower/star stickers */}
+          <div className="ec-extra ec-sticker ec-st1">camera is her best friend</div>
+          <div className="ec-extra ec-sticker ec-st2">dreaming of traveling the world</div>
+          <div className="ec-extra ec-sticker ec-st3">introvert but yaps nonstop if you know her</div>
+          <div className="ec-extra ec-sticker ec-st4">she writes what she feels &amp; lets AI fix the commas</div>
+          <span className="ec-extra ec-sun">{sunflowerSticker}</span>
+          <span className="ec-extra ec-star1">{starSticker}</span>
+          <span className="ec-extra ec-star2">{starSticker}</span>
 
           {/* y2k digicam doodles tucked into the seams */}
           <svg className="ec-extra ec-d1" viewBox="0 0 40 40" fill="none" aria-hidden="true">
