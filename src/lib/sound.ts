@@ -113,6 +113,7 @@ let nextTime = 0;
 let playing = false;
 let preset: Preset = PRESETS.about;
 let presetName: MusicPreset = "about";
+let switchTimer: ReturnType<typeof setTimeout> | null = null;
 
 const midi = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -314,22 +315,42 @@ export function startSound(name: MusicPreset = "about") {
   G.__chiptuneTimer = timer;
 }
 
-/* switch track while playing — keeps the AudioContext alive */
+/* switch track while playing — fade out, swap, fade back in */
 export function switchPreset(name: MusicPreset) {
   if (presetName === name) return;
-  presetName = name;
-  preset = PRESETS[name];
-  if (master) master.gain.value = preset.master;
-  if (playing && ac) {
-    step = 0;
-    nextTime = ac.currentTime + 0.08;
+  const apply = () => {
+    presetName = name;
+    preset = PRESETS[name];
+    if (playing && ac) {
+      step = 0;
+      nextTime = ac.currentTime + 0.1;
+    }
+  };
+  if (!playing || !ac || !master) {
+    apply();
+    return;
   }
+  const t0 = ac.currentTime;
+  master.gain.cancelScheduledValues(t0);
+  master.gain.setValueAtTime(master.gain.value, t0);
+  master.gain.linearRampToValueAtTime(0.0001, t0 + 0.45);
+  if (switchTimer) clearTimeout(switchTimer);
+  switchTimer = setTimeout(() => {
+    switchTimer = null;
+    apply();
+    const t = ac!.currentTime;
+    master!.gain.cancelScheduledValues(t);
+    master!.gain.setValueAtTime(0.0001, t);
+    master!.gain.linearRampToValueAtTime(preset.master, t + 1.4);
+  }, 480);
 }
 
 export function stopSound() {
   playing = false;
   if (timer) clearInterval(timer);
   timer = null;
+  if (switchTimer) clearTimeout(switchTimer);
+  switchTimer = null;
   G.__chiptuneTimer = null;
   ac?.suspend();
 }
