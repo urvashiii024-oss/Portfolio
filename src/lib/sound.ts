@@ -33,6 +33,7 @@ type Preset = {
   bass: (number | null)[];          // 16 steps, semitone offset vs root-12
   arp: number[];                    // 16 steps where pluck fires
   arpOct: number;
+  arpVel?: number;                  // pluck loudness 0-1
   bright?: boolean;                 // extra square shimmer on plucks
   pad: boolean;
   master: number;
@@ -96,10 +97,11 @@ const PRESETS: Record<MusicPreset, Preset> = {
     hat: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1],
     openHat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
     bass: [0, null, null, null, null, null, null, null, null, null, 7, null, null, null, null, null],
-    arp: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+    arp: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
     arpOct: 12,
+    arpVel: 0.65,
     pad: true,
-    master: 0.46,
+    master: 0.4,
   },
 };
 
@@ -198,12 +200,27 @@ function bassN(freq: number, t: number, dur: number, wave: OscillatorType = "saw
   o.stop(t + dur + 0.03);
 }
 
+/* vinyl crackle — tiny random pops for the lofi preset */
+function crackle(t: number) {
+  if (!ac || !drumBus) return;
+  const src = ac.createBufferSource();
+  src.buffer = noiseBuffer(0.014);
+  const f = ac.createBiquadFilter();
+  f.type = "highpass";
+  f.frequency.value = 3200;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.015 + Math.random() * 0.025, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.014);
+  src.connect(f).connect(g).connect(drumBus);
+  src.start(t);
+}
+
 /* plucky lead — triangle + octave shimmer + optional square bite */
-function pluck(freq: number, t: number, bright = false) {
+function pluck(freq: number, t: number, bright = false, vel = 1) {
   if (!ac || !leadBus) return;
   const g = ac.createGain();
   g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(0.12, t + 0.006);
+  g.gain.linearRampToValueAtTime(0.12 * vel, t + 0.006);
   g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
   const voices: [OscillatorType, number, number][] = [
     ["triangle", 0, 1],
@@ -257,10 +274,11 @@ function schedule() {
     const chord = preset.chords[bar];
     const t = nextTime + (s16 % 4 === 2 ? preset.swing : 0);
 
-    if (preset.kick[s16]) kick(t, presetName === "contact" ? 0.32 : 0.5);
+    if (preset.kick[s16]) kick(t, presetName === "contact" ? 0.24 : 0.5);
     if (preset.clap[s16]) clap(t);
     if (preset.hat[s16]) hat(t);
     if (preset.openHat[s16]) hat(t, true);
+    if (presetName === "contact" && Math.random() < 0.035) crackle(t);
 
     const b = preset.bass[s16];
     if (b !== null && b !== undefined) {
@@ -270,7 +288,7 @@ function schedule() {
 
     if (preset.arp[s16]) {
       const tone = chord[(Math.floor(step / 2) + bar) % chord.length] + preset.arpOct;
-      pluck(midi(tone), t, preset.bright === true);
+      pluck(midi(tone), t, preset.bright === true, preset.arpVel ?? 1);
     }
 
     if (preset.pad && s16 === 0) {
