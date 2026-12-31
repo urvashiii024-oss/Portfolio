@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   return (
-    <ReactLenis root options={{ lerp: 0.09, smoothWheel: true }}>
+    <ReactLenis root options={{ lerp: 0.09, smoothWheel: true, syncTouch: true }}>
       {children}
     </ReactLenis>
   );
