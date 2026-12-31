@@ -380,11 +380,11 @@ body {
   box-shadow: 3px 3px 0 rgba(20,10,25,.8);
   white-space: nowrap;
 }
-.ec-st1 { right: 22%; top: 9.5%; transform: rotate(-5deg); background: #ffd9ec; }
+.ec-st1 { right: 13%; top: 9.5%; transform: rotate(-5deg); background: #ffd9ec; }
 .ec-st2 { right: 22%; top: 27.5%; transform: rotate(3deg); background: #e3d4ff; font-size: 12px; }
 .ec-st3 { left: auto; right: 3%; top: 50%; transform: rotate(-2deg); background: #d2f5e3; font-size: 12px; }
 .ec-st4 { left: 3%; bottom: 20%; transform: rotate(-3deg); background: #fff0bf; font-size: 11.5px; max-width: 34%; white-space: normal; text-align: center; line-height: 1.2; }
-.ec-sun { width: 58px; height: 58px; right: 24%; bottom: 13%; transform: rotate(-8deg); filter: drop-shadow(0 0 6px rgba(255,210,63,.5)); }
+.ec-sun { width: 58px; height: 58px; right: 24%; bottom: 16.5%; transform: rotate(-8deg); filter: drop-shadow(0 0 6px rgba(255,210,63,.5)); }
 .ec-sun svg, .ec-star1 svg, .ec-star2 svg { width: 100%; height: auto; display: block; }
 .ec-star1 { width: 34px; height: 34px; left: 23%; top: 15%; transform: rotate(12deg); }
 .ec-star2 { width: 30px; height: 30px; right: 33%; bottom: 16%; transform: rotate(-14deg); }
