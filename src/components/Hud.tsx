@@ -87,13 +87,13 @@ export default function Hud() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
-      <div className="mx-auto flex h-11 max-w-[1600px] items-center justify-between px-5">
-        <a href="#top" className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.22em] uppercase">
+      <div className="mx-auto flex h-11 max-w-[1600px] items-center justify-between gap-2 px-4 sm:px-5">
+        <a href="#top" className="flex shrink-0 items-center gap-2 font-mono text-[11px] font-medium tracking-[0.22em] uppercase">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-bubble pulse-dot" />
-          Urvashi<span className="text-muted">®</span>
+          Urvashi<span className="hidden text-muted sm:inline">®</span>
         </a>
 
-        <nav className="flex items-center gap-4 font-mono text-[10px] tracking-[0.18em] uppercase sm:gap-5">
+        <nav className="flex items-center gap-3 font-mono text-[10px] tracking-[0.12em] uppercase sm:gap-5 sm:tracking-[0.22em]">
           <a
             href="/"
             className={
@@ -108,7 +108,7 @@ export default function Hud() {
           <a href="/index#contact" className="text-muted transition-colors hover:text-fg">Contact</a>
         </nav>
 
-        <div className="flex items-center gap-5">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-5">
           <span className={cell}>
             <span className="text-fg/70">{ist ?? "--:--:--"}</span> IST
           </span>
