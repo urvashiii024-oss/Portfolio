@@ -5,9 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { Project } from "@/lib/projects";
 import ProjectArt from "./ProjectArt";
 
-const pdfView = (file: string) =>
-  `${file}#toolbar=0&navpanes=0&view=Fit`;
-
 export default function CaseFile({
   project,
   onClose,
@@ -147,11 +144,19 @@ export default function CaseFile({
               {/* preview — real PDF, film, or generative art */}
               <div className="order-first min-w-0 md:order-none">
                 {project.file ? (
-                  <iframe
-                    src={pdfView(project.file)}
-                    title={`${project.title} preview`}
-                    className="pointer-events-none aspect-[4/3] w-full rounded-xl border border-line bg-white md:aspect-auto md:h-[62vh]"
-                  />
+                  <a
+                    href={project.file}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.title} full file`}
+                    className="block"
+                  >
+                    <img
+                      src={project.file.replace("/files/", "/files/thumbs/").replace(/\.pdf$/, ".png")}
+                      alt={`${project.title} preview`}
+                      className="aspect-[4/3] w-full rounded-xl border border-line bg-white object-contain md:aspect-auto md:h-[62vh]"
+                    />
+                  </a>
                 ) : project.audio ? (
                   <div className="flex aspect-[4/3] flex-col items-center justify-center gap-6 rounded-xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] p-8 text-center dark:from-[#2a1a12] dark:to-[#1c1210] md:aspect-auto md:h-[62vh]">
                     <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-muted">
