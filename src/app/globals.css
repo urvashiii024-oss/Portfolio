@@ -177,26 +177,32 @@ body {
   max-width: 56rem;
   margin-inline: auto;
 }
-/* desktop variant — fixed-height canvas for the dense absolute collage */
-.cf-desktop { height: clamp(430px, 50vw, 540px); }
-.cf-desktop .cf-wrap {
-  position: absolute;
-  filter: drop-shadow(8px 10px 0 rgba(20,10,25,.45)) saturate(1.1) contrast(1.03);
+/* desktop variant — same structured spread as mobile, larger photos */
+.cf-desktop .cf-grid { gap: 30px 34px; }
+.cf-desktop .cf1 { height: 228px; }
+.cf-desktop .cf3 { height: 238px; }
+.cf-desktop .cf2 { height: 345px; }
+.cf-desktop .cf4 { height: 228px; }
+.cf-desktop .cf-hero > img { height: 300px; }
+.cf-desktop .ec-graffiti { font-size: clamp(72px, 9vw, 118px); }
+
+/* zine sticker strips — flow rows above/below the photo spread */
+.zine-strip {
+  position: relative; z-index: 2;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 12px 16px; margin: 6px auto 16px; max-width: 50rem;
 }
-.cf-desktop .cf-hero {
-  left: 50%; top: 63%;
-  transform: translate(-50%,-50%) rotate(-2deg);
-  z-index: 6;
-}
-.cf-desktop .cf1 { height: 182px; left: 2%; top: 46%; transform: rotate(-6deg); z-index: 2; }
-.cf-desktop .cf3 { height: 188px; left: 1%; top: 8%; transform: rotate(-8deg); z-index: 2; }
-.cf-desktop .cf2 { height: 298px; right: 4.5%; top: 2%; transform: rotate(3deg); z-index: 2; }
-.cf-desktop .cf4 { height: 162px; right: 4%; bottom: 7%; transform: rotate(4deg); z-index: 1; }
-.cf-desktop .ec-graffiti {
-  position: absolute; left: 50%; top: 15%;
-  transform: translate(-50%,-50%) rotate(-6deg);
-  font-size: clamp(64px, 8vw, 110px); z-index: 7; margin: 0;
-}
+.zine-strip.strip-b { margin: 16px auto 4px; }
+.zine-strip .ec-extra,
+.zine-strip .ec-seam,
+.zine-strip .ec-arrow,
+.zine-strip .ec-scrib,
+.zine-strip .zc-iconic { position: static; }
+.zine-strip .ec-arrow { width: 34px; height: 34px; }
+.zine-strip .ec-scrib { font-size: clamp(17px, 2.2vw, 24px); }
+.zine-strip .zc-iconic { font-size: 20px; }
+.zine-strip .ec-d4 { transform: rotate(4deg); }
+.zine-strip .ec-check { width: 102px; }
 /* faint graph-paper texture so the empty margins read as a notebook page */
 .cf-field::before {
   content: ""; position: absolute; inset: 0; z-index: 0;
@@ -296,6 +302,7 @@ body {
 .tape.br { bottom: -9px; right: 14%; transform: rotate(-38deg); }
 
 .ec-graffiti {
+  position: relative; z-index: 2;
   display: block; text-align: center;
   font-family: var(--font-marker), cursive;
   font-size: clamp(58px, 7.5vw, 100px); color: #ff4fa3;
@@ -324,41 +331,11 @@ body {
 
 /* CANON IXY digicam tag */
 .ec-d4 { width: 96px; }
-.cf-desktop .ec-d4 { left: 28%; bottom: 12%; }
 
-/* ---------- dense desktop collage ephemera ---------- */
-/* hand-drawn chalk loop traced around each photo (lives inside .cf-wrap) */
-.chalk {
-  position: absolute; inset: -7% -5%; width: 110%; height: 114%;
-  z-index: -1; pointer-events: none;
-}
-.ec-note {
-  position: absolute; font-family: var(--font-marker), cursive;
-  color: #2b1530; z-index: 4;
-  background: #fffdf2; padding: 2px 9px 3px; border-radius: 3px;
-  box-shadow: 0 3px 0 rgba(20,10,25,.13);
-}
-.ec-n1 { top: 11%; left: 27%; font-size: clamp(18px,2.4vw,30px); color: #7c3aed; transform: rotate(-8deg); }
-.ec-n2 { top: 10%; right: 26%; font-size: clamp(16px,2vw,26px); color: #0e7490; transform: rotate(7deg); }
-.ec-word {
-  position: absolute; z-index: 5;
-  font-family: var(--font-marker), cursive;
-  font-size: clamp(17px,2.2vw,28px); color: #2b1530;
-  background: #fffdf2; padding: 4px 12px 5px; border-radius: 3px;
-  box-shadow: 0 4px 0 rgba(20,10,25,.15);
-  white-space: nowrap; line-height: 1.15;
-}
-.ec-word small { display: block; font-size: .62em; opacity: .75; }
-.ec-w-pink { color: #d61f7f; } .ec-w-teal { color: #0e7490; }
-.ec-w-green { color: #15803d; }
-.ec-wo { left: 26%; top: 47%; transform: rotate(-6deg); }
-.ec-wc { right: 3%; bottom: 0.5%; transform: rotate(-3deg); font-size: clamp(15px,1.8vw,22px); }
-.ec-wd { left: 1.5%; bottom: 3%; transform: rotate(3deg); }
-.ec-scrib-a { width: 250px; left: 22%; top: 42%; transform: rotate(-5deg); }
-.ec-scrib-b { width: 150px; right: 23%; top: 14.5%; transform: rotate(4deg); }
-.ec-x2 { width: 66px; right: 22%; bottom: 12%; transform: rotate(-9deg); }
-.ec-x3 { width: 48px; left: 27%; top: 27%; transform: rotate(12deg); }
-.ec-x4 { width: 40px; height: 40px; left: 9%; bottom: 13%; transform: rotate(-12deg); }
+/* ---------- collage ephemera ---------- */
+.ec-x2 { width: 66px; transform: rotate(-9deg); }
+.ec-x3 { width: 48px; transform: rotate(12deg); }
+.ec-x4 { width: 40px; height: 40px; transform: rotate(-12deg); }
 .ec-x4 svg { width: 100%; height: auto; display: block; }
 .ec-d1 { width: 38px; left: 36%; top: 20%; }
 .ec-d2 { width: 52px; right: 27%; top: 12%; }
@@ -397,11 +374,7 @@ body {
   font-size: clamp(20px,2.6vw,34px); color: #ff4fa3;
   transform: rotate(-3deg); text-shadow: 2px 2px 0 #fff;
 }
-/* dark mode — dense collage */
-.dark .ec-note, .dark .ec-word { color: #2b1530; text-shadow: none; background: #fffdf2; }
-.dark .ec-n1 { color: #c4b5fd; } .dark .ec-n2 { color: #7dd3fc; }
-.dark .ec-w-pink { color: #ff8fc7; } .dark .ec-w-teal { color: #67e8f9; }
-.dark .ec-w-green { color: #86efac; }
+/* dark mode — collage ephemera */
 .dark .ec-scrib { color: #ff9ecb; text-shadow: 2px 2px 0 rgba(15,8,20,.85); }
 .dark .ec-arrow path { fill: #f7f7f8; }
 
