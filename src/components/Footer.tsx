@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 
-const EMAIL = "hello@urvashi.studio";
+const EMAIL = "urvashiii024@gmail.com";
 
 const socials = [
   {
@@ -74,7 +74,8 @@ export default function Footer() {
           transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="mt-14 flex flex-wrap items-center gap-4"
         >
-          <button
+          <a
+            href={`mailto:${EMAIL}`}
             onClick={copy}
             className="group inline-flex items-center gap-3 rounded-full bg-fg px-7 py-3.5 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-bg transition-transform hover:scale-[1.04] active:scale-95"
           >
@@ -82,7 +83,7 @@ export default function Footer() {
             <span className="text-muted transition-colors group-hover:text-bg/60">
               {copied ? "" : "⧉"}
             </span>
-          </button>
+          </a>
           <div className="flex gap-4">
             {socials.map((s) => (
               <a

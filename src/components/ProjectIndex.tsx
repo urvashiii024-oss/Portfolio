@@ -38,11 +38,13 @@ function Thumb({ project, className }: { project: Project; className?: string })
             playsInline
             preload="metadata"
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full bg-black object-contain"
+            className="pointer-events-none absolute inset-0 h-full w-full object-contain"
           />
           <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink text-[11px] shadow-md">
-              ▶
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow-md backdrop-blur-sm">
+              <svg viewBox="0 0 24 24" className="ml-0.5 h-3.5 w-3.5 fill-[#2b1530]" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
             </span>
           </span>
         </>
