@@ -95,17 +95,17 @@ export default function Hud() {
 
         <nav className="hidden items-center gap-5 font-mono text-[10px] tracking-[0.22em] uppercase sm:flex">
           <a
-            href="/about"
+            href="/"
             className={
-              pathname === "/about"
+              pathname === "/"
                 ? "text-fg underline decoration-bubble decoration-2 underline-offset-4"
                 : "text-muted transition-colors hover:text-fg"
             }
           >
             About
           </a>
-          <a href="/#work" className="text-muted transition-colors hover:text-fg">Index</a>
-          <a href="/#contact" className="text-muted transition-colors hover:text-fg">Contact</a>
+          <a href="/index#work" className="text-muted transition-colors hover:text-fg">Index</a>
+          <a href="/index#contact" className="text-muted transition-colors hover:text-fg">Contact</a>
         </nav>
 
         <div className="flex items-center gap-5">

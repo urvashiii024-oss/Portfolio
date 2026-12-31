@@ -204,10 +204,10 @@ export default function About() {
           transition={{ duration: 0.8, delay: 0.5, ease }}
           className="mt-8 flex flex-wrap gap-4"
         >
-          <a href="/#work" className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-bg transition-transform hover:scale-[1.04]">
+          <a href="/index#work" className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-bg transition-transform hover:scale-[1.04]">
             ← Back to the index
           </a>
-          <a href="/#contact" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-mono text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-fg/50">
+          <a href="/index#contact" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-mono text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-fg/50">
             Say hi ✿
           </a>
         </motion.div>
