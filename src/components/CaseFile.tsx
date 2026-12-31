@@ -160,7 +160,7 @@ export default function CaseFile({
                 ) : project.audio ? (
                   <div className="flex aspect-[4/3] flex-col items-center justify-center gap-6 rounded-xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] p-8 text-center dark:from-[#2a1a12] dark:to-[#1c1210] md:aspect-auto md:h-[62vh]">
                     <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-muted">
-                      now playing · radio spot
+                      now playing · {project.title.toLowerCase()}
                     </p>
                     <audio
                       src={project.audio}
@@ -169,7 +169,7 @@ export default function CaseFile({
                       className="w-full max-w-md"
                     />
                     <p className="font-display text-2xl italic text-fg/80">
-                      “thirty seconds between songs”
+                      “gaj group presents — gaj valley”
                     </p>
                   </div>
                 ) : project.videos?.length === 1 ? (
