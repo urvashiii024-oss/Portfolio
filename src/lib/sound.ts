@@ -1,7 +1,7 @@
 /* Generative music engine — pure WebAudio, no audio files.
-   Three presets: dreamy girly-pop (about), upbeat Y2K pop (index),
-   late-night lofi (contact). Chords + bass + drums + arp + pad,
-   all synthesized. ~100-122 BPM depending on preset. */
+   Two presets: high-energy girly pop-punk (about + index) and
+   mid-tempo chill pop for the contact footer. Chords + bass +
+   drums + arp + pad, all synthesized. ~96-124 BPM. */
 
 /* kill any ghost engine from a previous hot-reload */
 const G = globalThis as {
@@ -20,7 +20,7 @@ if (G.__chiptuneAc) {
   G.__chiptuneAc = null;
 }
 
-export type MusicPreset = "about" | "work" | "contact";
+export type MusicPreset = "about" | "contact";
 
 type Preset = {
   bpm: number;
@@ -62,8 +62,9 @@ const PRESETS: Record<MusicPreset, Preset> = {
     pad: false,
     master: 0.54,
   },
-  /* mid-tempo chill pop — same progression, half-time drums, dreamy */
-  work: {
+  /* mid-tempo chill pop — the contact-footer track: same progression,
+     half-time drums, dreamy pads, gentle 8th arps */
+  contact: {
     bpm: 96,
     swing: 0.012,
     chords: [
@@ -81,28 +82,6 @@ const PRESETS: Record<MusicPreset, Preset> = {
     arpOct: 12,
     pad: true,
     master: 0.5,
-  },
-  /* upbeat lo-fi — Fmaj7 Em7 Dm7 Cmaj7, boom-bap kick, swung hats,
-     easy head-nod groove: cheerful and cozy, not dragging */
-  contact: {
-    bpm: 95,
-    swing: 0.03,
-    chords: [
-      [65, 69, 72, 76], // Fmaj7
-      [64, 67, 71, 74], // Em7
-      [62, 65, 69, 72], // Dm7
-      [60, 64, 67, 71], // Cmaj7
-    ],
-    kick: [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-    clap: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-    hat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
-    openHat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-    bass: [0, null, null, null, null, null, null, null, 7, null, null, null, null, null, null, null],
-    arp: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
-    arpOct: 12,
-    arpVel: 0.6,
-    pad: true,
-    master: 0.42,
   },
 };
 
@@ -201,21 +180,6 @@ function bassN(freq: number, t: number, dur: number, wave: OscillatorType = "saw
   o.stop(t + dur + 0.03);
 }
 
-/* vinyl crackle — tiny random pops for the lofi preset */
-function crackle(t: number) {
-  if (!ac || !drumBus) return;
-  const src = ac.createBufferSource();
-  src.buffer = noiseBuffer(0.014);
-  const f = ac.createBiquadFilter();
-  f.type = "highpass";
-  f.frequency.value = 3200;
-  const g = ac.createGain();
-  g.gain.setValueAtTime(0.015 + Math.random() * 0.025, t);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.014);
-  src.connect(f).connect(g).connect(drumBus);
-  src.start(t);
-}
-
 /* plucky lead — triangle + octave shimmer + optional square bite */
 function pluck(freq: number, t: number, bright = false, vel = 1) {
   if (!ac || !leadBus) return;
@@ -275,16 +239,15 @@ function schedule() {
     const chord = preset.chords[bar];
     const t = nextTime + (s16 % 4 === 2 ? preset.swing : 0);
 
-    if (preset.kick[s16]) kick(t, presetName === "contact" ? 0.24 : 0.5);
+    if (preset.kick[s16]) kick(t, 0.5);
     if (preset.clap[s16]) clap(t);
     if (preset.hat[s16]) hat(t);
     if (preset.openHat[s16]) hat(t, true);
-    if (presetName === "contact" && Math.random() < 0.035) crackle(t);
 
     const b = preset.bass[s16];
     if (b !== null && b !== undefined) {
       const root = chord[0] - 12;
-      bassN(midi(root + b), t, STEP * 1.8, presetName === "contact" ? "triangle" : "sawtooth");
+      bassN(midi(root + b), t, STEP * 1.8, "sawtooth");
     }
 
     if (preset.arp[s16]) {

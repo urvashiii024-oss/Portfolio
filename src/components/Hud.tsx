@@ -71,7 +71,9 @@ export default function Hud() {
     return () => io.disconnect();
   }, [pathname]);
 
-  const preset: MusicPreset = pathname === "/" ? "about" : contactInView ? "contact" : "work";
+  /* About's pop-punk track plays on / and /work; the chill-pop
+     track takes over when the contact footer scrolls into view */
+  const preset: MusicPreset = pathname === "/work" && contactInView ? "contact" : "about";
 
   /* follow the visitor between tracks while music is playing */
   useEffect(() => {
