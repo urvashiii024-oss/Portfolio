@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urvashi — Creative Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/index.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar portfolio-nav">
+        <div class="container-1200">
+            <a class="navbar-brand" href="index.html"><span class="brand-spark"></span>Urvashi</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container-1200">
+            <div class="hero-inner">
+                <div class="hero-text reveal">
+                    <span class="hero-eyebrow">Marketing &amp; Media Production</span>
+                    <h1 class="hero-headline">
+                        Creative<br>
+                        <span class="hl">portfolio</span>
+                    </h1>
+                    <p class="hero-sub">I craft campaigns, reels, and visual worlds that stop the scroll — strategy-first, personality always included.</p>
+                    <div class="hero-actions">
+                        <a href="#folders" class="pill-btn primary" data-tab="panel-work">View Work →</a>
+                        <a href="#folders" class="pill-btn secondary" data-tab="panel-contact">Get in Touch</a>
+                    </div>
+                </div>
+                <div class="hero-visual reveal">
+                    <div class="portrait-wrap">
+                        <div class="frame-sticker fs-heart">
+                            <svg viewBox="0 0 60 60"><path d="M30 52C12 40 4 30 4 20a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 10-8 20-26 32z" fill="#FF5CA8" stroke="#2B2326" stroke-width="3" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div class="frame-sticker fs-star">
+                            <svg viewBox="0 0 60 60"><path d="M30 4l7 18 19 3-15 13 5 19-16-10-16 10 5-19L4 25l19-3z" fill="#FFF49C" stroke="#2B2326" stroke-width="3" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div class="portrait-frame">
+                            <div class="portrait-photo">your<br>portrait<br>here</div>
+                        </div>
+                        <p class="portrait-signature">Urvashi — Mumbai</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive folder showcase -->
+    <section class="folders-section" id="folders">
+        <div class="folder-tabs" role="tablist">
+            <button class="folder-tab tab-about active" data-panel="panel-about" role="tab" aria-selected="true">About Me</button>
+            <button class="folder-tab tab-work" data-panel="panel-work" role="tab" aria-selected="false">Featured Work</button>
+            <button class="folder-tab tab-reels" data-panel="panel-reels" role="tab" aria-selected="false">Reels &amp; Video</button>
+            <button class="folder-tab tab-contact" data-panel="panel-contact" role="tab" aria-selected="false">Contact &amp; Resume</button>
+        </div>
+
+        <div class="folder-body">
+
+            <!-- Panel: Featured Work -->
+            <div class="folder-panel" id="panel-work" role="tabpanel">
+                <h2 class="panel-title">Featured Work</h2>
+                <p class="panel-sub">campaigns &amp; productions I'm proud of — click any card for the case study</p>
+                <div class="work-grid">
+                    <div class="work-card" data-project="editorial">
+                        <div class="card-media">
+                            <img class="card-img" src="images/thumbs/editorial.png" alt="Editorial Story">
+                            <span class="media-label">Editorial Story</span>
+                            <span class="card-sticker sticker-cherry">Featured</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Editorial Story</h3>
+                            <p class="p-summary">Photo-led editorial essay — shot, designed &amp; sequenced.</p>
+                            <div class="card-tags">
+                                <span class="metric-tag">Photography</span>
+                                <span class="metric-tag">Editorial Design</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="work-card" data-project="portraits">
+                        <div class="card-media tall">
+                            <img class="card-img" src="images/thumbs/portraits.png" alt="Portraits">
+                            <span class="media-label">Portraits</span>
+                            <span class="card-sticker sticker-mint">Series</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Portraits</h3>
+                            <p class="p-summary">Black-and-white portrait series — strangers to friends.</p>
+                            <div class="card-tags">
+                                <span class="metric-tag">Portrait Series</span>
+                                <span class="metric-tag">B&amp;W</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="work-card" data-project="product">
+                        <div class="card-media">
+                            <img class="card-img" src="images/thumbs/product.png" alt="Product">
+                            <span class="media-label">Product</span>
+                            <span class="card-sticker sticker-pink">Branding</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Product</h3>
+                            <p class="p-summary">Identity &amp; packaging system for a small-batch label.</p>
+                            <div class="card-tags">
+                                <span class="metric-tag">Branding</span>
+                                <span class="metric-tag">Packaging</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="work-card" data-project="fashion">
+                        <div class="card-media tall">
+                            <img class="card-img" src="images/thumbs/Fashion.png" alt="Fashion">
+                            <span class="media-label">Fashion</span>
+                            <span class="card-sticker sticker-yellow">Editorial</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Fashion</h3>
+                            <p class="p-summary">Fashion editorial exploring silhouette &amp; shadow.</p>
+                            <div class="card-tags">
+                                <span class="metric-tag">Editorial</span>
+                                <span class="metric-tag">Styling</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel: About Me -->
+            <div class="folder-panel active" id="panel-about" role="tabpanel">
+                <h2 class="panel-title">About Me</h2>
+                <p class="panel-sub">the human behind the campaigns</p>
+                <div class="about-grid">
+                    <div class="portrait-wrap">
+                        <div class="frame-sticker fs-heart">
+                            <svg viewBox="0 0 60 60"><path d="M30 52C12 40 4 30 4 20a13 13 0 0 1 26-3 13 13 0 0 1 26 3c0 10-8 20-26 32z" fill="#FF5CA8" stroke="#2B2326" stroke-width="3" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div class="frame-sticker fs-star">
+                            <svg viewBox="0 0 60 60"><path d="M30 4l7 18 19 3-15 13 5 19-16-10-16 10 5-19L4 25l19-3z" fill="#FFF49C" stroke="#2B2326" stroke-width="3" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div class="portrait-frame">
+                            <div class="portrait-photo">your<br>portrait<br>here</div>
+                        </div>
+                        <p class="portrait-signature">— Urvashi ♡</p>
+                    </div>
+                    <div class="notes-stack">
+                        <div class="sticky-note note-butter">
+                            <div class="note-tape"></div>
+                            <h3>hey, I'm Urvashi!</h3>
+                            <p>Marketing &amp; media production is my happy place — I live at the intersection of <strong>storytelling</strong>, <strong>visual craft</strong>, and <strong>what makes people hit save.</strong></p>
+                            <p>Every campaign starts with the story: who it's for, why it matters, and the one line people will repeat. Then I bring the production magic — shot lists, moodboards, edits, captions that convert.</p>
+                        </div>
+                        <div class="sticky-note note-blush">
+                            <div class="note-tape"></div>
+                            <h3>how I work</h3>
+                            <p>Strategy first, sparkle always. I treat every project like a mini movie — strong hook, clear message, enough personality to be remembered. No fluff, just content with a pulse.</p>
+                            <p>When I'm not editing reels, I'm probably thrift-shopping fits, collecting film cameras, or planning the next trip.</p>
+                        </div>
+                        <div class="sticky-note note-lavender">
+                            <div class="note-tape"></div>
+                            <h4>skills &amp; tools</h4>
+                            <div class="tool-list">
+                                <span>✦ Video Editing</span> — CapCut, Premiere<br>
+                                <span>✦ Production</span> — Shoot Direction, Set Styling<br>
+                                <span>✦ Strategy</span> — Social Growth, Content Calendars<br>
+                                <span>✦ Design</span> — Canva, Figma, Photoshop
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel: Reels & Video -->
+            <div class="folder-panel" id="panel-reels" role="tabpanel">
+                <h2 class="panel-title">Reels &amp; Video</h2>
+                <p class="panel-sub">vertical-first productions built for the feed — click for details</p>
+                <div class="reels-grid">
+                    <div class="reel-card" data-project="bts1">
+                        <div class="reel-media">
+                            <video class="reel-video" src="videos/bts1.MP4" muted playsinline preload="metadata"></video>
+                            <span class="media-label">▶ BTS One</span>
+                        </div>
+                        <div class="reel-body">
+                            <h3>Behind the Scenes 01</h3>
+                            <p class="r-meta">shoot diary · on set moments</p>
+                        </div>
+                    </div>
+                    <div class="reel-card" data-project="bts2">
+                        <div class="reel-media">
+                            <video class="reel-video" src="videos/bts2.MP4" muted playsinline preload="metadata"></video>
+                            <span class="media-label">▶ BTS Two</span>
+                        </div>
+                        <div class="reel-body">
+                            <h3>Behind the Scenes 02</h3>
+                            <p class="r-meta">lighting tests · set builds</p>
+                        </div>
+                    </div>
+                    <div class="reel-card" data-project="bts3">
+                        <div class="reel-media">
+                            <video class="reel-video" src="videos/bts3.MP4" muted playsinline preload="metadata"></video>
+                            <span class="media-label">▶ BTS Three</span>
+                        </div>
+                        <div class="reel-body">
+                            <h3>Behind the Scenes 03</h3>
+                            <p class="r-meta">creator moments · honest cuts</p>
+                        </div>
+                    </div>
+                    <div class="reel-card" data-project="line">
+                        <div class="reel-media">
+                            <video class="reel-video" src="videos/Urvashi-%20The%20line.mp4" muted playsinline preload="metadata"></video>
+                            <span class="media-label">▶ The Line</span>
+                        </div>
+                        <div class="reel-body">
+                            <h3>Urvashi — The Line</h3>
+                            <p class="r-meta">short film · personal project</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel: Contact & Resume -->
+            <div class="folder-panel" id="panel-contact" role="tabpanel">
+                <div class="contact-panel">
+                    <h2 class="panel-title">Contact &amp; Resume</h2>
+                    <p class="panel-sub">let's make something the internet can't ignore ✨</p>
+                    <form class="contact-form" id="contactForm">
+                        <input type="text" placeholder="Name" required aria-label="Name">
+                        <input type="email" placeholder="Email" required aria-label="Email">
+                        <textarea placeholder="Tell me about your project..." required aria-label="Message"></textarea>
+                        <button type="submit" class="send-btn">Send ✨</button>
+                    </form>
+                    <div class="contact-links">
+                        <a href="mailto:hello@urvashi.com">Email</a>
+                        <a href="#" target="_blank" rel="noopener">Instagram</a>
+                        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="#" target="_blank" rel="noopener">Pinterest</a>
+                    </div>
+                    <a href="#" class="resume-btn" download>⬇ Download Resume</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container-1200">
+            <p class="footer-brand">✦ Urvashi</p>
+            <p class="footer-copy">Marketing &amp; media production — Mumbai</p>
+            <div class="footer-socials">
+                <a href="#" target="_blank" rel="noopener">Instagram</a>
+                <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="#" target="_blank" rel="noopener">Behance</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Case study modal -->
+    <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+            <div class="modal-note">
+                <h3 id="modalTitle">Project</h3>
+                <p class="m-cat" id="modalCat">category</p>
+                <p id="modalDesc">Description goes here.</p>
+            </div>
+            <div class="modal-visual" id="modalVisual"></div>
+        </div>
+    </div>
+
+    <script src="JS/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
