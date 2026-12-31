@@ -81,7 +81,9 @@ const flower = (
 
 export default function GlassHero() {
   return (
-    <section id="top" className="bg-grid bg-grid-fade relative flex min-h-svh flex-col overflow-hidden">
+    <section id="top" className="relative flex min-h-svh flex-col overflow-hidden">
+      {/* blueprint grid — masked to fade at the edges, behind all content */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid bg-grid-fade" />
       {/* sticker field */}
       <Sticker className="left-[6%] top-[24%] hidden lg:block" fd={7} r={-12} delay={0.9}>
         {star}
