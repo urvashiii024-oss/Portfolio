@@ -271,15 +271,20 @@ body {
   }
   .cf-cut { position: static; height: auto; width: 44%; z-index: auto; }
   .cf1 { transform: rotate(-3deg) translateY(12px); }
-  .cf2 { transform: rotate(3deg) translateY(-10px); }
+  .cf2 { transform: rotate(3deg) translateY(-10px) scale(1.12); }
   .cf3 { transform: rotate(2deg); }
   .cf4 { transform: rotate(-2deg) translateY(10px); }
 
-  .ec-graffiti { font-size: 42px; top: 0; }
+  /* headline gets its own row above the photos */
+  .ec-graffiti {
+    position: static; display: block; width: 100%;
+    font-size: 40px; top: auto; transform: rotate(-6deg);
+    text-align: center; margin-bottom: 6px;
+  }
   .ec-n1, .ec-n2, .ec-arrow { display: none; }
   .ec-word { font-size: 15px; }
-  .ec-wo { left: 1%; top: 4%; transform: rotate(-5deg); }
-  .ec-wc { right: 1%; top: 4%; bottom: auto; transform: rotate(4deg); font-size: 13px; }
-  .ec-wd { left: 1%; bottom: 7%; transform: rotate(-3deg); }
+  .ec-wo { left: 0.5%; top: 3%; transform: rotate(-5deg); }
+  .ec-wc { right: 0.5%; top: 3%; bottom: auto; transform: rotate(4deg); font-size: 13px; }
+  .ec-wd { left: 0.5%; bottom: 5%; transform: rotate(-3deg); }
   .ec-scrib { left: 50%; right: auto; bottom: 8px; transform: translateX(-50%) rotate(-3deg); font-size: 17px; }
 }

@@ -374,7 +374,7 @@ export default function About() {
           <div className="grid gap-4 sm:grid-cols-3">
             {clips.map((c, i) => (
               <figure key={c.src}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] dark:from-[#2a1a12] dark:to-[#241422]">
+                <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] dark:from-[#2a1a12] dark:to-[#241422]">
                   <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[10px] leading-relaxed tracking-[0.2em] uppercase text-muted/60">
                     drop your clip<br />→ /videos/clip{i + 1}.mp4
                   </div>
@@ -385,7 +385,7 @@ export default function About() {
                     playsInline
                     preload="metadata"
                     onError={() => setBrokenClips((b) => ({ ...b, [i]: true }))}
-                    className={`absolute inset-0 h-full w-full object-contain ${brokenClips[i] ? "hidden" : ""}`}
+                    className={`absolute inset-0 h-full w-full object-cover ${brokenClips[i] ? "hidden" : ""}`}
                   />
                   <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-md backdrop-blur-sm">
