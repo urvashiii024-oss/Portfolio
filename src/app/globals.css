@@ -340,7 +340,7 @@ body {
   background: #fffdf2; padding: 2px 9px 3px; border-radius: 3px;
   box-shadow: 0 3px 0 rgba(20,10,25,.13);
 }
-.ec-n1 { top: 34.5%; left: 64%; writing-mode: vertical-rl; font-size: clamp(10px,1.2vw,13px); color: #7c3aed; transform: rotate(4deg); }
+.ec-n1 { top: 33%; left: 30.8%; font-size: clamp(10px,1.2vw,13px); color: #7c3aed; transform: rotate(-3deg); z-index: 7; }
 .ec-n2 { top: auto; right: auto; bottom: 2.5%; left: 19%; font-size: clamp(16px,2vw,26px); color: #0e7490; transform: rotate(7deg); }
 .ec-word {
   position: absolute; z-index: 5;
