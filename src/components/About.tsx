@@ -785,6 +785,18 @@ export default function About() {
               >
                 instagram
               </a>
+              {" · "}
+              <a
+                href="https://substack.com/@urvashi024"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-fg underline decoration-bubble decoration-2 underline-offset-4 transition-colors hover:text-bubble"
+              >
+                substack
+              </a>
+            </p>
+            <p className="mt-4 font-mono text-[10px] tracking-[0.24em] uppercase text-muted">
+              currently — open to internships · shooting the self-portrait series · editing at 3am
             </p>
           </motion.div>
         </div>
