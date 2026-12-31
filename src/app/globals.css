@@ -218,7 +218,7 @@ body {
   box-shadow: 0 18px 38px rgba(20,10,25,.4);
 }
 .dark .cf-hero { background: #f2ede4; }
-.cf-hero > img { height: 240px; width: auto; }
+.cf-hero > img { height: 252px; width: auto; }
 
 /* masking tape — translucent cream washi strips on photo corners */
 .tape {
@@ -237,11 +237,11 @@ body {
 .tape.br { bottom: -9px; right: 14%; transform: rotate(-38deg); }
 
 /* open editorial grid — cutouts in clean left/right columns, clear of the hero */
-.cf1 { height: 170px; left: 2%; top: 46%; transform: rotate(-6deg); z-index: 2; }
-.cf3 { height: 175px; left: 1%; top: 9%; transform: rotate(-8deg); z-index: 2; }
+.cf1 { height: 182px; left: 2%; top: 46%; transform: rotate(-6deg); z-index: 2; }
+.cf3 { height: 188px; left: 1%; top: 8%; transform: rotate(-8deg); z-index: 2; }
 /* portrait cutouts (3:4) */
-.cf2 { height: 285px; right: 4.5%; top: 3%; transform: rotate(3deg); z-index: 2; }
-.cf4 { height: 150px; right: 4%; bottom: 8%; transform: rotate(4deg); z-index: 1; }
+.cf2 { height: 298px; right: 4.5%; top: 2%; transform: rotate(3deg); z-index: 2; }
+.cf4 { height: 162px; right: 4%; bottom: 7%; transform: rotate(4deg); z-index: 1; }
 .ec-graffiti {
   position: absolute; left: 50%; top: 16%;
   transform: translate(-50%,-50%) rotate(-6deg);
@@ -326,6 +326,22 @@ body {
 .ec-d4 { width: 96px; left: 28%; bottom: 12%; }
 .ec-d5 { width: 44px; right: 26%; top: 40%; filter: drop-shadow(0 0 7px rgba(255,79,163,.75)); }
 .ec-d6 { width: 46px; left: 29%; top: 59%; }
+
+/* torn phrase scraps — little found-text bits layered into the seams */
+.ec-scrap {
+  padding: 4px 10px 5px; background: #fffdf4; color: #2b1530;
+  font-family: var(--font-marker), cursive; font-size: 15px; line-height: 1.1;
+  box-shadow: 0 4px 0 rgba(20,10,25,.14); border-radius: 2px;
+  white-space: nowrap;
+}
+.ec-s1 { left: 63%; top: 21%; transform: rotate(-7deg); font-family: Georgia, serif; font-style: italic; font-size: 13px; }
+.ec-s2 { left: 33%; bottom: 12%; transform: rotate(5deg); color: #d61f7f; }
+.ec-s3 { right: 27%; top: 24%; transform: rotate(-6deg); font-size: 17px; color: #0e7490; }
+.ec-s4 { left: 30%; top: 33%; transform: rotate(3deg); font-size: 13px; color: #15803d; }
+
+/* loose washi tape stuck straight onto the grid */
+.ec-tl1 { left: 46%; top: 7%; width: 64px; transform: rotate(18deg); }
+.ec-tl2 { right: 34%; bottom: 21%; width: 58px; transform: rotate(-28deg); }
 .ec-word small { display: block; font-size: .62em; opacity: .75; }
 .ec-w-pink { color: #d61f7f; } .ec-w-teal { color: #0e7490; }
 .ec-w-green { color: #15803d; }

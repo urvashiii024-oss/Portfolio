@@ -417,6 +417,15 @@ export default function About() {
           </div>
           <div className="ec-seam ec-bgtype" aria-hidden="true">✿ memory archive ✿</div>
 
+          {/* torn phrase scraps — the little found-text bits from the inspo spreads */}
+          <div className="ec-extra ec-scrap ec-s1">free as the ocean</div>
+          <div className="ec-extra ec-scrap ec-s2">thank you!! ↴</div>
+          <div className="ec-extra ec-scrap ec-s3">xoxo</div>
+          <div className="ec-extra ec-scrap ec-s4">manifesting ✿</div>
+          {/* loose washi tape strips stuck straight onto the grid */}
+          <i className="ec-extra tape ec-tl1" />
+          <i className="ec-extra tape ec-tl2" />
+
           {/* y2k digicam doodles tucked into the seams */}
           <svg className="ec-extra ec-d1" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M20 20 m0 -3 a3 3 0 1 1 -3 3 a6 6 0 1 1 6 -6 a10 10 0 1 1 -10 10 a14 14 0 1 1 14 -14" stroke="#ff4fa3" strokeWidth="2.4" strokeLinecap="round" />
