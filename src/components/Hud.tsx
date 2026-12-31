@@ -104,8 +104,8 @@ export default function Hud() {
           >
             About
           </a>
-          <a href="/index#work" className="text-muted transition-colors hover:text-fg">Index</a>
-          <a href="/index#contact" className="text-muted transition-colors hover:text-fg">Contact</a>
+          <a href="/work#work" className="text-muted transition-colors hover:text-fg">Index</a>
+          <a href="/work#contact" className="text-muted transition-colors hover:text-fg">Contact</a>
         </nav>
 
         <div className="flex shrink-0 items-center gap-3 sm:gap-5">
