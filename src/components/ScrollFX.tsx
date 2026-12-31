@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 
-const MAX_TILT = 10;
-const MAX_DEPTH = 90;
-const MIN_SCALE = 0.95;
-const PERSPECTIVE = 1200;
+const MAX_TILT = 22;
+const MAX_DEPTH = 160;
+const MIN_SCALE = 0.9;
+const PERSPECTIVE = 1000;
 const PARALLAX = 0.025;
 const RESCAN_MS = 500;
 
