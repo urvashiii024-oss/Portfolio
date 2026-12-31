@@ -18,7 +18,7 @@ const GLYPHS = "!<>-_/[]{}=+*^?#·—";
 function Thumb({ project, className }: { project: Project; className?: string }) {
   return (
     <span
-      className={`pointer-events-none relative block overflow-hidden rounded-lg border border-line ${className ?? ""}`}
+      className={`scroll-tilt pointer-events-none relative block overflow-hidden rounded-lg border border-line ${className ?? ""}`}
     >
       <ProjectArt project={project} className="absolute inset-0 h-full w-full" />
       {project.file ? (

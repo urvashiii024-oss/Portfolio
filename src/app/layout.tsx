@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, IBM_Plex_Mono, DM_Serif_Display, Permanent_Marker, Caveat } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import ScrollFX from "@/components/ScrollFX";
 import Hud from "@/components/Hud";
 
 const inter = Inter({
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="grain min-h-full flex flex-col bg-bg text-fg">
         <SmoothScroll>
+          <ScrollFX />
           <Hud />
           {children}
         </SmoothScroll>

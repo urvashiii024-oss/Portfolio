@@ -91,7 +91,7 @@ export default function Footer() {
                 href={s.href}
                 target={s.href === "#" ? undefined : "_blank"}
                 rel="noopener noreferrer"
-                className="group w-40 overflow-hidden rounded-2xl border border-line bg-card transition-transform duration-300 hover:-translate-y-1.5"
+                className="scroll-tilt group w-40 overflow-hidden rounded-2xl border border-line bg-card transition-transform duration-300 hover:-translate-y-1.5"
               >
                 <div
                   className="flex aspect-[4/3] items-center justify-center"

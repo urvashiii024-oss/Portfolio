@@ -113,6 +113,12 @@ const twinkles = Array.from({ length: 26 }, (_, i) => ({
   color: ["#ff4fa3", "#6fc3ff", "#c9a7f5", "#a855f7"][i % 4],
 }));
 
+const crosshairs = [
+  { left: "11%", top: "16%" }, { left: "47%", top: "10%" }, { left: "83%", top: "28%" },
+  { left: "5%", top: "50%" }, { left: "56%", top: "57%" }, { left: "89%", top: "64%" },
+  { left: "18%", top: "76%" }, { left: "63%", top: "83%" },
+];
+
 const columns = [
   { h: "listening to", items: ["hyperpop at 2am", "the same 3 albums", "lofi for editing"] },
   { h: "watching", items: ["Y2K documentaries", "whatever's trending", "the same comfort film"] },
@@ -208,11 +214,12 @@ export default function About() {
         {twinkles.map((t, i) => (
           <span
             key={i}
-            className="twinkle absolute font-mono"
+            className="twinkle parallax absolute font-mono"
             style={{
               left: t.left, top: t.top, fontSize: t.size,
               color: t.color,
               "--td": `${t.dur}s`,
+              "--depth": 0.35 + (i % 4) * 0.22,
               animationDelay: `${t.delay}s`,
             } as CSSProperties}
           >
@@ -231,6 +238,19 @@ export default function About() {
             "radial-gradient(560px circle at var(--mx, 50%) var(--my, 35%), rgba(255,79,163,0.09), transparent 65%)",
         }}
       />
+
+      {/* grid crosshair markers — desktop only */}
+      <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true">
+        {crosshairs.map((c, i) => (
+          <span
+            key={i}
+            className="absolute font-mono text-[11px] leading-none text-bubble/30"
+            style={{ left: c.left, top: c.top }}
+          >
+            +
+          </span>
+        ))}
+      </div>
 
       {/* hero */}
       <section className="relative mx-auto max-w-[1600px] px-5 pb-16 md:px-[6%] md:pb-24">
@@ -291,24 +311,24 @@ export default function About() {
           onPointerUp={onDragEnd}
           onPointerCancel={onDragEnd}
         >
-          <div className="ec-graffiti" data-drag>ME!!!</div>
-          <span className="ec-spark floaty" style={{ left: "7%", top: "9%", "--r": "-10deg", "--fd": "5s" } as CSSProperties}>✦</span>
-          <span className="ec-spark s2 floaty" style={{ left: "20%", top: "4%", "--r": "14deg", "--fd": "6.5s" } as CSSProperties}>✧</span>
-          <span className="ec-spark s3 floaty" style={{ right: "30%", top: "5%", "--r": "-8deg", "--fd": "4.5s" } as CSSProperties}>✦</span>
-          <span className="ec-spark s4 floaty" style={{ right: "8%", top: "38%", "--r": "10deg", "--fd": "5.8s" } as CSSProperties}>✧</span>
-          <span className="ec-spark floaty" style={{ left: "34%", bottom: "4%", "--r": "6deg", "--fd": "6s" } as CSSProperties}>✦</span>
-          <span className="ec-spark s3 floaty" style={{ left: "2%", top: "55%", "--r": "-14deg", "--fd": "5.2s" } as CSSProperties}>✧</span>
-          <img className="cf-cut cf3" src="/photos/cutout3.png" alt="" draggable={false} data-drag />
-          <img className="cf-cut cf4" src="/photos/cutout4-v2.png" alt="" draggable={false} data-drag />
-          <img className="cf-cut cf2" src="/photos/cutout2.png" alt="" draggable={false} data-drag />
-          <img className="cf-cut cf1" src="/photos/cutout1.png" alt="" draggable={false} data-drag />
-          <svg className="ec-arrow" viewBox="0 0 24 24" fill="#2b1530"><path d="M4 2 L4 19 L8.5 15.5 L11.5 21 L14 19.8 L11 14.5 L17 14 Z" /></svg>
-          <div className="ec-note ec-n1" data-drag>this one!! ↴</div>
-          <div className="ec-note ec-n2" data-drag>iconic.</div>
-          <div className="ec-scrib" data-drag>urvashi ✿ est. mmxxiv</div>
-          <div className="ec-word ec-w-pink ec-wo" data-drag>professional<br />overthinker</div>
-          <div className="ec-word ec-w-teal ec-wc" data-drag>camera roll menace</div>
-          <div className="ec-word ec-w-green ec-wd" data-drag>deadline<br />survivor</div>
+          <div className="ec-graffiti parallax" data-drag style={{ "--depth": 0.8 } as CSSProperties}>ME!!!</div>
+          <span className="ec-spark floaty parallax" style={{ left: "7%", top: "9%", "--r": "-10deg", "--fd": "5s", "--depth": 0.6 } as CSSProperties}>✦</span>
+          <span className="ec-spark s2 floaty parallax" style={{ left: "20%", top: "4%", "--r": "14deg", "--fd": "6.5s", "--depth": 0.9 } as CSSProperties}>✧</span>
+          <span className="ec-spark s3 floaty parallax" style={{ right: "30%", top: "5%", "--r": "-8deg", "--fd": "4.5s", "--depth": 0.5 } as CSSProperties}>✦</span>
+          <span className="ec-spark s4 floaty parallax" style={{ right: "8%", top: "38%", "--r": "10deg", "--fd": "5.8s", "--depth": 1 } as CSSProperties}>✧</span>
+          <span className="ec-spark floaty parallax" style={{ left: "34%", bottom: "4%", "--r": "6deg", "--fd": "6s", "--depth": 0.7 } as CSSProperties}>✦</span>
+          <span className="ec-spark s3 floaty parallax" style={{ left: "2%", top: "55%", "--r": "-14deg", "--fd": "5.2s", "--depth": 0.85 } as CSSProperties}>✧</span>
+          <img className="cf-cut cf3 parallax" src="/photos/cutout3.png" alt="" draggable={false} data-drag style={{ "--depth": 0.5 } as CSSProperties} />
+          <img className="cf-cut cf4 parallax" src="/photos/cutout4-v2.png" alt="" draggable={false} data-drag style={{ "--depth": 0.7 } as CSSProperties} />
+          <img className="cf-cut cf2 parallax" src="/photos/cutout2.png" alt="" draggable={false} data-drag style={{ "--depth": 0.9 } as CSSProperties} />
+          <img className="cf-cut cf1 parallax" src="/photos/cutout1.png" alt="" draggable={false} data-drag style={{ "--depth": 0.6 } as CSSProperties} />
+          <svg className="ec-arrow parallax" viewBox="0 0 24 24" fill="#2b1530" style={{ "--depth": 0.75 } as CSSProperties}><path d="M4 2 L4 19 L8.5 15.5 L11.5 21 L14 19.8 L11 14.5 L17 14 Z" /></svg>
+          <div className="ec-note ec-n1 parallax" data-drag style={{ "--depth": 1 } as CSSProperties}>this one!! ↴</div>
+          <div className="ec-note ec-n2 parallax" data-drag style={{ "--depth": 0.9 } as CSSProperties}>iconic.</div>
+          <div className="ec-scrib parallax" data-drag style={{ "--depth": 0.7 } as CSSProperties}>urvashi ✿ est. mmxxiv</div>
+          <div className="ec-word ec-w-pink ec-wo parallax" data-drag style={{ "--depth": 1.1 } as CSSProperties}>professional<br />overthinker</div>
+          <div className="ec-word ec-w-teal ec-wc parallax" data-drag style={{ "--depth": 0.8 } as CSSProperties}>camera roll menace</div>
+          <div className="ec-word ec-w-green ec-wd parallax" data-drag style={{ "--depth": 0.95 } as CSSProperties}>deadline<br />survivor</div>
         </motion.div>
       </section>
 
@@ -431,7 +451,7 @@ export default function About() {
           <div className="grid gap-4 sm:grid-cols-3">
             {clips.map((c, i) => (
               <figure key={c.src}>
-                <div className="group relative aspect-video overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] dark:from-[#2a1a12] dark:to-[#241422]">
+                <div className="group scroll-tilt relative aspect-video overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] dark:from-[#2a1a12] dark:to-[#241422]">
                   <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[10px] leading-relaxed tracking-[0.2em] uppercase text-muted/60">
                     drop your clip<br />→ /videos/clip{i + 1}.mp4
                   </div>
