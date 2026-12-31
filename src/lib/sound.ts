@@ -33,14 +33,16 @@ type Preset = {
   bass: (number | null)[];          // 16 steps, semitone offset vs root-12
   arp: number[];                    // 16 steps where pluck fires
   arpOct: number;
+  bright?: boolean;                 // extra square shimmer on plucks
   pad: boolean;
   master: number;
 };
 
 const PRESETS: Record<MusicPreset, Preset> = {
-  /* high-energy girly pop — C G Am F, four-floor, 16th plucks, bright pad */
+  /* high-energy girly pop-punk — C G Am F, four-floor, busy 16th
+     plucks, driving 8th bass, no pad: bright and chirpy */
   about: {
-    bpm: 118,
+    bpm: 124,
     swing: 0,
     chords: [
       [60, 64, 67], // C
@@ -49,14 +51,15 @@ const PRESETS: Record<MusicPreset, Preset> = {
       [65, 69, 72], // F
     ],
     kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
-    clap: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    clap: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
     hat: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    openHat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-    bass: [0, null, 0, 12, null, 0, null, 12, 0, null, 12, null, 0, null, 10, null],
+    openHat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+    bass: [0, null, 0, null, 12, null, 0, null, 0, null, 12, null, 0, null, 10, null],
     arp: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     arpOct: 12,
-    pad: true,
-    master: 0.52,
+    bright: true,
+    pad: false,
+    master: 0.54,
   },
   /* mid-tempo chill pop — same progression, half-time drums, dreamy */
   work: {
@@ -195,16 +198,21 @@ function bassN(freq: number, t: number, dur: number, wave: OscillatorType = "saw
   o.stop(t + dur + 0.03);
 }
 
-/* plucky lead — triangle + octave shimmer, fast decay */
-function pluck(freq: number, t: number) {
+/* plucky lead — triangle + octave shimmer + optional square bite */
+function pluck(freq: number, t: number, bright = false) {
   if (!ac || !leadBus) return;
   const g = ac.createGain();
   g.gain.setValueAtTime(0, t);
   g.gain.linearRampToValueAtTime(0.12, t + 0.006);
   g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-  for (const [type, det, gv] of [["triangle", 0, 1], ["sine", 1200, 0.4]] as const) {
+  const voices: [OscillatorType, number, number][] = [
+    ["triangle", 0, 1],
+    ["sine", 1200, 0.4],
+  ];
+  if (bright) voices.push(["square", -1200, 0.16]);
+  for (const [type, det, gv] of voices) {
     const o = ac.createOscillator();
-    o.type = type as OscillatorType;
+    o.type = type;
     o.frequency.value = type === "sine" ? freq * 2 : freq;
     o.detune.value = det;
     const og = ac.createGain();
@@ -262,7 +270,7 @@ function schedule() {
 
     if (preset.arp[s16]) {
       const tone = chord[(Math.floor(step / 2) + bar) % chord.length] + preset.arpOct;
-      pluck(midi(tone), t);
+      pluck(midi(tone), t, preset.bright === true);
     }
 
     if (preset.pad && s16 === 0) {
