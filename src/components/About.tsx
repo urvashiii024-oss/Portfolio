@@ -106,7 +106,7 @@ const memories = [
   "/photos/mem-02.jpg",
   "/photos/mem-03.jpg",
   "/photos/mem-04.jpg",
-  "/photos/mem-07.jpg",
+  "/photos/mem-06.jpg",
 ];
 
 const EMAIL = "urvashiii024@gmail.com";
@@ -329,7 +329,7 @@ export default function About() {
           <span className="ec-spark s3 floaty" style={{ left: "2%", top: "55%", "--r": "-14deg", "--fd": "5.2s", "--depth": 0.85 } as CSSProperties}>✧</span>
           {/* hero formal portrait — big taped print at centre stage */}
           <span className="cf-wrap cf-hero" data-drag>
-            <img src="/photos/mem-06.jpg" alt="" draggable={false} />
+            <img src="/photos/mem-07.jpg" alt="" draggable={false} />
             <i className="tape tl" /><i className="tape tr" />
           </span>
           <span className="cf-wrap cf3" data-drag>

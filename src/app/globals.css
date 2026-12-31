@@ -209,14 +209,14 @@ body {
 
 /* hero formal print — big taped polaroid at centre stage */
 .cf-hero {
-  left: 50%; top: 46%;
+  left: 50%; top: 63%;
   transform: translate(-50%,-50%) rotate(-2deg);
   z-index: 6;
   background: #fff; padding: 8px 8px 26px; border-radius: 4px;
   box-shadow: 0 18px 38px rgba(20,10,25,.4);
 }
 .dark .cf-hero { background: #f2ede4; }
-.cf-hero > img { height: 300px; width: auto; }
+.cf-hero > img { height: 240px; width: auto; }
 
 /* masking tape — translucent cream washi strips on photo corners */
 .tape {
@@ -234,12 +234,12 @@ body {
 .tape.tr { top: -9px; right: 14%; transform: rotate(42deg); }
 .tape.br { bottom: -9px; right: 14%; transform: rotate(-38deg); }
 
-/* landscape cutouts (4:3) — kept smaller so they don't swamp the cluster */
-.cf1 { height: 185px; left: 30%; top: 66%; transform: rotate(-7deg); z-index: 2; }
-.cf3 { height: 195px; left: 4%; bottom: -1%; transform: rotate(-8deg); z-index: 2; }
+/* open editorial grid — cutouts in clean left/right columns, clear of the hero */
+.cf1 { height: 170px; left: 2%; top: 46%; transform: rotate(-6deg); z-index: 2; }
+.cf3 { height: 175px; left: 1%; top: 9%; transform: rotate(-8deg); z-index: 2; }
 /* portrait cutouts (3:4) */
-.cf2 { height: 320px; right: 13%; top: 0.5%; transform: rotate(3deg); z-index: 2; }
-.cf4 { height: 205px; right: 7%; bottom: 7%; transform: rotate(4deg); z-index: 1; }
+.cf2 { height: 285px; right: 4.5%; top: 3%; transform: rotate(3deg); z-index: 2; }
+.cf4 { height: 150px; right: 4%; bottom: 8%; transform: rotate(4deg); z-index: 1; }
 .ec-graffiti {
   position: absolute; left: 50%; top: 16%;
   transform: translate(-50%,-50%) rotate(-6deg);
@@ -254,8 +254,8 @@ body {
   background: #fffdf2; padding: 2px 9px 3px; border-radius: 3px;
   box-shadow: 0 3px 0 rgba(20,10,25,.13);
 }
-.ec-n1 { top: 14%; left: 13%; font-size: clamp(18px,2.4vw,30px); color: #7c3aed; transform: rotate(-8deg); }
-.ec-n2 { top: 11%; right: 21%; font-size: clamp(16px,2vw,26px); color: #0e7490; transform: rotate(7deg); }
+.ec-n1 { top: 11%; left: 27%; font-size: clamp(18px,2.4vw,30px); color: #7c3aed; transform: rotate(-8deg); }
+.ec-n2 { top: 10%; right: 26%; font-size: clamp(16px,2vw,26px); color: #0e7490; transform: rotate(7deg); }
 .ec-vert {
   writing-mode: vertical-rl;
   right: 1.2%; top: 30%;
@@ -272,19 +272,19 @@ body {
 }
 /* zine ephemera + hand-drawn scribbles */
 .ec-extra { position: absolute; z-index: 3; pointer-events: none; }
-.ec-scrib-a { width: 240px; left: 0%; top: 44%; transform: rotate(-5deg); }
-.ec-scrib-b { width: 150px; right: 17%; top: 15%; transform: rotate(4deg); }
-.ec-x1 { width: 122px; left: 38%; top: 5%; transform: rotate(6deg); }
-.ec-x2 { width: 66px; right: 24%; bottom: 11%; transform: rotate(-9deg); }
-.ec-x3 { width: 48px; right: 4%; top: 34%; transform: rotate(12deg); }
-.ec-x4 { width: 40px; height: 40px; left: 8%; bottom: 16%; transform: rotate(-12deg); }
+.ec-scrib-a { width: 250px; left: 22%; top: 42%; transform: rotate(-5deg); }
+.ec-scrib-b { width: 150px; right: 23%; top: 14.5%; transform: rotate(4deg); }
+.ec-x1 { width: 122px; left: 36%; top: 3%; transform: rotate(6deg); }
+.ec-x2 { width: 66px; right: 22%; bottom: 12%; transform: rotate(-9deg); }
+.ec-x3 { width: 48px; left: 27%; top: 27%; transform: rotate(12deg); }
+.ec-x4 { width: 40px; height: 40px; left: 9%; bottom: 13%; transform: rotate(-12deg); }
 .ec-x4 svg { width: 100%; height: auto; display: block; }
 .ec-word small { display: block; font-size: .62em; opacity: .75; }
 .ec-w-pink { color: #d61f7f; } .ec-w-teal { color: #0e7490; }
 .ec-w-green { color: #15803d; }
 /* margin notes anchored to photo edges */
-.ec-wo { left: 4%; top: 52%; transform: rotate(-6deg); }
-.ec-wc { right: 3%; bottom: 1%; transform: rotate(-3deg); font-size: clamp(15px,1.8vw,22px); }
+.ec-wo { left: 26%; top: 47%; transform: rotate(-6deg); }
+.ec-wc { right: 3%; bottom: 0.5%; transform: rotate(-3deg); font-size: clamp(15px,1.8vw,22px); }
 .ec-wd { left: 1.5%; bottom: 3%; transform: rotate(3deg); }
 .ec-arrow { position: absolute; top: 24%; left: 30%; width: 44px; height: 44px; z-index: 5; transform: rotate(-15deg); }
 .ec-scrib {
