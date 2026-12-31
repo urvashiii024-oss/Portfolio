@@ -22,7 +22,7 @@ export default function ScrollFX() {
     const pick = () => {
       const y = window.scrollY;
       cards = Array.from(
-        document.querySelectorAll<HTMLElement>(".scroll-tilt")
+        document.querySelectorAll<HTMLElement>("main > *:not(.fx-skip)")
       )
         .filter((el) => el.isConnected)
         .map((el) => {

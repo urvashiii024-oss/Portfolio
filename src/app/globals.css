@@ -302,8 +302,8 @@ body {
   .parallax { translate: none; }
 }
 
-/* 3D drum curve on media cards — transform written per-frame by ScrollFX */
-.scroll-tilt {
+/* 3D drum curve on top-level page blocks — transform written per-frame by ScrollFX */
+main > * {
   transform-origin: 50% 50%;
   will-change: transform;
 }

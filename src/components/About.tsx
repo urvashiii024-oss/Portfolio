@@ -211,7 +211,7 @@ export default function About() {
     <>
     <main ref={hostRef} onClick={onClick} onPointerMove={onGlowMove} className="bg-grid relative overflow-hidden pt-24 md:pt-28">
       {/* twinkling starfield */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div className="fx-skip pointer-events-none absolute inset-0" aria-hidden="true">
         {twinkles.map((t, i) => (
           <span
             key={i}
@@ -233,7 +233,7 @@ export default function About() {
       <div
         ref={glowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden md:block"
+        className="fx-skip pointer-events-none absolute inset-0 hidden md:block"
         style={{
           background:
             "radial-gradient(560px circle at var(--mx, 50%) var(--my, 35%), rgba(255,79,163,0.09), transparent 65%)",
@@ -241,7 +241,7 @@ export default function About() {
       />
 
       {/* grid crosshair markers — desktop only */}
-      <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true">
+      <div className="fx-skip pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true">
         {crosshairs.map((c, i) => (
           <span
             key={i}
@@ -434,7 +434,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.55, delay: i * 0.05, ease }}
-                className="scroll-tilt group rounded-2xl border border-line bg-card p-6 transition-transform duration-300 hover:-translate-y-1"
+                className="group rounded-2xl border border-line bg-card p-6 transition-transform duration-300 hover:-translate-y-1"
               >
                 <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-bubble">
                   {String(i + 1).padStart(2, "0")} — hobby
@@ -452,7 +452,7 @@ export default function About() {
           <div className="grid gap-4 sm:grid-cols-3">
             {clips.map((c, i) => (
               <figure key={c.src}>
-                <div className="group scroll-tilt relative aspect-video overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] dark:from-[#2a1a12] dark:to-[#241422]">
+                <div className="group relative aspect-video overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] dark:from-[#2a1a12] dark:to-[#241422]">
                   <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[10px] leading-relaxed tracking-[0.2em] uppercase text-muted/60">
                     drop your clip<br />→ /videos/clip{i + 1}.mp4
                   </div>
@@ -521,7 +521,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.55, delay: i * 0.07, ease }}
-                className="scroll-tilt group flex items-center justify-between gap-4 rounded-2xl border border-line bg-card px-6 py-5 transition-transform duration-300 hover:-translate-y-1"
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-card px-6 py-5 transition-transform duration-300 hover:-translate-y-1"
               >
                 <span className="min-w-0">
                   <span className="block font-mono text-[9px] tracking-[0.24em] uppercase text-bubble">
