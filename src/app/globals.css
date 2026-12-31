@@ -415,8 +415,24 @@ body {
   z-index: 2;
 }
 
-/* desktop-only: collage stickers become grabbable (mobile stays locked) */
+/* arrange mode toolbar + unlocked dragging (desktop only) */
+.arrange-bar {
+  position: absolute; top: 14px; right: 14px; z-index: 50;
+  display: none; gap: 8px;
+}
+.abtn {
+  font-family: var(--font-plex-mono), monospace; font-size: 10px;
+  letter-spacing: .15em; text-transform: uppercase;
+  padding: 7px 12px; border-radius: 999px;
+  border: 1.5px solid #ff4fa3; background: rgba(20,10,25,.72);
+  color: #ff9ecb; cursor: pointer; backdrop-filter: blur(6px);
+  transition: all .2s;
+}
+.abtn:hover { background: #ff4fa3; color: #2b1530; }
+.abtn-on { background: #ff4fa3; color: #2b1530; }
+
 @media (min-width: 701px) {
+  .arrange-bar { display: flex; }
   .cf-field [data-drag] {
     pointer-events: auto;
     cursor: grab;
@@ -424,6 +440,9 @@ body {
     -webkit-user-drag: none;
   }
   .cf-field [data-drag]:active { cursor: grabbing; }
+  /* arrange mode — every collage child becomes grabbable */
+  .cf-field.arrange > * { pointer-events: auto; cursor: grab; }
+  .cf-field.arrange > .arrange-sel { outline: 2px dashed #ff4fa3; outline-offset: 3px; }
 }
 
 @media (max-width: 700px) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { projects } from "@/lib/projects";
@@ -170,8 +170,69 @@ export default function About() {
   const [brokenClips, setBrokenClips] = useState<Record<number, boolean>>({});
   const [playingClips, setPlayingClips] = useState<Record<number, boolean>>({});
   const [copied, setCopied] = useState(false);
+  const [arrange, setArrange] = useState(false);
+  const [layoutCopied, setLayoutCopied] = useState(false);
   const glowRef = useRef<HTMLDivElement>(null);
+  const arrangeRef = useRef(false);
+  const sel = useRef<HTMLElement | null>(null);
   const drag = useRef<{ el: HTMLElement; sx: number; sy: number; bx: number; by: number } | null>(null);
+
+  arrangeRef.current = arrange;
+
+  /* persist manual collage layout */
+  const saveLayout = useCallback(() => {
+    const field = document.querySelector(".cf-field");
+    if (!field) return;
+    const out: Record<string, [number, number]> = {};
+    Array.from(field.children).forEach((el, i) => {
+      const t = (el as HTMLElement).dataset;
+      if (t?.tx || t?.ty) out[String(i)] = [parseFloat(t.tx || "0"), parseFloat(t.ty || "0")];
+    });
+    try { localStorage.setItem("about-collage-v1", JSON.stringify(out)); } catch { /* private mode */ }
+  }, []);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("about-collage-v1");
+      if (!raw) return;
+      const map = JSON.parse(raw) as Record<string, [number, number]>;
+      const field = document.querySelector(".cf-field");
+      if (!field) return;
+      Object.entries(map).forEach(([i, [x, y]]) => {
+        const el = field.children[Number(i)] as HTMLElement | undefined;
+        if (!el) return;
+        el.style.translate = `${x}px ${y}px`;
+        el.dataset.tx = String(x);
+        el.dataset.ty = String(y);
+      });
+    } catch { /* ignore corrupt layout */ }
+  }, []);
+
+  const copyLayout = useCallback(async () => {
+    const field = document.querySelector(".cf-field");
+    if (!field) return;
+    const out = Array.from(field.children).map((el, i) => {
+      const t = (el as HTMLElement).dataset;
+      return { i, x: parseFloat(t?.tx || "0"), y: parseFloat(t?.ty || "0") };
+    }).filter((o) => o.x !== 0 || o.y !== 0);
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(out));
+      setLayoutCopied(true);
+      setTimeout(() => setLayoutCopied(false), 2000);
+    } catch { /* clipboard unavailable */ }
+  }, []);
+
+  const resetLayout = useCallback(() => {
+    const field = document.querySelector(".cf-field");
+    if (!field) return;
+    Array.from(field.children).forEach((el) => {
+      const h = el as HTMLElement;
+      h.style.translate = "";
+      delete h.dataset.tx;
+      delete h.dataset.ty;
+    });
+    try { localStorage.removeItem("about-collage-v1"); } catch { /* noop */ }
+  }, []);
 
   /* cursor spotlight — soft pink glow trailing the pointer over the grid */
   const onGlowMove = (e: ReactPointerEvent<HTMLElement>) => {
@@ -182,17 +243,21 @@ export default function About() {
     el.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
 
-  /* draggable collage stickers — desktop pointers only, touch stays locked */
+  /* draggable collage stickers — desktop pointers; arrange mode unlocks every child */
   const onDragDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch") return;
-    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-drag]");
-    if (!el) return;
+    const el = (e.target as HTMLElement).closest<HTMLElement>(
+      arrangeRef.current ? ".cf-field > *" : "[data-drag]"
+    );
+    if (!el || el.classList.contains("cf-field")) return;
     e.preventDefault();
     const bx = parseFloat(el.dataset.tx ?? "") || 0;
     const by = parseFloat(el.dataset.ty ?? "") || 0;
     drag.current = { el, sx: e.clientX, sy: e.clientY, bx, by };
     el.setPointerCapture(e.pointerId);
     el.style.zIndex = "40";
+    sel.current = el;
+    el.classList.add("arrange-sel");
   };
   const onDragMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const d = drag.current;
@@ -209,7 +274,28 @@ export default function About() {
     drag.current = null;
     try { d.el.releasePointerCapture(e.pointerId); } catch { /* already released */ }
     d.el.style.zIndex = "";
+    saveLayout();
   };
+
+  /* arrow-key nudging for the selected collage item (arrange mode) */
+  useEffect(() => {
+    if (!arrange) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setArrange(false); return; }
+      const el = sel.current;
+      if (!el || !["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      e.preventDefault();
+      const step = e.shiftKey ? 24 : 8;
+      const dx = parseFloat(el.dataset.tx || "0") + (e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0);
+      const dy = parseFloat(el.dataset.ty || "0") + (e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0);
+      el.style.translate = `${dx}px ${dy}px`;
+      el.dataset.tx = String(dx);
+      el.dataset.ty = String(dy);
+      saveLayout();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [arrange, saveLayout]);
 
   const copyEmail = useCallback(async () => {
     try {
@@ -335,12 +421,31 @@ export default function About() {
           </a>
         </motion.div>
 
+        {/* arrange mode toolbar — drag anything, nudge with arrow keys */}
+        <div className="arrange-bar">
+          <button
+            type="button"
+            onClick={() => setArrange((a) => !a)}
+            className={arrange ? "abtn abtn-on" : "abtn"}
+          >
+            {arrange ? "done arranging ✓" : "arrange mode"}
+          </button>
+          {arrange && (
+            <>
+              <button type="button" onClick={copyLayout} className="abtn">
+                {layoutCopied ? "copied! paste to devin ↓" : "copy layout"}
+              </button>
+              <button type="button" onClick={resetLayout} className="abtn">reset</button>
+            </>
+          )}
+        </div>
+
         {/* transparent cutout collage */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.7 }}
-          className="cf-field pointer-events-none mt-14"
+          className={`cf-field pointer-events-none mt-14${arrange ? " arrange" : ""}`}
           aria-hidden="true"
           onPointerDown={onDragDown}
           onPointerMove={onDragMove}
