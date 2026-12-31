@@ -95,10 +95,12 @@ const hobbies = [
 ];
 
 const clips = [
-  { src: "/videos/reel1.mp4", cap: "clip 01 — wherever i was" },
+  { src: "/videos/clip1.mp4", cap: "clip 01 — wherever i was" },
   { src: "/videos/clip2.mp4", cap: "clip 02 — things i record" },
   { src: "/videos/clip3.mp4", cap: "clip 03 — styling session" },
 ];
+
+const EMAIL = "hello@urvashi.studio";
 
 const twinkles = Array.from({ length: 26 }, (_, i) => ({
   left: `${(i * 37 + 11) % 96}%`,
@@ -124,6 +126,17 @@ const skills = [
 export default function About() {
   const hostRef = useRef<HTMLElement>(null);
   const [brokenClips, setBrokenClips] = useState<Record<number, boolean>>({});
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable — mailto link still works */
+    }
+  }, []);
 
   /* click sparkles — tiny pop of joy wherever you click */
   const onClick = useCallback((e: React.MouseEvent) => {
@@ -367,6 +380,7 @@ export default function About() {
                   </div>
                   <video
                     src={c.src}
+                    poster={c.src.replace("/videos/", "/videos/posters/").replace(/\.[^.]+$/, ".jpg")}
                     controls
                     playsInline
                     preload="metadata"
@@ -469,14 +483,42 @@ export default function About() {
             className="mt-8"
           >
             <a
-              href="mailto:hello@urvashi.studio"
+              href={`mailto:${EMAIL}`}
+              onClick={copyEmail}
               className="inline-flex items-center gap-2 rounded-full bg-fg px-7 py-3.5 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-bg transition-transform hover:scale-[1.04]"
             >
-              hello@urvashi.studio ✉
+              {EMAIL} ✉
             </a>
+            <p className="mt-5 font-mono text-[10px] tracking-[0.24em] uppercase text-muted">
+              find me —{" "}
+              <a
+                href="https://www.linkedin.com/in/urvashi-parmar-626a73378"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-fg underline decoration-bubble decoration-2 underline-offset-4 transition-colors hover:text-bubble"
+              >
+                linkedin
+              </a>
+              {" · "}
+              <a
+                href="https://www.instagram.com/whereisurvashi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-fg underline decoration-bubble decoration-2 underline-offset-4 transition-colors hover:text-bubble"
+              >
+                instagram
+              </a>
+            </p>
           </motion.div>
         </div>
       </section>
+
+      {/* copied toast */}
+      {copied && (
+        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-fg px-5 py-2.5 font-mono text-[10px] tracking-[0.22em] uppercase text-bg shadow-xl">
+          copied! talk soon ✿
+        </div>
+      )}
     </main>
   );
 }

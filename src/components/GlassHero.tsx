@@ -154,9 +154,9 @@ export default function GlassHero() {
           custom={5}
           className="mt-8 max-w-md text-[15px] leading-relaxed text-muted"
         >
-          Press releases, photo stories &amp; written words with a pulse —
-          shot, pitched and published with intent. Media production, PR &amp;
-          visual storytelling — based in Ahmedabad, open to opportunities everywhere.
+          Visual stories, edits &amp; social content with actual personality —
+          shot, scripted and cut with intent. Based in Ahmedabad, looking for
+          roles in media production, marketing &amp; remote social media management.
         </motion.p>
 
         <motion.div
