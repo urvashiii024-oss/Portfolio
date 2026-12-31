@@ -298,17 +298,6 @@ body {
   .ec-wc { right: 0.5%; top: 3%; bottom: auto; transform: rotate(4deg); font-size: 13px; }
   .ec-wd { left: 0.5%; bottom: 5%; transform: rotate(-3deg); }
   .ec-scrib { left: 50%; right: auto; bottom: 8px; transform: translateX(-50%) rotate(-3deg); font-size: 17px; }
-  /* parallax drift disabled on mobile — keeps the tuned scrapbook layout intact */
-  .parallax { translate: none; }
 }
 
-/* 3D drum curve on top-level page blocks — transform written per-frame by ScrollFX */
-main > * {
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-.parallax {
-  translate: 0px calc(var(--p, 0px) * var(--depth, 1));
-  will-change: translate;
-}
 
