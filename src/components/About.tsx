@@ -245,11 +245,11 @@ export default function About() {
 
   /* draggable collage stickers — desktop pointers; arrange mode unlocks every child */
   const onDragDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "touch") return;
+    if (e.pointerType === "touch" && !arrangeRef.current) return;
     const el = (e.target as HTMLElement).closest<HTMLElement>(
       arrangeRef.current ? ".cf-field > *" : "[data-drag]"
     );
-    if (!el || el.classList.contains("cf-field")) return;
+    if (!el || el.classList.contains("cf-field") || el.classList.contains("arrange-bar")) return;
     e.preventDefault();
     const bx = parseFloat(el.dataset.tx ?? "") || 0;
     const by = parseFloat(el.dataset.ty ?? "") || 0;
@@ -421,25 +421,6 @@ export default function About() {
           </a>
         </motion.div>
 
-        {/* arrange mode toolbar — drag anything, nudge with arrow keys */}
-        <div className="arrange-bar">
-          <button
-            type="button"
-            onClick={() => setArrange((a) => !a)}
-            className={arrange ? "abtn abtn-on" : "abtn"}
-          >
-            {arrange ? "done arranging ✓" : "arrange mode"}
-          </button>
-          {arrange && (
-            <>
-              <button type="button" onClick={copyLayout} className="abtn">
-                {layoutCopied ? "copied! paste to devin ↓" : "copy layout"}
-              </button>
-              <button type="button" onClick={resetLayout} className="abtn">reset</button>
-            </>
-          )}
-        </div>
-
         {/* transparent cutout collage */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -587,6 +568,25 @@ export default function About() {
             <path d="M21.5 15.5 L24.5 15.5 L23.5 29 L22.5 29 Z" fill="#2b1530" />
             <path d="M19 9 q-4 -6 -8 -7 M27 9 q4 -6 8 -7" stroke="#2b1530" strokeWidth="1.4" strokeLinecap="round" />
           </svg>
+
+          {/* arrange mode toolbar — last child so collage indices stay stable */}
+          <div className="arrange-bar">
+            <button
+              type="button"
+              onClick={() => setArrange((a) => !a)}
+              className={arrange ? "abtn abtn-on" : "abtn"}
+            >
+              {arrange ? "done arranging ✓" : "arrange mode"}
+            </button>
+            {arrange && (
+              <>
+                <button type="button" onClick={copyLayout} className="abtn">
+                  {layoutCopied ? "copied! paste to devin ↓" : "copy layout"}
+                </button>
+                <button type="button" onClick={resetLayout} className="abtn">reset</button>
+              </>
+            )}
+          </div>
         </motion.div>
 
         {/* memory roll — polaroid prints from the archives */}

@@ -417,8 +417,8 @@ body {
 
 /* arrange mode toolbar + unlocked dragging (desktop only) */
 .arrange-bar {
-  position: absolute; top: 14px; right: 14px; z-index: 50;
-  display: none; gap: 8px;
+  position: absolute; top: 8px; right: 8px; z-index: 60;
+  display: flex; gap: 8px; pointer-events: auto;
 }
 .abtn {
   font-family: var(--font-plex-mono), monospace; font-size: 10px;
@@ -432,7 +432,6 @@ body {
 .abtn-on { background: #ff4fa3; color: #2b1530; }
 
 @media (min-width: 701px) {
-  .arrange-bar { display: flex; }
   .cf-field [data-drag] {
     pointer-events: auto;
     cursor: grab;
@@ -440,10 +439,10 @@ body {
     -webkit-user-drag: none;
   }
   .cf-field [data-drag]:active { cursor: grabbing; }
-  /* arrange mode — every collage child becomes grabbable */
-  .cf-field.arrange > * { pointer-events: auto; cursor: grab; }
-  .cf-field.arrange > .arrange-sel { outline: 2px dashed #ff4fa3; outline-offset: 3px; }
 }
+/* arrange mode — every collage child becomes grabbable on any device */
+.cf-field.arrange > * { pointer-events: auto; cursor: grab; }
+.cf-field.arrange > .arrange-sel { outline: 2px dashed #ff4fa3; outline-offset: 3px; }
 
 @media (max-width: 700px) {
   /* scrapbook grid — cutouts flow in a staggered 2x2, notes anchor to corners */
