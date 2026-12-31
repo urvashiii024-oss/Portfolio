@@ -39,3 +39,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# old static site — kept on disk, not in repo
+/.nojekyll
+/about.html
+/contact.html
+/index.html
+/paper.html
+/work.html
+/CSS/
+/JS/
+/images/
+/videos/
+
+# raw source videos (too large for github)
+/MSU.mp4
+/Urvashi- The line.mp4
