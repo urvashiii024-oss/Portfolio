@@ -442,7 +442,11 @@ body {
     width: 78%; margin: 0 auto 6px; height: auto;
     transform: rotate(-2deg); z-index: auto;
   }
-  .ec-extra, .ec-seam { display: none; }
+  /* seam clippings + big scribbles stay desktop-only; ephemera flows inline */
+  .ec-seam, .ec-scrib-a, .ec-scrib-b { display: none; }
+  .ec-extra { position: static; }
+  .ec-sticker { max-width: 88%; white-space: normal; text-align: center; }
+  .ec-st4 { transform: rotate(-3deg); }
   .cf1 { transform: rotate(-3deg) translateY(12px); }
   .cf2 { transform: rotate(3deg) translateY(-10px) scale(1.12); }
   .cf3 { transform: rotate(2deg); }
