@@ -6,6 +6,7 @@ const MAX_SKEW = 2.5;
 const MAX_TILT = 2;
 const MAX_YAW = 8;
 const MAX_DEPTH = 48;
+const MAX_ROLL = 6;
 const PARALLAX = 0.025;
 const EASE = 0.14;
 const RESCAN_MS = 400;
@@ -23,6 +24,7 @@ export default function ScrollFX() {
     let lastT = performance.now();
     let skew = 0;
     let tilt = 0;
+    let roll = 0;
     let raf = 0;
 
     const pick = () => {
@@ -42,9 +44,11 @@ export default function ScrollFX() {
 
       skew += (clamp(-v * 0.9, MAX_SKEW) - skew) * EASE;
       tilt += (clamp(v * 0.7, MAX_TILT) - tilt) * EASE;
+      roll += (clamp(v * 1.8, MAX_ROLL) - roll) * EASE;
 
       root.setProperty("--sv", `${skew.toFixed(3)}deg`);
       root.setProperty("--rv", `${tilt.toFixed(3)}deg`);
+      root.setProperty("--cv", `${roll.toFixed(3)}deg`);
       root.setProperty("--p", `${(y * PARALLAX).toFixed(1)}px`);
 
       if (t - lastPick > RESCAN_MS) pick();

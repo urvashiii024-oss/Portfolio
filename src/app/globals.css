@@ -311,3 +311,10 @@ body {
   translate: 0px calc(var(--p, 0px) * var(--depth, 1));
   will-change: translate;
 }
+
+/* whole-page cylindrical roll — driven by ScrollFX via --cv */
+.page-roll {
+  transform: perspective(1600px) rotateX(var(--cv, 0deg));
+  transform-origin: 50% 45%;
+  will-change: transform;
+}

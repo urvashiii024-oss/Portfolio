@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   motion,
   AnimatePresence,
@@ -189,6 +190,8 @@ function Row({
 export default function ProjectIndex() {
   const [active, setActive] = useState<Project | null>(null);
   const [preview, setPreview] = useState<Project | null>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -284,7 +287,8 @@ export default function ProjectIndex() {
         ))}
       </div>
 
-      {/* cursor-following preview card */}
+      {/* cursor-following preview card — portaled so the page-roll transform can't trap it */}
+      {mounted && createPortal(
       <AnimatePresence>
         {preview && (
           <motion.div
@@ -309,7 +313,9 @@ export default function ProjectIndex() {
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
 
       <CaseFile project={active} onClose={() => setActive(null)} />
     </section>
