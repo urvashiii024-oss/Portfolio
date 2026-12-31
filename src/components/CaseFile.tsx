@@ -6,7 +6,7 @@ import type { Project } from "@/lib/projects";
 import ProjectArt from "./ProjectArt";
 
 const pdfView = (file: string) =>
-  `${file}#toolbar=0&navpanes=0&view=FitH`;
+  `${file}#toolbar=0&navpanes=0&view=Fit`;
 
 export default function CaseFile({
   project,
@@ -150,10 +150,10 @@ export default function CaseFile({
                   <iframe
                     src={pdfView(project.file)}
                     title={`${project.title} preview`}
-                    className="h-[46vh] w-full rounded-xl border border-line bg-white md:h-[62vh]"
+                    className="pointer-events-none aspect-[4/3] w-full rounded-xl border border-line bg-white md:aspect-auto md:h-[62vh]"
                   />
                 ) : project.audio ? (
-                  <div className="flex h-[46vh] flex-col items-center justify-center gap-6 rounded-xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] p-8 text-center dark:from-[#2a1a12] dark:to-[#1c1210] md:h-[62vh]">
+                  <div className="flex aspect-[4/3] flex-col items-center justify-center gap-6 rounded-xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] p-8 text-center dark:from-[#2a1a12] dark:to-[#1c1210] md:aspect-auto md:h-[62vh]">
                     <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-muted">
                       now playing · radio spot
                     </p>
@@ -173,10 +173,10 @@ export default function CaseFile({
                     controls
                     playsInline
                     preload="metadata"
-                    className="h-[46vh] w-full rounded-xl border border-line bg-black object-contain md:h-[62vh]"
+                    className="aspect-[4/3] w-full rounded-xl border border-line bg-black object-contain md:aspect-auto md:h-[62vh]"
                   />
                 ) : (
-                  <div className="overflow-hidden rounded-xl border border-line">
+                  <div className="aspect-[4/3] overflow-hidden rounded-xl border border-line md:aspect-auto md:h-[62vh]">
                     <ProjectArt project={project} className="h-full w-full" />
                   </div>
                 )}

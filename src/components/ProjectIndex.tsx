@@ -19,7 +19,7 @@ function Thumb({ project, className }: { project: Project; className?: string })
     <span
       className={`relative block overflow-hidden rounded-lg border border-line ${className ?? ""}`}
     >
-      <ProjectArt project={project} className="absolute inset-0 h-full w-full" />
+      <ProjectArt project={project} className="pointer-events-none absolute inset-0 h-full w-full" />
       {project.file ? (
         <iframe
           src={`${project.file}#toolbar=0&navpanes=0&view=Fit`}
@@ -37,9 +37,12 @@ function Thumb({ project, className }: { project: Project; className?: string })
           playsInline
           preload="metadata"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          className="pointer-events-none absolute inset-0 h-full w-full bg-black object-contain"
         />
       ) : null}
+      <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-full bg-ink/85 px-2 py-0.5 font-mono text-[8px] tracking-[0.18em] uppercase text-white">
+        open ↗
+      </span>
     </span>
   );
 }
@@ -147,11 +150,11 @@ function Row({
           <span className="mt-2 block font-mono text-[10px] tracking-[0.26em] uppercase text-muted">
             {project.field}
           </span>
-          <Thumb project={project} className="mt-3 h-[86px] w-48 md:hidden" />
+          <Thumb project={project} className="mt-3 aspect-[10/7] w-52 md:hidden" />
         </div>
 
         {/* persistent art thumbnail — the actual "file" */}
-        <Thumb project={project} className="hidden h-[104px] w-[190px] transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-[1.04] md:block" />
+        <Thumb project={project} className="hidden aspect-[10/7] w-[210px] transition-transform duration-300 group-hover:-rotate-2 group-hover:scale-[1.04] md:block" />
 
         {/* meta + arrow */}
         <span className="flex items-center gap-5">
