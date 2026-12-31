@@ -287,7 +287,7 @@ export default function ProjectIndex() {
         ))}
       </div>
 
-      {/* cursor-following preview card — portaled so the page-roll transform can't trap it */}
+      {/* cursor-following preview card */}
       {mounted && createPortal(
       <AnimatePresence>
         {preview && (

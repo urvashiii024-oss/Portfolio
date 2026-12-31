@@ -21,7 +21,7 @@ const tickerItems = [
 
 export default function IndexPage() {
   return (
-    <main className="page-roll">
+    <main>
       <GlassHero />
 
       {/* discipline marquee */}

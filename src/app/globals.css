@@ -302,9 +302,10 @@ body {
   .parallax { translate: none; }
 }
 
-/* scroll-velocity physics — driven by ScrollFX via --sv/--rv/--p */
+/* subtle under-curve on media cards — driven by ScrollFX via --uv */
 .scroll-tilt {
-  transform: perspective(900px) rotateX(var(--rv, 0deg)) skewY(var(--sv, 0deg));
+  transform: perspective(1200px) rotateX(var(--uv, 0deg));
+  transform-origin: 50% 62%;
   will-change: transform;
 }
 .parallax {
@@ -312,9 +313,3 @@ body {
   will-change: translate;
 }
 
-/* whole-page cylindrical roll — driven by ScrollFX via --cv */
-.page-roll {
-  transform: perspective(1600px) rotateX(var(--cv, 0deg));
-  transform-origin: 50% 45%;
-  will-change: transform;
-}

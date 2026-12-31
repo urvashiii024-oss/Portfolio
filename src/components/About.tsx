@@ -209,7 +209,7 @@ export default function About() {
 
   return (
     <>
-    <main ref={hostRef} onClick={onClick} onPointerMove={onGlowMove} className="page-roll bg-grid relative overflow-hidden pt-24 md:pt-28">
+    <main ref={hostRef} onClick={onClick} onPointerMove={onGlowMove} className="bg-grid relative overflow-hidden pt-24 md:pt-28">
       {/* twinkling starfield */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {twinkles.map((t, i) => (
@@ -603,7 +603,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* copied toast — sibling of main so it escapes the page-roll transform */}
+      {/* copied toast */}
     </main>
     {copied && (
       <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-fg px-5 py-2.5 font-mono text-[10px] tracking-[0.22em] uppercase text-bg shadow-xl">
