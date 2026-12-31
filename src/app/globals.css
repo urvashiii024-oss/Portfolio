@@ -221,16 +221,16 @@ body {
   grid-template-columns: 1fr auto 1fr;
   grid-template-areas: "left hero right";
   align-items: center;
-  gap: 22px 30px;
+  gap: 18px 18px;
   margin: 6px auto 12px;
 }
-.cf-col { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.cf-col { display: flex; flex-direction: column; align-items: center; gap: 20px; }
 .cf-col-l { grid-area: left; }
 .cf-col-r { grid-area: right; }
-.cf1 { height: 178px; transform: rotate(-4deg); }
-.cf3 { height: 190px; transform: rotate(5deg); }
-.cf2 { height: 285px; transform: rotate(-3deg); }
-.cf4 { height: 185px; transform: rotate(4deg); }
+.cf1 { height: 200px; transform: rotate(-4deg); }
+.cf3 { height: 212px; transform: rotate(5deg); }
+.cf2 { height: 315px; transform: rotate(-3deg); }
+.cf4 { height: 200px; transform: rotate(4deg); }
 
 /* tiny marker-font tag anchored to each photo's bottom edge */
 .card-tag {
@@ -247,19 +247,7 @@ body {
 .card-tag.tag-green { color: #15803d; }
 .card-tag.tag-purple { color: #7c3aed; }
 .card-tag.tag-hero { bottom: -12px; font-size: 13px; color: #d61f7f; }
-
-/* horizontal sticker strips — all ephemera flows here, nothing hidden */
-.zine-strip {
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-  gap: 12px 14px; padding: 8px 2px;
-}
-.zine-strip .ec-extra,
-.zine-strip .ec-seam,
-.zine-strip .ec-scrib,
-.zine-strip .ec-arrow { position: static; z-index: auto; }
-.zine-strip .ec-arrow { width: 34px; height: 34px; }
-.zine-strip .ec-scrib { font-size: clamp(17px, 2.2vw, 24px); }
-.zine-strip .ec-st4 { max-width: none; }
+.card-tag.tag-est { font-size: 10.5px; }
 
 /* hero formal print — big taped polaroid at centre stage */
 .cf-hero {
@@ -295,18 +283,13 @@ body {
   white-space: nowrap; user-select: none;
   transform: rotate(-6deg); margin: 0 auto 10px;
 }
-/* zine ephemera + hand-drawn scribbles */
+/* zine ephemera layer — only the corner accents remain */
 .ec-extra { position: absolute; z-index: 3; pointer-events: none; }
-.ec-x1 { width: 122px; transform: rotate(6deg); }
-.ec-x2 { width: 66px; transform: rotate(-9deg); }
-.ec-x3 { width: 48px; transform: rotate(12deg); }
-.ec-x4 { width: 40px; height: 40px; transform: rotate(-12deg); }
-.ec-x4 svg { width: 100%; height: auto; display: block; }
 
-/* vintage print clippings — layered into the seams behind the photos */
+/* vintage print clippings — corner accents */
 .ec-seam { position: absolute; z-index: 0; pointer-events: none; }
 .ec-news {
-  left: 25%; top: 21%; width: 170px; transform: rotate(-5deg);
+  width: 170px;
   background: #ece1c6; padding: 9px 11px 10px;
   box-shadow: 0 8px 18px rgba(20,10,25,.3);
   font-family: Georgia, 'Times New Roman', serif; color: #3a2c20;
@@ -315,7 +298,7 @@ body {
 .news-date { font-size: 8.5px; letter-spacing: .18em; text-transform: uppercase; margin: 4px 0 6px; opacity: .75; }
 .news-body { font-size: 8px; line-height: 1.55; margin: 0; columns: 2; column-gap: 8px; opacity: .85; text-align: justify; }
 .ec-check {
-  right: 30%; top: 37%; width: 106px; transform: rotate(4deg);
+  width: 106px;
   background: #fffdf4; padding: 9px 10px 12px;
   font-family: var(--font-plex-mono), monospace; color: #2b1530;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 95% 100%, 90% calc(100% - 7px), 85% 100%, 80% calc(100% - 7px), 75% 100%, 70% calc(100% - 7px), 65% 100%, 60% calc(100% - 7px), 55% 100%, 50% calc(100% - 7px), 45% 100%, 40% calc(100% - 7px), 35% 100%, 30% calc(100% - 7px), 25% 100%, 20% calc(100% - 7px), 15% 100%, 10% calc(100% - 7px), 5% 100%, 0 calc(100% - 7px));
@@ -328,52 +311,22 @@ body {
 .ck-lines i { height: 1px; background: repeating-linear-gradient(90deg, #2b1530 0 3px, transparent 3px 6px); opacity: .5; }
 .ck-total { font-size: 9px; font-weight: 700; text-align: right; }
 
-/* y2k digicam doodles — sized + tilted, positioned by .zine-strip flow */
-.ec-d1 { width: 38px; transform: rotate(-8deg); }
-.ec-d2 { width: 52px; transform: rotate(6deg); }
-.ec-d3 { width: 26px; transform: rotate(-10deg); }
-.ec-d4 { width: 96px; transform: rotate(2deg); }
-.ec-d5 { width: 44px; transform: rotate(9deg); filter: drop-shadow(0 0 7px rgba(255,79,163,.75)); }
-.ec-d6 { width: 46px; transform: rotate(-7deg); }
+/* CANON IXY digicam tag — top-right corner accent */
+.ec-d4 { width: 96px; }
 
-/* torn phrase scraps — little found-text bits layered into the seams */
-.ec-scrap {
-  padding: 4px 10px 5px; background: #fffdf4; color: #2b1530;
-  font-family: var(--font-marker), cursive; font-size: 15px; line-height: 1.1;
-  box-shadow: 0 4px 0 rgba(20,10,25,.14); border-radius: 2px;
-  white-space: nowrap;
+/* corner zine accents — pinned to the frame edges, tucked on photo corners */
+.zc-canon { top: 4px; right: 1.2%; width: 88px; z-index: 4; transform: rotate(5deg); }
+.zc-news {
+  left: 0.5%; bottom: 0.5%; width: 158px; z-index: 4;
+  transform: rotate(-6deg);
 }
-.ec-s1 { transform: rotate(-7deg); font-family: Georgia, serif; font-style: italic; font-size: 13px; }
-.ec-s2 { transform: rotate(5deg); color: #d61f7f; }
-.ec-s3 { transform: rotate(-6deg); font-size: 17px; color: #0e7490; }
-.ec-s4 { transform: rotate(3deg); font-size: 13px; color: #15803d; }
+.zc-check {
+  right: 0.5%; bottom: 1.5%; width: 96px; z-index: 4;
+  transform: rotate(5deg);
+}
 
-/* pinteresty phrase pills + flower/star stickers */
-.ec-sticker {
-  padding: 6px 14px 7px; border-radius: 999px;
-  font-family: var(--font-marker), cursive; font-size: 13px; line-height: 1.15;
-  color: #2b1530; border: 2px solid #2b1530;
-  box-shadow: 3px 3px 0 rgba(20,10,25,.8);
-  white-space: nowrap;
-}
-.ec-st1 { transform: rotate(-5deg); background: #ffd9ec; }
-.ec-st2 { transform: rotate(3deg); background: #e3d4ff; font-size: 12px; }
-.ec-st3 { transform: rotate(-2deg); background: #d2f5e3; font-size: 12px; }
-.ec-st4 { transform: rotate(-3deg); background: #fff0bf; font-size: 11.5px; white-space: normal; text-align: center; line-height: 1.2; }
-.ec-sun { width: 58px; height: 58px; transform: rotate(-8deg); filter: drop-shadow(0 0 6px rgba(255,210,63,.5)); }
-.ec-sun svg, .ec-star1 svg, .ec-star2 svg { width: 100%; height: auto; display: block; }
-.ec-star1 { width: 34px; height: 34px; transform: rotate(12deg); }
-.ec-star2 { width: 30px; height: 30px; transform: rotate(-14deg); }
-.ec-arrow { width: 44px; height: 44px; transform: rotate(-15deg); }
-.ec-scrib {
-  font-family: var(--font-marker), cursive;
-  font-size: clamp(20px,2.6vw,34px); color: #ff4fa3;
-  transform: rotate(-3deg); text-shadow: 2px 2px 0 #fff;
-}
 /* dark mode */
-.dark .ec-scrib { color: #ff9ecb; text-shadow: 2px 2px 0 rgba(15,8,20,.85); }
 .dark .ec-graffiti { text-shadow: 5px 5px 0 #c9a7f5, 10px 10px 0 rgba(0,0,0,.65); }
-.dark .ec-arrow path { fill: #f7f7f8; }
 
 /* memory roll — polaroid prints under the collage, one balanced row */
 .mem-roll {
@@ -390,6 +343,8 @@ body {
   transform: rotate(var(--mr, 0deg));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
 }
+/* tight overlapping fan — each print tucks under the next */
+.mem-ph + .mem-ph { margin-left: -20px; }
 .dark .mem-ph { background: #f2ede4; }
 .mem-ph::before {
   content: ""; position: absolute; top: -9px; left: 50%;
@@ -409,35 +364,6 @@ body {
   z-index: 2;
 }
 
-/* arrange mode toolbar + unlocked dragging (desktop only) */
-.arrange-bar {
-  position: absolute; top: 8px; right: 8px; z-index: 60;
-  display: flex; gap: 8px; pointer-events: auto;
-}
-.abtn {
-  font-family: var(--font-plex-mono), monospace; font-size: 10px;
-  letter-spacing: .15em; text-transform: uppercase;
-  padding: 7px 12px; border-radius: 999px;
-  border: 1.5px solid #ff4fa3; background: rgba(20,10,25,.72);
-  color: #ff9ecb; cursor: pointer; backdrop-filter: blur(6px);
-  transition: all .2s;
-}
-.abtn:hover { background: #ff4fa3; color: #2b1530; }
-.abtn-on { background: #ff4fa3; color: #2b1530; }
-
-@media (min-width: 701px) {
-  .cf-field [data-drag] {
-    pointer-events: auto;
-    cursor: grab;
-    user-select: none;
-    -webkit-user-drag: none;
-  }
-  .cf-field [data-drag]:active { cursor: grabbing; }
-}
-/* arrange mode — every collage child becomes grabbable on any device */
-.cf-field.arrange > * { pointer-events: auto; cursor: grab; }
-.cf-field.arrange > .arrange-sel { outline: 2px dashed #ff4fa3; outline-offset: 3px; }
-
 @media (max-width: 700px) {
   /* collage flows as a clean column — hero first, then photo pairs, strips wrap */
   .cf-field { padding: 4px 2px 30px; }
@@ -455,11 +381,14 @@ body {
   .cf4 { height: 132px; transform: rotate(2deg); }
   .card-tag { font-size: 10px; padding: 2px 7px 3px; bottom: -9px; }
   .ec-graffiti { font-size: 44px; margin-bottom: 4px; }
-  .zine-strip { gap: 10px 12px; padding: 6px 0; }
-  /* memory roll — tight 2 + 3 grid on phones */
+  .zc-canon { width: 62px; top: 0; right: 0; }
+  .zc-news { width: 118px; left: 0; bottom: 0; }
+  .zc-check { width: 74px; right: 0; bottom: 0; }
+  /* memory roll — compact 3 + 2 cluster on phones */
   .mem-roll { grid-template-columns: repeat(6, 1fr); gap: 10px; }
-  .mem-ph { grid-column: span 3; }
-  .mem-ph:nth-child(n + 3) { grid-column: span 2; }
+  .mem-ph { grid-column: span 2; }
+  .mem-ph + .mem-ph { margin-left: 0; }
+  .mem-ph:nth-child(n + 4) { grid-column: span 3; }
   .mem-ph img { width: 78px; height: 78px; }
 }
 

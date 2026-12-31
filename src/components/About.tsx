@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { projects } from "@/lib/projects";
@@ -109,25 +109,6 @@ const memories = [
   "/photos/mem-06.jpg",
 ];
 
-/* glossy Y2K star sticker */
-const starSticker = (
-  <svg viewBox="0 0 40 40" aria-hidden="true">
-    <path d="M20 3 L24.2 15.4 L37 15.6 L27 23.4 L31 36 L20 28.4 L9 36 L13 23.4 L3 15.6 L15.8 15.4 Z" fill="#ffd23f" stroke="#2b1530" strokeWidth="2" strokeLinejoin="round" />
-    <circle cx="20" cy="20.5" r="4.2" fill="#fffdf2" opacity="0.85" />
-  </svg>
-);
-
-/* hand-drawn sunflower sticker */
-const sunflowerSticker = (
-  <svg viewBox="0 0 60 60" aria-hidden="true">
-    {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => (
-      <ellipse key={r} cx="30" cy="17" rx="6.5" ry="12" fill="#ffd23f" stroke="#2b1530" strokeWidth="1.6" transform={`rotate(${r} 30 30)`} />
-    ))}
-    <circle cx="30" cy="30" r="11" fill="#8a5a2b" stroke="#2b1530" strokeWidth="2" />
-    <circle cx="26" cy="28" r="1.4" fill="#5d3a1a" /><circle cx="32" cy="27" r="1.4" fill="#5d3a1a" /><circle cx="29" cy="33" r="1.4" fill="#5d3a1a" /><circle cx="34" cy="32" r="1.4" fill="#5d3a1a" />
-  </svg>
-);
-
 const EMAIL = "urvashiii024@gmail.com";
 
 const twinkles = Array.from({ length: 26 }, (_, i) => ({
@@ -162,69 +143,7 @@ export default function About() {
   const [brokenClips, setBrokenClips] = useState<Record<number, boolean>>({});
   const [playingClips, setPlayingClips] = useState<Record<number, boolean>>({});
   const [copied, setCopied] = useState(false);
-  const [arrange, setArrange] = useState(false);
-  const [layoutCopied, setLayoutCopied] = useState(false);
   const glowRef = useRef<HTMLDivElement>(null);
-  const arrangeRef = useRef(false);
-  const sel = useRef<HTMLElement | null>(null);
-  const drag = useRef<{ el: HTMLElement; sx: number; sy: number; bx: number; by: number } | null>(null);
-
-  arrangeRef.current = arrange;
-
-  /* persist manual collage layout */
-  const saveLayout = useCallback(() => {
-    const field = document.querySelector(".cf-field");
-    if (!field) return;
-    const out: Record<string, [number, number]> = {};
-    Array.from(field.children).forEach((el, i) => {
-      const t = (el as HTMLElement).dataset;
-      if (t?.tx || t?.ty) out[String(i)] = [parseFloat(t.tx || "0"), parseFloat(t.ty || "0")];
-    });
-    try { localStorage.setItem("about-collage-v2", JSON.stringify(out)); } catch { /* private mode */ }
-  }, []);
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem("about-collage-v2");
-      if (!raw) return;
-      const map = JSON.parse(raw) as Record<string, [number, number]>;
-      const field = document.querySelector(".cf-field");
-      if (!field) return;
-      Object.entries(map).forEach(([i, [x, y]]) => {
-        const el = field.children[Number(i)] as HTMLElement | undefined;
-        if (!el) return;
-        el.style.translate = `${x}px ${y}px`;
-        el.dataset.tx = String(x);
-        el.dataset.ty = String(y);
-      });
-    } catch { /* ignore corrupt layout */ }
-  }, []);
-
-  const copyLayout = useCallback(async () => {
-    const field = document.querySelector(".cf-field");
-    if (!field) return;
-    const out = Array.from(field.children).map((el, i) => {
-      const t = (el as HTMLElement).dataset;
-      return { i, x: parseFloat(t?.tx || "0"), y: parseFloat(t?.ty || "0") };
-    }).filter((o) => o.x !== 0 || o.y !== 0);
-    try {
-      await navigator.clipboard.writeText(JSON.stringify(out));
-      setLayoutCopied(true);
-      setTimeout(() => setLayoutCopied(false), 2000);
-    } catch { /* clipboard unavailable */ }
-  }, []);
-
-  const resetLayout = useCallback(() => {
-    const field = document.querySelector(".cf-field");
-    if (!field) return;
-    Array.from(field.children).forEach((el) => {
-      const h = el as HTMLElement;
-      h.style.translate = "";
-      delete h.dataset.tx;
-      delete h.dataset.ty;
-    });
-    try { localStorage.removeItem("about-collage-v2"); } catch { /* noop */ }
-  }, []);
 
   /* cursor spotlight — soft pink glow trailing the pointer over the grid */
   const onGlowMove = (e: ReactPointerEvent<HTMLElement>) => {
@@ -234,60 +153,6 @@ export default function About() {
     el.style.setProperty("--mx", `${e.clientX - r.left}px`);
     el.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
-
-  /* draggable collage stickers — desktop pointers; arrange mode unlocks every child */
-  const onDragDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "touch" && !arrangeRef.current) return;
-    const el = (e.target as HTMLElement).closest<HTMLElement>(
-      arrangeRef.current ? ".cf-field > *" : "[data-drag]"
-    );
-    if (!el || el.classList.contains("cf-field") || el.classList.contains("arrange-bar")) return;
-    e.preventDefault();
-    const bx = parseFloat(el.dataset.tx ?? "") || 0;
-    const by = parseFloat(el.dataset.ty ?? "") || 0;
-    drag.current = { el, sx: e.clientX, sy: e.clientY, bx, by };
-    el.setPointerCapture(e.pointerId);
-    el.style.zIndex = "40";
-    sel.current = el;
-    el.classList.add("arrange-sel");
-  };
-  const onDragMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    if (!d) return;
-    const dx = d.bx + e.clientX - d.sx;
-    const dy = d.by + e.clientY - d.sy;
-    d.el.style.translate = `${dx}px ${dy}px`;
-    d.el.dataset.tx = String(dx);
-    d.el.dataset.ty = String(dy);
-  };
-  const onDragEnd = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    if (!d) return;
-    drag.current = null;
-    try { d.el.releasePointerCapture(e.pointerId); } catch { /* already released */ }
-    d.el.style.zIndex = "";
-    saveLayout();
-  };
-
-  /* arrow-key nudging for the selected collage item (arrange mode) */
-  useEffect(() => {
-    if (!arrange) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setArrange(false); return; }
-      const el = sel.current;
-      if (!el || !["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
-      e.preventDefault();
-      const step = e.shiftKey ? 24 : 8;
-      const dx = parseFloat(el.dataset.tx || "0") + (e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0);
-      const dy = parseFloat(el.dataset.ty || "0") + (e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0);
-      el.style.translate = `${dx}px ${dy}px`;
-      el.dataset.tx = String(dx);
-      el.dataset.ty = String(dy);
-      saveLayout();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [arrange, saveLayout]);
 
   const copyEmail = useCallback(async () => {
     try {
@@ -418,14 +283,10 @@ export default function About() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.7 }}
-          className={`cf-field pointer-events-none mt-14${arrange ? " arrange" : ""}`}
+          className="cf-field pointer-events-none mt-14"
           aria-hidden="true"
-          onPointerDown={onDragDown}
-          onPointerMove={onDragMove}
-          onPointerUp={onDragEnd}
-          onPointerCancel={onDragEnd}
         >
-          <div className="ec-graffiti" data-drag style={{ "--depth": 0.8 } as CSSProperties}>ME!!!</div>
+          <div className="ec-graffiti" style={{ "--depth": 0.8 } as CSSProperties}>ME!!!</div>
           <span className="ec-spark floaty" style={{ left: "7%", top: "9%", "--r": "-10deg", "--fd": "5s", "--depth": 0.6 } as CSSProperties}>✦</span>
           <span className="ec-spark s2 floaty" style={{ left: "20%", top: "4%", "--r": "14deg", "--fd": "6.5s", "--depth": 0.9 } as CSSProperties}>✧</span>
           <span className="ec-spark s3 floaty" style={{ right: "30%", top: "5%", "--r": "-8deg", "--fd": "4.5s", "--depth": 0.5 } as CSSProperties}>✦</span>
@@ -433,134 +294,55 @@ export default function About() {
           <span className="ec-spark floaty" style={{ left: "34%", bottom: "4%", "--r": "6deg", "--fd": "6s", "--depth": 0.7 } as CSSProperties}>✦</span>
           <span className="ec-spark s3 floaty" style={{ left: "2%", top: "55%", "--r": "-14deg", "--fd": "5.2s", "--depth": 0.85 } as CSSProperties}>✧</span>
 
-          {/* top sticker strip — phrase pills + found paper, nothing hidden */}
-          <div className="zine-strip strip-a">
-            <div className="ec-extra ec-sticker ec-st1">camera is her best friend</div>
-            <div className="ec-extra ec-sticker ec-st2">dreaming of traveling the world</div>
-            <div className="ec-extra ec-sticker ec-st3">introvert but yaps nonstop if you know her</div>
-            <div className="ec-extra ec-sticker ec-st4">she writes what she feels &amp; lets AI fix the commas</div>
-            <svg className="ec-arrow" viewBox="0 0 24 24" fill="#2b1530" aria-hidden="true"><path d="M4 2 L4 19 L8.5 15.5 L11.5 21 L14 19.8 L11 14.5 L17 14 Z" /></svg>
-            <svg className="ec-extra ec-x1" viewBox="0 0 120 48" aria-hidden="true">
-              <rect x="4" y="4" width="112" height="40" rx="4" fill="#fff6df" stroke="#2b1530" strokeWidth="2" />
-              <line x1="30" y1="4" x2="30" y2="44" stroke="#2b1530" strokeWidth="1.5" strokeDasharray="3 3" />
-              <circle cx="17" cy="24" r="6" fill="#fff6df" stroke="#2b1530" strokeWidth="1.5" />
-              <text x="40" y="21" fontFamily="var(--font-plex-mono), monospace" fontSize="10" letterSpacing="2" fill="#2b1530">ADMIT ONE</text>
-              <text x="40" y="36" fontFamily="var(--font-marker), cursive" fontSize="12" fill="#d61f7f">★ lucky you ★</text>
-            </svg>
-            <svg className="ec-extra ec-d4" viewBox="0 0 96 36" aria-hidden="true">
-              <rect x="1.5" y="1.5" width="93" height="33" rx="5" fill="#2b1530" stroke="#ff4fa3" strokeWidth="1.5" />
-              <text x="9" y="14" fontFamily="var(--font-plex-mono), monospace" fontSize="8" letterSpacing="1.5" fill="#ff9ecb">CANON IXY</text>
-              <text x="9" y="28" fontFamily="var(--font-plex-mono), monospace" fontSize="9" fill="#f7f7f8">▶ 98 10 24 ▸ REC</text>
-            </svg>
-            <div className="ec-extra ec-scrap ec-s3">xoxo</div>
-            <span className="ec-extra ec-star1">{starSticker}</span>
-            <span className="ec-extra ec-star2">{starSticker}</span>
+          {/* curated corner accents — tucked at the frame edges */}
+          <svg className="ec-extra ec-d4 zc-canon" viewBox="0 0 96 36" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="93" height="33" rx="5" fill="#2b1530" stroke="#ff4fa3" strokeWidth="1.5" />
+            <text x="9" y="14" fontFamily="var(--font-plex-mono), monospace" fontSize="8" letterSpacing="1.5" fill="#ff9ecb">CANON IXY</text>
+            <text x="9" y="28" fontFamily="var(--font-plex-mono), monospace" fontSize="9" fill="#f7f7f8">▶ 98 10 24 ▸ REC</text>
+          </svg>
+          <div className="ec-seam ec-news zc-news" aria-hidden="true">
+            <div className="news-mast">The City Gazette</div>
+            <div className="news-date">est. mmxxiv · ahmedabad</div>
+            <p className="news-body">
+              local student juggles deadlines, gallery shows and theatre<br />
+              rehearsals — sources say the coffee intake is "concerning"<br />
+              polaroid roll found developing behind the studio couch
+            </p>
+          </div>
+          <div className="ec-seam ec-check zc-check" aria-hidden="true">
+            <span className="ck-head">GUEST CHECK</span>
+            <span className="ck-sub">TABLE 07 · 2 GUESTS</span>
+            <span className="ck-lines"><i /><i /><i /><i /></span>
+            <span className="ck-total">TOTAL ★ 42.00</span>
           </div>
 
-          {/* structured photo grid — hero polaroid dead centre, cutouts in side columns */}
+          {/* tight editorial spread — hero polaroid centre, cutouts flanking */}
           <div className="cf-grid">
-            <span className="cf-wrap cf-hero" data-drag>
+            <span className="cf-wrap cf-hero">
               <img src="/photos/mem-07.jpg" alt="" draggable={false} />
               <i className="tape tl" /><i className="tape tr" />
               <span className="card-tag tag-hero">this one!! ↴</span>
             </span>
             <div className="cf-col cf-col-l">
-              <span className="cf-wrap cf3" data-drag>
+              <span className="cf-wrap cf3">
                 <img src="/photos/cutout3.png" alt="" draggable={false} />
                 <span className="card-tag tag-green">deadline<br />survivor</span>
               </span>
-              <span className="cf-wrap cf1" data-drag>
+              <span className="cf-wrap cf1">
                 <img src="/photos/cutout1.png" alt="" draggable={false} />
                 <span className="card-tag tag-pink">professional<br />overthinker</span>
               </span>
             </div>
             <div className="cf-col cf-col-r">
-              <span className="cf-wrap cf2" data-drag>
+              <span className="cf-wrap cf2">
                 <img src="/photos/cutout2.png" alt="" draggable={false} />
                 <span className="card-tag tag-teal">camera roll menace</span>
               </span>
-              <span className="cf-wrap cf4" data-drag>
+              <span className="cf-wrap cf4">
                 <img src="/photos/cutout4-v2.png" alt="" draggable={false} />
-                <span className="card-tag tag-purple">iconic.</span>
+                <span className="card-tag tag-purple tag-est">urvashi ✿<br />est. mmxxiv</span>
               </span>
             </div>
-          </div>
-
-          {/* bottom sticker strip — ephemera, clippings, signature */}
-          <div className="zine-strip strip-b">
-            <svg className="ec-extra ec-x2" viewBox="0 0 66 42" aria-hidden="true">
-              <rect x="2" y="4" width="62" height="34" rx="5" fill="#c9a7f5" stroke="#2b1530" strokeWidth="2" />
-              <rect x="8" y="10" width="50" height="12" rx="2" fill="#fffdf4" stroke="#2b1530" strokeWidth="1.2" />
-              <circle cx="20" cy="30" r="6" fill="#2b1530" /><circle cx="46" cy="30" r="6" fill="#2b1530" />
-              <circle cx="20" cy="30" r="2" fill="#c9a7f5" /><circle cx="46" cy="30" r="2" fill="#c9a7f5" />
-              <path d="M10 4 L22 4 M44 4 L56 4" stroke="#2b1530" strokeWidth="2" />
-            </svg>
-            <svg className="ec-extra ec-x3" viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="24" cy="24" r="21" fill="#fdf4f8" stroke="#2b1530" strokeWidth="2" />
-              <circle cx="24" cy="24" r="6" fill="#2b1530" />
-              <path d="M24 6 A 18 18 0 0 1 41 15" stroke="#ff4fa3" strokeWidth="3" fill="none" strokeLinecap="round" />
-            </svg>
-            <span className="ec-extra ec-x4 floaty" style={{ "--r": "-10deg", "--fd": "6s" } as CSSProperties}>{icons.flower}</span>
-            <div className="ec-extra ec-scrap ec-s1">free as the ocean</div>
-            <div className="ec-extra ec-scrap ec-s2">thank you!! ↴</div>
-            <div className="ec-extra ec-scrap ec-s4">manifesting ✿</div>
-            <svg className="ec-extra ec-d1" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <path d="M20 20 m0 -3 a3 3 0 1 1 -3 3 a6 6 0 1 1 6 -6 a10 10 0 1 1 -10 10 a14 14 0 1 1 14 -14" stroke="#ff4fa3" strokeWidth="2.4" strokeLinecap="round" />
-            </svg>
-            <svg className="ec-extra ec-d2" viewBox="0 0 48 24" fill="none" aria-hidden="true">
-              <g stroke="#0e7490" strokeWidth="2.6" strokeLinecap="round">
-                <path d="M7 5l9 14M16 5l-9 14" /><path d="M24 5l9 14M33 5l-9 14" />
-                <path d="M14 20l8 5M22 20l-8 5" opacity="0.9" />
-              </g>
-            </svg>
-            <svg className="ec-extra ec-d3" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="#ffd23f" stroke="#2b1530" strokeWidth="1.6" strokeLinejoin="round" />
-            </svg>
-            <svg className="ec-extra ec-d5" viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M20 3 L24.2 15.4 L37 15.6 L27 23.4 L31 36 L20 28.4 L9 36 L13 23.4 L3 15.6 L15.8 15.4 Z" fill="#ffd23f" stroke="#2b1530" strokeWidth="2" strokeLinejoin="round" />
-              <circle cx="20" cy="20.5" r="4.2" fill="#fffdf2" opacity="0.85" />
-            </svg>
-            <svg className="ec-extra ec-d6" viewBox="0 0 46 34" fill="none" aria-hidden="true">
-              <path d="M21 17 C 9 3, 2 7, 6 15 C 9 21, 16 19, 21 17 Z" fill="#ff8fc7" stroke="#2b1530" strokeWidth="1.6" strokeLinejoin="round" />
-              <path d="M25 17 C 37 3, 44 7, 40 15 C 37 21, 30 19, 25 17 Z" fill="#c9a7f5" stroke="#2b1530" strokeWidth="1.6" strokeLinejoin="round" />
-              <path d="M21.5 15.5 L24.5 15.5 L23.5 29 L22.5 29 Z" fill="#2b1530" />
-              <path d="M19 9 q-4 -6 -8 -7 M27 9 q4 -6 8 -7" stroke="#2b1530" strokeWidth="1.4" strokeLinecap="round" />
-            </svg>
-            <div className="ec-seam ec-news" aria-hidden="true">
-              <div className="news-mast">The City Gazette</div>
-              <div className="news-date">est. mmxxiv · ahmedabad</div>
-              <p className="news-body">
-                local student juggles deadlines, gallery shows and theatre<br />
-                rehearsals — sources say the coffee intake is "concerning"<br />
-                polaroid roll found developing behind the studio couch
-              </p>
-            </div>
-            <div className="ec-seam ec-check" aria-hidden="true">
-              <span className="ck-head">GUEST CHECK</span>
-              <span className="ck-sub">TABLE 07 · 2 GUESTS</span>
-              <span className="ck-lines"><i /><i /><i /><i /></span>
-              <span className="ck-total">TOTAL ★ 42.00</span>
-            </div>
-            <div className="ec-scrib">urvashi ✿ est. mmxxiv</div>
-          </div>
-
-          {/* arrange mode toolbar — last child so collage indices stay stable */}
-          <div className="arrange-bar">
-            <button
-              type="button"
-              onClick={() => setArrange((a) => !a)}
-              className={arrange ? "abtn abtn-on" : "abtn"}
-            >
-              {arrange ? "done arranging ✓" : "arrange mode"}
-            </button>
-            {arrange && (
-              <>
-                <button type="button" onClick={copyLayout} className="abtn">
-                  {layoutCopied ? "copied! paste to devin ↓" : "copy layout"}
-                </button>
-                <button type="button" onClick={resetLayout} className="abtn">reset</button>
-              </>
-            )}
           </div>
         </motion.div>
 
