@@ -58,3 +58,9 @@ next-env.d.ts
 
 # raw audio source
 /Radio advertisement assignment 1 (1).wav
+
+# user uploads / screenshots
+IMG_*.jpeg
+IMG_*.JPG
+IMG_*.HEIC
+*.textClipping
