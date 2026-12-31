@@ -101,6 +101,16 @@ const clips = [
   { src: "/videos/clip3.mp4", poster: "/videos/posters/clip3.jpg", cap: "clip 03 — styling session" },
 ];
 
+const memories = [
+  "/photos/mem-01.jpg",
+  "/photos/mem-02.jpg",
+  "/photos/mem-03.jpg",
+  "/photos/mem-04.jpg",
+  "/photos/mem-05.jpg",
+  "/photos/mem-06.jpg",
+  "/photos/mem-07.jpg",
+];
+
 const EMAIL = "urvashiii024@gmail.com";
 
 const twinkles = Array.from({ length: 26 }, (_, i) => ({
@@ -331,6 +341,19 @@ export default function About() {
           <div className="ec-word ec-w-teal ec-wc" data-drag style={{ "--depth": 0.8 } as CSSProperties}>camera roll menace</div>
           <div className="ec-word ec-w-green ec-wd" data-drag style={{ "--depth": 0.95 } as CSSProperties}>deadline<br />survivor</div>
         </motion.div>
+
+        {/* memory roll — polaroid prints from the archives */}
+        <div className="mem-roll" aria-hidden="true">
+          {memories.map((src, i) => (
+            <figure
+              key={src}
+              className="mem-ph"
+              style={{ "--mr": `${[-5, 4, -3, 6, -6, 3, -4][i]}deg` } as CSSProperties}
+            >
+              <img src={src} alt="" loading="lazy" draggable={false} />
+            </figure>
+          ))}
+        </div>
       </section>
 
       {/* sticker wall */}
