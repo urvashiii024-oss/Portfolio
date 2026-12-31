@@ -82,26 +82,27 @@ const PRESETS: Record<MusicPreset, Preset> = {
     pad: true,
     master: 0.5,
   },
-  /* very slow late-night lofi — Dm F C Am7, heavy swing, sparse everything */
+  /* cheerful lo-fi — Fmaj7 Em7 Dm7 Cmaj7, boom-bap kick, swung hats,
+     head-nodding groove: calming but happy, not dragging */
   contact: {
-    bpm: 58,
-    swing: 0.034,
+    bpm: 82,
+    swing: 0.03,
     chords: [
-      [62, 65, 69, 72], // Dm7
       [65, 69, 72, 76], // Fmaj7
+      [64, 67, 71, 74], // Em7
+      [62, 65, 69, 72], // Dm7
       [60, 64, 67, 71], // Cmaj7
-      [69, 72, 76, 79], // Am7
     ],
-    kick: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-    clap: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    hat: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1],
-    openHat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-    bass: [0, null, null, null, null, null, null, null, null, null, 7, null, null, null, null, null],
-    arp: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+    kick: [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+    clap: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    hat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    openHat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+    bass: [0, null, null, null, null, null, null, null, 7, null, null, null, null, null, null, null],
+    arp: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
     arpOct: 12,
-    arpVel: 0.65,
+    arpVel: 0.6,
     pad: true,
-    master: 0.4,
+    master: 0.42,
   },
 };
 
