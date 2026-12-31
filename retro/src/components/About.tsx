@@ -1,0 +1,429 @@
+"use client";
+
+import { useCallback, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import type { CSSProperties, ReactNode } from "react";
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+/* ---------- tiny pop-culture sticker icons ---------- */
+const icons: Record<string, ReactNode> = {
+  smiley: (
+    <svg width="44" height="44" viewBox="0 0 44 44">
+      <circle cx="22" cy="22" r="19" fill="#ffd93d" stroke="#2b1530" strokeWidth="2.5" />
+      <circle cx="15" cy="18" r="2.6" fill="#2b1530" />
+      <circle cx="29" cy="18" r="2.6" fill="#2b1530" />
+      <path d="M13 27 Q22 35 31 27" fill="none" stroke="#2b1530" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="10" cy="24" r="3" fill="#ff8fb3" opacity=".8" />
+      <circle cx="34" cy="24" r="3" fill="#ff8fb3" opacity=".8" />
+    </svg>
+  ),
+  cherry: (
+    <svg width="40" height="44" viewBox="0 0 40 44">
+      <path d="M20 6 Q24 18 18 30" fill="none" stroke="#2b1530" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M20 6 Q26 16 30 26" fill="none" stroke="#2b1530" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="17" cy="34" r="8" fill="#ff4fa3" stroke="#2b1530" strokeWidth="2.2" />
+      <circle cx="29" cy="32" r="7" fill="#e11d63" stroke="#2b1530" strokeWidth="2.2" />
+      <path d="M20 6 Q26 2 30 6 Q24 10 20 6Z" fill="#5eead4" stroke="#2b1530" strokeWidth="1.6" />
+    </svg>
+  ),
+  bolt: (
+    <svg width="36" height="44" viewBox="0 0 36 44">
+      <path d="M20 2 L6 24 L16 24 L12 42 L30 18 L18 18 Z" fill="#ffd93d" stroke="#2b1530" strokeWidth="2.4" strokeLinejoin="round" />
+    </svg>
+  ),
+  star: (
+    <svg width="42" height="42" viewBox="0 0 40 40" fill="#ff4fa3" stroke="#2b1530" strokeWidth="2">
+      <path d="M20 3 L24.5 15.5 L38 16 L27 24.5 L31 37.5 L20 30 L9 37.5 L13 24.5 L2 16 L15.5 15.5 Z" />
+    </svg>
+  ),
+  heart: (
+    <svg width="38" height="38" viewBox="0 0 40 40">
+      <path d="M20 35 C8 26 3 19 3 12 a8.5 8.5 0 0 1 17-1 a8.5 8.5 0 0 1 17 1 c0 7-5 14-17 23Z" fill="#ff8fb3" stroke="#2b1530" strokeWidth="2.2" />
+    </svg>
+  ),
+  flower: (
+    <svg width="40" height="40" viewBox="0 0 40 40">
+      {[0, 72, 144, 216, 288].map((a) => (
+        <ellipse key={a} cx="20" cy="10" rx="4.5" ry="8" fill="#c9a7f5" stroke="#2b1530" strokeWidth="1.6" transform={`rotate(${a} 20 20)`} />
+      ))}
+      <circle cx="20" cy="20" r="4.5" fill="#ffd93d" stroke="#2b1530" strokeWidth="1.6" />
+    </svg>
+  ),
+  arrow: (
+    <svg width="46" height="30" viewBox="0 0 44 26" fill="none" stroke="#6fc3ff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 20 Q16 4 30 14 T42 8" />
+      <path d="M34 8 L42 8 L42 16" />
+    </svg>
+  ),
+  omg: (
+    <svg width="58" height="30" viewBox="0 0 58 30">
+      <rect x="2" y="3" width="54" height="24" rx="12" fill="#a855f7" stroke="#2b1530" strokeWidth="2" />
+      <text x="29" y="20" textAnchor="middle" fontFamily="var(--font-plex-mono), monospace" fontSize="12" fontWeight="600" fill="#fff" letterSpacing="1">OMG ✿</text>
+    </svg>
+  ),
+  yin: (
+    <svg width="38" height="38" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="17" fill="#5eead4" stroke="#2b1530" strokeWidth="2.2" />
+      <path d="M20 3 a17 17 0 0 1 0 34 a8.5 8.5 0 0 1 0-17 a8.5 8.5 0 0 0 0-17Z" fill="#2b1530" />
+      <circle cx="20" cy="11.5" r="2" fill="#5eead4" />
+      <circle cx="20" cy="28.5" r="2" fill="#2b1530" />
+    </svg>
+  ),
+};
+
+const stickers = [
+  { icon: "smiley", label: "chaotic neutral", bg: "#fff3b0", r: -8, fd: 6 },
+  { icon: "cherry", label: "main character", bg: "#ffd6e8", r: 7, fd: 7 },
+  { icon: "bolt", label: "y2k survivor", bg: "#d6f4ff", r: -5, fd: 8 },
+  { icon: "star", label: "delulu? maybe", bg: "#e7d4ff", r: 9, fd: 6.5 },
+  { icon: "heart", label: "group chat meme", bg: "#ffe3ec", r: -7, fd: 7.5 },
+  { icon: "flower", label: "indie sleaze", bg: "#f3e8ff", r: 5, fd: 8.5 },
+  { icon: "arrow", label: "it's giving", bg: "#dff7ff", r: -9, fd: 6 },
+  { icon: "omg", label: "no thoughts just vibes", bg: "#ffffff", r: 4, fd: 7 },
+  { icon: "yin", label: "balanced", bg: "#dcfff4", r: -6, fd: 9 },
+];
+
+const hobbies = [
+  { t: "creating things", d: "every spare hour becomes a project — zines, edits, moodboards, things that probably shouldn't exist" },
+  { t: "photography", d: "film & phone alike — portraits, streets, moods, that one perfect light" },
+  { t: "recording things", d: "video diaries, campus films, whatever happens to be moving" },
+  { t: "traveling", d: "collecting places, train windows, and questionable airport food" },
+  { t: "styling friends", d: "unofficial stylist of the group — fits decided by committee" },
+  { t: "fashion", d: "thrifted, layered, a little chaotic — always intentional" },
+];
+
+const clips = [
+  { src: "/videos/reel1.mp4", cap: "clip 01 — wherever i was" },
+  { src: "/videos/clip2.mp4", cap: "clip 02 — things i record" },
+  { src: "/videos/clip3.mp4", cap: "clip 03 — styling session" },
+];
+
+const twinkles = Array.from({ length: 26 }, (_, i) => ({
+  left: `${(i * 37 + 11) % 96}%`,
+  top: `${(i * 53 + 7) % 90}%`,
+  size: 8 + ((i * 13) % 14),
+  delay: (i * 0.37) % 3,
+  dur: 2.4 + ((i * 7) % 20) / 10,
+  char: ["✦", "✧", "✩", "·"][i % 4],
+  color: ["#ff4fa3", "#6fc3ff", "#c9a7f5", "#a855f7"][i % 4],
+}));
+
+const columns = [
+  { h: "listening to", items: ["hyperpop at 2am", "the same 3 albums", "lofi for editing"] },
+  { h: "watching", items: ["Y2K documentaries", "whatever's trending", "the same comfort film"] },
+  { h: "reading", items: ["group chat screenshots", "moodboards for fun", "the captions"] },
+];
+
+const skills = [
+  "Press Releases", "Photography", "Writing", "Screenplay",
+  "Copywriting", "Editing", "PR", "Set Styling", "Figma", "Premiere", "CapCut", "Chaos Management",
+];
+
+export default function About() {
+  const hostRef = useRef<HTMLElement>(null);
+  const [brokenClips, setBrokenClips] = useState<Record<number, boolean>>({});
+
+  /* click sparkles — tiny pop of joy wherever you click */
+  const onClick = useCallback((e: React.MouseEvent) => {
+    const host = hostRef.current;
+    if (!host) return;
+    const chars = ["✦", "✧", "✩", "♡", "✿"];
+    const colors = ["#ff4fa3", "#6fc3ff", "#c9a7f5", "#a855f7", "#5eead4"];
+    for (let i = 0; i < 7; i++) {
+      const s = document.createElement("span");
+      s.className = "click-spark";
+      s.textContent = chars[Math.floor(Math.random() * chars.length)];
+      s.style.left = `${e.clientX}px`;
+      s.style.top = `${e.clientY}px`;
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = `${10 + Math.random() * 14}px`;
+      s.style.setProperty("--sx", `${(Math.random() * 120 - 60)}px`);
+      s.style.setProperty("--sy", `${(-20 - Math.random() * 80)}px`);
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 950);
+    }
+  }, []);
+
+  return (
+    <main ref={hostRef} onClick={onClick} className="bg-grid relative overflow-hidden pt-24 md:pt-28">
+      {/* twinkling starfield */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        {twinkles.map((t, i) => (
+          <span
+            key={i}
+            className="twinkle absolute font-mono"
+            style={{
+              left: t.left, top: t.top, fontSize: t.size,
+              color: t.color,
+              "--td": `${t.dur}s`,
+              animationDelay: `${t.delay}s`,
+            } as CSSProperties}
+          >
+            {t.char}
+          </span>
+        ))}
+      </div>
+
+      {/* hero */}
+      <section className="relative mx-auto max-w-[1600px] px-5 pb-16 md:px-[6%] md:pb-24">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease }}
+          className="mb-4 flex items-center gap-3 font-mono text-[11px] tracking-[0.28em] uppercase text-muted"
+        >
+          <span className="h-px w-10 bg-bubble" />
+          02 — The Lore
+        </motion.p>
+        <h1 className="font-display text-[16vw] leading-[0.92] tracking-[-0.01em] sm:text-[12vw] lg:text-[8vw]">
+          <motion.span
+            initial={{ opacity: 0, y: 50, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.9, delay: 0.1, ease }}
+            className="block"
+          >
+            hi, i&apos;m <span className="italic text-bubble">urvashi</span> ✿
+          </motion.span>
+        </h1>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.35, ease }}
+          className="mt-8 max-w-xl text-[15px] leading-relaxed text-muted"
+        >
+          Ahmedabad-based photographer, writer &amp; filmmaker who treats every
+          story like a mini movie — strong hook, clear message, enough
+          personality to be remembered. When I&apos;m not editing films, I&apos;m
+          thrift-shopping fits, collecting film cameras, or planning the next
+          trip. this is the lore.
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5, ease }}
+          className="mt-8 flex flex-wrap gap-4"
+        >
+          <a href="/#work" className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-bg transition-transform hover:scale-[1.04]">
+            ← Back to the index
+          </a>
+          <a href="/#contact" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-mono text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-fg/50">
+            Say hi ✿
+          </a>
+        </motion.div>
+
+        {/* transparent cutout collage */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.7 }}
+          className="cf-field pointer-events-none mt-14"
+          aria-hidden="true"
+        >
+          <div className="ec-graffiti">ME!!!</div>
+          <span className="ec-spark floaty" style={{ left: "7%", top: "9%", "--r": "-10deg", "--fd": "5s" } as CSSProperties}>✦</span>
+          <span className="ec-spark s2 floaty" style={{ left: "20%", top: "4%", "--r": "14deg", "--fd": "6.5s" } as CSSProperties}>✧</span>
+          <span className="ec-spark s3 floaty" style={{ right: "30%", top: "5%", "--r": "-8deg", "--fd": "4.5s" } as CSSProperties}>✦</span>
+          <span className="ec-spark s4 floaty" style={{ right: "8%", top: "38%", "--r": "10deg", "--fd": "5.8s" } as CSSProperties}>✧</span>
+          <span className="ec-spark floaty" style={{ left: "34%", bottom: "4%", "--r": "6deg", "--fd": "6s" } as CSSProperties}>✦</span>
+          <span className="ec-spark s3 floaty" style={{ left: "2%", top: "55%", "--r": "-14deg", "--fd": "5.2s" } as CSSProperties}>✧</span>
+          <img className="cf-cut cf3" src="/photos/cutout3.png" alt="" />
+          <img className="cf-cut cf4" src="/photos/cutout4-v2.png" alt="" />
+          <img className="cf-cut cf2" src="/photos/cutout2.png" alt="" />
+          <img className="cf-cut cf1" src="/photos/cutout1.png" alt="" />
+          <svg className="ec-arrow" viewBox="0 0 24 24" fill="#2b1530"><path d="M4 2 L4 19 L8.5 15.5 L11.5 21 L14 19.8 L11 14.5 L17 14 Z" /></svg>
+          <div className="ec-note ec-n1">this one!! ↴</div>
+          <div className="ec-note ec-n2">iconic.</div>
+          <div className="ec-scrib">urvashi ✿ est. mmxxiv</div>
+          <div className="ec-word ec-w-pink" style={{ left: "4%", top: "52%", transform: "rotate(-6deg)" }}>professional<br />overthinker</div>
+          <div className="ec-word ec-w-teal" style={{ right: "3%", bottom: "1%", transform: "rotate(-3deg)", fontSize: "clamp(15px,1.8vw,22px)" }}>camera roll menace</div>
+          <div className="ec-word ec-w-green" style={{ left: "1.5%", bottom: "3%", transform: "rotate(3deg)" }}>deadline<br />survivor</div>
+        </motion.div>
+      </section>
+
+      {/* sticker wall */}
+      <section className="relative border-t border-line">
+        <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-[6%] md:py-28">
+          <p className="mb-10 font-mono text-[11px] tracking-[0.28em] uppercase text-muted">
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-sky align-middle" />
+            Certified vibes — official stickers
+          </p>
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
+            {stickers.map((s, i) => (
+              <motion.div
+                key={s.label}
+                initial={{ opacity: 0, scale: 0.6, rotate: s.r * 2 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: s.r }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.6, delay: i * 0.06, ease }}
+                className="group flex flex-col items-center gap-3 rounded-2xl border border-line p-5 pb-4 text-center transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-0"
+                style={{ background: s.bg, transform: `rotate(${s.r}deg)` }}
+              >
+                <div className="floaty" style={{ "--r": "0deg", "--fd": `${s.fd}s` } as CSSProperties}>
+                  {icons[s.icon]}
+                </div>
+                <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-fg/70">
+                  {s.label}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* currently + skills */}
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-[1600px] gap-12 px-5 py-20 md:grid-cols-[1.2fr_1fr] md:px-[6%] md:py-28">
+          <div>
+            <p className="mb-6 font-mono text-[11px] tracking-[0.28em] uppercase text-muted">
+              <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-lilac align-middle" />
+              Currently
+            </p>
+            <div className="space-y-8">
+              {columns.map((c) => (
+                <div key={c.h}>
+                  <h3 className="font-display text-2xl italic text-fg/80">{c.h}</h3>
+                  <ul className="mt-2 space-y-1 text-[15px] text-muted">
+                    {c.items.map((it) => (
+                      <li key={it} className="flex items-center gap-2">
+                        <span className="text-bubble">✿</span> {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="mb-6 font-mono text-[11px] tracking-[0.28em] uppercase text-muted">
+              <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-grape align-middle" />
+              Powers &amp; toolkit
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {skills.map((s) => (
+                <span
+                  key={s}
+                  className="rounded-full border border-line bg-card px-3.5 py-1.5 font-mono text-[10px] tracking-[0.16em] uppercase text-muted transition-colors hover:border-bubble hover:text-bubble"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+            <div className="mt-10 rounded-2xl border border-line bg-card p-6">
+              <p className="font-display text-xl italic leading-snug">
+                “she will absolutely make your brand&apos;s group chat speak
+                differently.”
+              </p>
+              <p className="mt-3 font-mono text-[10px] tracking-[0.2em] uppercase text-muted">
+                — probably everyone, honestly
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* off the clock — hobbies + footage */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-[6%] md:py-28">
+          <p className="mb-4 font-mono text-[11px] tracking-[0.28em] uppercase text-muted">
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-sky align-middle" />
+            03 — Off the clock
+          </p>
+          <h2 className="mb-12 max-w-3xl font-display text-4xl leading-[1.05] tracking-[-0.01em] md:text-6xl">
+            things i love <span className="italic text-bubble">doing for fun</span>,
+            not for a grade
+          </h2>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {hobbies.map((h, i) => (
+              <motion.div
+                key={h.t}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.55, delay: i * 0.05, ease }}
+                className="group rounded-2xl border border-line bg-card p-6 transition-transform duration-300 hover:-translate-y-1"
+              >
+                <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-bubble">
+                  {String(i + 1).padStart(2, "0")} — hobby
+                </p>
+                <h3 className="mt-3 font-display text-2xl italic">{h.t}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted">{h.d}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <p className="mb-6 mt-16 font-mono text-[11px] tracking-[0.28em] uppercase text-muted">
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-bubble align-middle" />
+            raw footage — life, unedited
+          </p>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {clips.map((c, i) => (
+              <figure key={c.src}>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-[#17111f]">
+                  <div className="absolute inset-0 flex items-center justify-center px-6 text-center font-mono text-[10px] leading-relaxed tracking-[0.2em] uppercase text-white/30">
+                    drop your clip<br />→ /videos/clip{i + 1}.mp4
+                  </div>
+                  <video
+                    src={c.src}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    onError={() => setBrokenClips((b) => ({ ...b, [i]: true }))}
+                    className={`absolute inset-0 h-full w-full object-cover ${brokenClips[i] ? "hidden" : ""}`}
+                  />
+                </div>
+                <figcaption className="mt-3 font-mono text-[10px] tracking-[0.2em] uppercase text-muted">
+                  {c.cap}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* fun-fact marquee */}
+      <div className="overflow-hidden border-t border-line py-4">
+        <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap font-mono text-[11px] tracking-[0.3em] uppercase text-muted">
+          {[...Array(2)].map((_, r) =>
+            ["main character energy", "no thoughts just vibes", "edits at 3am", "periodt.", "it's giving press room", "slay responsibly", "ok but make it media"].map((t, i) => (
+              <span key={`${r}-${i}`} className="flex items-center gap-8">
+                {t} <span className="text-bubble">✿</span>
+              </span>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* mini CTA */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-[1600px] px-5 py-20 text-center md:px-[6%] md:py-28">
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease }}
+            className="font-display text-5xl leading-[1] tracking-[-0.01em] md:text-7xl"
+          >
+            anyway, <span className="italic text-bubble">let&apos;s collaborate</span> bestie
+          </motion.h2>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.15, ease }}
+            className="mt-8"
+          >
+            <a
+              href="mailto:hello@urvashi.studio"
+              className="inline-flex items-center gap-2 rounded-full bg-fg px-7 py-3.5 font-mono text-[11px] font-medium tracking-[0.2em] uppercase text-bg transition-transform hover:scale-[1.04]"
+            >
+              hello@urvashi.studio ✉
+            </a>
+          </motion.div>
+        </div>
+      </section>
+    </main>
+  );
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>press release & coverage — pr internship</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F7F8; --card:#FFFFFF; --ink:#2B1530; --muted:#8a6f86;
+    --line:#e8dfe9; --acc:#fb923c; --accSoft:rgba(251,146,60,.1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Inter',sans-serif;min-height:100vh;padding:72px 24px 96px;
+    background-image:
+      radial-gradient(600px 400px at 85% -5%,rgba(251,146,60,.1),transparent 60%),
+      radial-gradient(500px 380px at -10% 30%,rgba(168,85,247,.1),transparent 60%);
+  }
+  .wrap{max-width:1060px;margin:0 auto}
+
+  /* masthead */
+  .kicker{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;
+  }
+  .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+  h1{
+    font-family:'DM Serif Display',serif;font-weight:400;
+    font-size:clamp(44px,7vw,84px);line-height:1;letter-spacing:-.01em;
+    margin:22px 0 16px;
+  }
+  h1 em{font-style:italic;color:var(--acc)}
+  .sub{color:var(--muted);font-size:15px;max-width:540px;line-height:1.75}
+  .meta{
+    display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .meta b{color:var(--ink);font-weight:500}
+  .rule{height:1px;background:var(--line);margin:48px 0 0}
+
+  /* section labels */
+  .sec-label{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;
+    margin-bottom:28px;
+  }
+  .sec-label::before{content:"";width:22px;height:2px;background:var(--acc)}
+
+  /* press release — wire document */
+  .release{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:36px 40px;max-width:760px;
+    box-shadow:0 16px 40px -20px rgba(43,21,48,.15);
+    position:relative;overflow:hidden;
+  }
+  .release::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc);
+  }
+  .rel-kicker{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--acc);margin-bottom:14px;
+  }
+  .rel-head{
+    font-family:'DM Serif Display',serif;font-weight:400;
+    font-size:clamp(24px,3.4vw,36px);line-height:1.15;letter-spacing:-.01em;
+  }
+  .rel-date{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);margin-top:10px;
+  }
+  .rel-body{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+  .rel-body p{
+    font-size:14.5px;line-height:1.85;color:var(--ink);
+    margin-bottom:16px;text-align:justify;
+  }
+  .rel-body p:last-child{margin-bottom:0}
+
+  /* clippings wall */
+  .clippings{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:56px;
+  }
+  figure.clip{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;box-shadow:0 16px 40px -20px rgba(43,21,48,.15);
+    transition:transform .35s cubic-bezier(.34,1.4,.64,1);
+  }
+  figure.clip:hover{transform:translateY(-5px)}
+  figure.clip img{width:100%;display:block}
+  figure.clip figcaption{
+    padding:12px 18px;border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;
+  }
+
+  /* footer */
+  .foot{
+    margin-top:72px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .foot span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+  @media(max-width:640px){.clippings{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     Press kit page for the PR Internship case file.
+     Clippings live in  retro/public/files/clippings/
+     http://localhost:3000/press-coverage.html
+     ══════════════════════════════════════════════════════════ -->
+
+<div class="wrap">
+
+  <header>
+    <p class="kicker">press kit — filed under gsp crop science</p>
+    <h1>the ipo, <em>in print</em>.</h1>
+    <p class="sub">One press release, four newsrooms, thirty-three outlets contacted — plus everything the floor looked like on the day.</p>
+    <div class="meta">
+      <span>client — <b>GSP Crop Science Ltd</b></span>
+      <span>event — <b>IPO presentation · 12 mar 2026</b></span>
+      <span>role — <b>pr intern · ahmedabad</b></span>
+    </div>
+  </header>
+
+  <div class="rule"></div>
+
+  <!-- press release -->
+  <section style="margin-top:56px">
+    <p class="sec-label">01 — press release</p>
+    <article class="release">
+      <p class="rel-kicker">Press release · Filed</p>
+      <h2 class="rel-head">GSP Crop Science Limited Announces IPO with Price Band of ₹304–₹320 Per Share</h2>
+      <p class="rel-date">Ahmedabad, March 2026</p>
+      <div class="rel-body">
+        <p>GSP Crop Science Limited, a leading integrated agrochemical company, has announced the launch of its Initial Public Offering (IPO) with a price band of ₹304 to ₹320 per equity share.</p>
+        <p>The IPO will be offered through the book building process in accordance with SEBI regulations and will be listed on both the Bombay Stock Exchange (BSE) and the National Stock Exchange (NSE).</p>
+        <p>GSP Crop Science is engaged in the manufacturing and marketing of crop protection products including insecticides, herbicides, fungicides, and plant growth regulators.</p>
+        <p>The company operates multiple manufacturing facilities in India and exports products to more than 37 countries worldwide, including the United States, Brazil, and several Latin American markets.</p>
+        <p>Speaking at the event, the company's management highlighted the organization's strong research and development capabilities, diversified product portfolio, and growing international presence.</p>
+        <p>The company plans to utilize the proceeds from the IPO for strategic expansion, repayment of borrowings, and strengthening its research and development capabilities.</p>
+        <p>The Indian agrochemical market is expected to witness significant growth, creating new opportunities for companies focused on innovation and export expansion.</p>
+        <p>The IPO is scheduled to close on 18 March 2026.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- coverage -->
+  <section style="margin-top:64px">
+    <p class="sec-label">02 — press coverage</p>
+    <div class="clippings">
+      <figure class="clip">
+        <img src="/files/clippings/clipping-p11-0.png" alt="Newspaper clipping 1" loading="lazy">
+        <figcaption><span>clipping 01</span><span>newspaper</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <img src="/files/clippings/clipping-p11-1.png" alt="Newspaper clipping 2" loading="lazy">
+        <figcaption><span>clipping 02</span><span>newspaper</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <img src="/files/clippings/clipping-p12-0.png" alt="Newspaper clipping 3" loading="lazy">
+        <figcaption><span>clipping 03</span><span>newspaper</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <img src="/files/clippings/clipping-p12-1.png" alt="Newspaper clipping 4" loading="lazy">
+        <figcaption><span>clipping 04</span><span>newspaper</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- from the floor -->
+  <section style="margin-top:64px">
+    <p class="sec-label">03 — from the floor</p>
+    <p class="sub" style="margin:-14px 0 28px;max-width:480px">The event itself — venue, room and the people in it, documented across twelve hours on location.</p>
+    <div class="clippings">
+      <figure class="clip">
+        <img src="/files/event/event-p1-0.png" alt="Event photo 1" loading="lazy">
+        <figcaption><span>12.03.2026</span><span>on location</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <img src="/files/event/event-p2-0.png" alt="Event photo 2" loading="lazy">
+        <figcaption><span>12.03.2026</span><span>on location</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <img src="/files/event/event-p5-0.png" alt="Event photo 3" loading="lazy">
+        <figcaption><span>12.03.2026</span><span>on location</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <img src="/files/event/event-p7-0.png" alt="Event photo 4" loading="lazy">
+        <figcaption><span>12.03.2026</span><span>on location</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>compiled during internship · ahmedabad</span>
+    <span>pitch → publish · est. mmxxvi</span>
+  </div>
+
+</div>
+
+</body>
+</html>

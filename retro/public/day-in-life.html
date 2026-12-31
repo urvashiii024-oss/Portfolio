@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>day shift — a pr internship zine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&family=Permanent+Marker&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF3EC; --ink:#22101F; --pink:#FF4FA3; --grape:#7C3AED;
+    --blue:#4C8DFF; --yellow:#FFC53D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#1a0b16;color:var(--ink);
+    font-family:'Inter',sans-serif;
+    padding:48px 16px 96px;
+    background-image:radial-gradient(circle at 15% 0%,rgba(255,79,163,.28),transparent 45%),radial-gradient(circle at 90% 100%,rgba(76,141,255,.2),transparent 45%);
+  }
+  .page{
+    max-width:980px;margin:0 auto;position:relative;
+    background:var(--paper);
+    box-shadow:0 50px 120px rgba(0,0,0,.55);
+    overflow:hidden;
+  }
+  .page::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.35;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+  }
+
+  /* ── masthead ── */
+  .masthead{padding:44px 44px 0;position:relative;z-index:2}
+  .topline{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;
+    text-transform:uppercase;border-bottom:3px solid var(--ink);padding-bottom:12px;
+  }
+  .topline .dot{color:var(--pink)}
+  h1{
+    font-family:'DM Serif Display',serif;font-weight:400;
+    font-size:clamp(52px,10vw,120px);line-height:.92;letter-spacing:-.02em;
+    margin:26px 0 8px;
+  }
+  h1 .w-outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+  h1 .w-marker{
+    font-family:'Permanent Marker',cursive;font-size:.42em;vertical-align:super;
+    color:var(--blue);
+  }
+  .deck{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;
+    margin-top:18px;
+  }
+  .deck p{font-family:'Caveat',cursive;font-size:clamp(22px,3vw,30px);color:var(--grape);transform:rotate(-1.5deg)}
+  .issue{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    border:2px solid var(--ink);padding:8px 14px;transform:rotate(2deg);background:var(--yellow);
+    box-shadow:4px 4px 0 var(--ink);
+  }
+
+  /* ── marquee ── */
+  .marquee{
+    margin-top:34px;background:var(--pink);color:#fff;overflow:hidden;
+    border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);
+    transform:rotate(-1.2deg) scale(1.02);
+  }
+  .marquee-inner{
+    display:flex;white-space:nowrap;padding:10px 0;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;
+    animation:mq 22s linear infinite;
+  }
+  @keyframes mq{to{transform:translateX(-50%)}}
+  .marquee-inner span{padding:0 26px}
+
+  /* ── collage: clean grid, nothing overlaps the photos ── */
+  .collage{position:relative;padding:56px 44px 64px}
+
+  .halftone{
+    position:absolute;width:300px;height:300px;border-radius:50%;
+    background-image:radial-gradient(var(--ink) 1.6px,transparent 1.8px);
+    background-size:13px 13px;opacity:.14;
+    top:30px;right:-60px;pointer-events:none;
+  }
+  .halftone.h2{
+    background-image:radial-gradient(var(--pink) 1.6px,transparent 1.8px);
+    width:200px;height:200px;bottom:40px;left:-70px;opacity:.18;
+  }
+
+  /* badge row — above the grid, in flow, never covering photos */
+  .badges{
+    display:flex;gap:22px;flex-wrap:wrap;align-items:center;
+    margin-bottom:44px;position:relative;z-index:3;
+  }
+  .badge{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:'Permanent Marker',cursive;color:var(--ink);line-height:1.15;
+  }
+  .badge.star{
+    width:130px;height:130px;background:var(--yellow);font-size:14px;
+    clip-path:polygon(50% 0%,61% 12%,75% 4%,79% 19%,95% 15%,93% 31%,109% 35%,100% 48%,110% 61%,96% 65%,97% 82%,82% 79%,79% 95%,64% 86%,55% 100%,46% 85%,30% 93%,28% 77%,12% 80%,16% 64%,0% 58%,11% 47%,2% 33%,18% 30%,19% 14%,34% 18%,39% 3%);
+    transform:rotate(8deg);
+  }
+  .badge.circle{
+    width:104px;height:104px;border-radius:50%;background:var(--pink);color:#fff;
+    border:4px solid var(--ink);font-size:13px;transform:rotate(-8deg);
+  }
+  .badge.square{
+    background:var(--blue);color:#fff;padding:10px 18px;font-size:13px;
+    transform:rotate(-3deg);box-shadow:5px 5px 0 var(--ink);
+  }
+  .anno{
+    font-family:'Permanent Marker',cursive;color:var(--blue);font-size:17px;
+    transform:rotate(-3deg);
+  }
+
+  /* photo grid — every picture gets a frame, slight tilts only */
+  .grid{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:30px;
+    position:relative;z-index:2;
+  }
+  .sticker{
+    grid-column:span 2;position:relative;
+    background:#fff;padding:12px 12px 42px;
+    box-shadow:0 16px 36px rgba(34,16,31,.28);
+    border:1px solid rgba(34,16,31,.12);
+  }
+  .sticker .ph{width:100%;aspect-ratio:9/16;overflow:hidden;position:relative;background:#efe4ee}
+  .sticker .ph img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+  .slot-hint{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.2em;
+    text-transform:uppercase;color:#b39cb4;text-align:center;line-height:2;
+  }
+  .sticker .cap{
+    font-family:'Caveat',cursive;font-size:20px;color:var(--ink);
+    text-align:center;margin-top:10px;line-height:1.1;
+  }
+  .sticker .cap b{font-family:'IBM Plex Mono';font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);display:block}
+  .sticker::after{ /* washi tape */
+    content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-4deg);
+    width:96px;height:26px;background:rgba(255,197,61,.75);
+    border-left:1px dashed rgba(255,255,255,.8);border-right:1px dashed rgba(255,255,255,.8);
+  }
+  .sticker:nth-child(3n+2)::after{background:rgba(255,79,163,.4)}
+  .sticker:nth-child(3n)::after{background:rgba(76,141,255,.4)}
+
+  /* alternating tilts — subtle, nothing covers anything */
+  .tilt-l{transform:rotate(-2.5deg)}
+  .tilt-r{transform:rotate(2deg)}
+  .sticker:hover{transform:rotate(0deg) translateY(-6px);transition:transform .35s cubic-bezier(.34,1.4,.64,1);z-index:5}
+
+  /* colophon */
+  .colophon{
+    position:relative;z-index:2;border-top:3px solid var(--ink);
+    padding:18px 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+    background:var(--paper);
+  }
+  .barcode{
+    height:26px;width:130px;
+    background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 6px,transparent 6px 9px,var(--ink) 9px 10px,transparent 10px 13px);
+  }
+
+  @media(max-width:760px){
+    .masthead,.collage,.colophon{padding-left:24px;padding-right:24px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:22px}
+    .sticker{grid-column:span 1}
+    .halftone{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     HOW TO USE:
+     1. Photos → retro/public/photos/  as photo1.jpg … photo6.jpg
+     2. Edit .cap captions to your real moments
+     3. http://localhost:3000/day-in-life.html
+     ══════════════════════════════════════════════════════════ -->
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="topline">
+      <span>the internship gazette <span class="dot">✦</span> vol.01</span>
+      <span>baroda '24 → ahmedabad · est. mmxxiv</span>
+      <span>price: one lunch break</span>
+    </div>
+    <h1>DAY<br><span class="w-outline">SHIFT</span><span class="w-marker">*</span></h1>
+    <div class="deck">
+      <p>an oral history of my first pr internship — told entirely in deadlines & questionable snacks</p>
+      <span class="issue">issue № 001<br>all ink, no filter</span>
+    </div>
+  </header>
+
+  <div class="marquee"><div class="marquee-inner">
+    <span>press releases ✦ media lists ✦ inbox zero (lies) ✦ pitch perfect ✦ 9 to 6 ✦ no days off ✦&nbsp;</span>
+    <span>press releases ✦ media lists ✦ inbox zero (lies) ✦ pitch perfect ✦ 9 to 6 ✦ no days off ✦&nbsp;</span>
+  </div></div>
+
+  <div class="collage">
+    <div class="halftone"></div>
+    <div class="halftone h2"></div>
+
+    <div class="badges">
+      <div class="badge star">it's giving<br>press<br>room ✿</div>
+      <div class="badge circle">main<br>character<br>of<br>the inbox</div>
+      <div class="badge square">EXHIBIT A — very official</div>
+      <span class="anno">six frames. one very long day. no notes.</span>
+    </div>
+
+    <div class="grid">
+
+      <figure class="sticker tilt-l">
+        <div class="ph">
+          <span class="slot-hint">add photo —<br>the arrival</span>
+          <img src="photos/photo1.jpg" alt="" onerror="this.remove()">
+        </div>
+        <figcaption class="cap"><b>09:12</b>day one, 400 unread</figcaption>
+      </figure>
+
+      <figure class="sticker tilt-r">
+        <div class="ph">
+          <span class="slot-hint">add photo —<br>my desk</span>
+          <img src="photos/photo2.jpg" alt="" onerror="this.remove()">
+        </div>
+        <figcaption class="cap"><b>10:47</b>the kingdom & its sticky notes</figcaption>
+      </figure>
+
+      <figure class="sticker tilt-l">
+        <div class="ph">
+          <span class="slot-hint">add photo —<br>the work</span>
+          <img src="photos/photo3.jpg" alt="" onerror="this.remove()">
+        </div>
+        <figcaption class="cap"><b>12:30</b>lunch that was not quick</figcaption>
+      </figure>
+
+      <figure class="sticker tilt-r">
+        <div class="ph">
+          <span class="slot-hint">add photo —<br>the grind</span>
+          <img src="photos/photo4.jpg" alt="" onerror="this.remove()">
+        </div>
+        <figcaption class="cap"><b>15:05</b>media list, one journalist at a time</figcaption>
+      </figure>
+
+      <figure class="sticker tilt-l">
+        <div class="ph">
+          <span class="slot-hint">add photo —<br>the slump</span>
+          <img src="photos/photo5.jpg" alt="" onerror="this.remove()">
+        </div>
+        <figcaption class="cap"><b>17:40</b>the 5pm crisis</figcaption>
+      </figure>
+
+      <figure class="sticker tilt-r">
+        <div class="ph">
+          <span class="slot-hint">add photo —<br>closing time</span>
+          <img src="photos/photo6.jpg" alt="" onerror="this.remove()">
+        </div>
+        <figcaption class="cap"><b>18:15</b>still alive ✓</figcaption>
+      </figure>
+
+    </div>
+  </div>
+
+  <footer class="colophon">
+    <span>compiled on location · ahmedabad</span>
+    <div class="barcode"></div>
+    <span>baroda college '24 · all feelings reserved</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
