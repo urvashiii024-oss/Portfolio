@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { startSound, stopSound } from "@/lib/sound";
+import { startSound, stopSound, switchPreset, type MusicPreset } from "@/lib/sound";
 
 function useClock() {
   const [now, setNow] = useState<Date | null>(null);
@@ -53,13 +53,38 @@ export default function Hud() {
   const pathname = usePathname();
   const [dark, setDark] = useState(false);
   const [sound, setSound] = useState(false);
+  const [contactInView, setContactInView] = useState(false);
+
+  /* contact lives in the #contact footer on /work — detect when it's on screen */
+  useEffect(() => {
+    if (pathname !== "/work") {
+      setContactInView(false);
+      return;
+    }
+    const el = document.getElementById("contact");
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => setContactInView(e.isIntersecting && e.intersectionRatio > 0.35),
+      { threshold: [0, 0.35, 0.6] }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pathname]);
+
+  const preset: MusicPreset = pathname === "/" ? "about" : contactInView ? "contact" : "work";
+
+  /* follow the visitor between tracks while music is playing */
+  useEffect(() => {
+    if (sound) switchPreset(preset);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preset, sound]);
 
   const toggleSound = () => {
     if (sound) {
       stopSound();
       setSound(false);
     } else {
-      startSound();
+      startSound(preset);
       setSound(true);
     }
   };

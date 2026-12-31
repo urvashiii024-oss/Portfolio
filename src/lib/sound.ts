@@ -1,6 +1,7 @@
-/* Generative techno loop — pure WebAudio, no audio file.
-   Four-on-the-floor kick, offbeat open hats, 16th-note acid bass,
-   detuned minor stabs. ~126 BPM. */
+/* Generative music engine — pure WebAudio, no audio files.
+   Three presets: dreamy girly-pop (about), upbeat Y2K pop (index),
+   late-night lofi (contact). Chords + bass + drums + arp + pad,
+   all synthesized. ~100-122 BPM depending on preset. */
 
 /* kill any ghost engine from a previous hot-reload */
 const G = globalThis as {
@@ -19,46 +20,124 @@ if (G.__chiptuneAc) {
   G.__chiptuneAc = null;
 }
 
+export type MusicPreset = "about" | "work" | "contact";
+
+type Preset = {
+  bpm: number;
+  swing: number;                    // seconds added to off-8th steps
+  chords: number[][];               // 4 bars of midi chord tones
+  kick: number[];                   // 16-step hit map
+  clap: number[];
+  hat: number[];                    // closed hats (16 steps)
+  openHat: number[];
+  bass: (number | null)[];          // 16 steps, semitone offset vs root-12
+  arp: number[];                    // 16 steps where pluck fires
+  arpOct: number;
+  pad: boolean;
+  master: number;
+};
+
+const PRESETS: Record<MusicPreset, Preset> = {
+  /* dreamy girly pop — C G Am F, soft four-floor, bell arps, warm pad */
+  about: {
+    bpm: 100,
+    swing: 0,
+    chords: [
+      [60, 64, 67], // C
+      [59, 62, 67], // G
+      [57, 60, 64], // Am
+      [65, 69, 72], // F
+    ],
+    kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    clap: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    hat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    openHat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    bass: [0, null, null, 12, null, null, 0, null, null, null, 12, null, null, 7, null, null],
+    arp: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    arpOct: 12,
+    pad: true,
+    master: 0.5,
+  },
+  /* upbeat Y2K pop — Am F C G, driving bass, 16th plucks, clap on 2&4 */
+  work: {
+    bpm: 122,
+    swing: 0,
+    chords: [
+      [57, 60, 64], // Am
+      [65, 69, 72], // F
+      [60, 64, 67], // C
+      [59, 62, 67], // G
+    ],
+    kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    clap: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    hat: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    openHat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+    bass: [0, null, 0, null, 0, null, 12, null, 0, null, 0, null, 7, null, 12, null],
+    arp: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    arpOct: 12,
+    pad: false,
+    master: 0.5,
+  },
+  /* late-night lofi — Dm F C Am7, swung hats, sparse kick, warm pad */
+  contact: {
+    bpm: 78,
+    swing: 0.028,
+    chords: [
+      [62, 65, 69, 72], // Dm7
+      [65, 69, 72, 76], // Fmaj7
+      [60, 64, 67, 71], // Cmaj7
+      [69, 72, 76, 79], // Am7
+    ],
+    kick: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+    clap: [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+    hat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    openHat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    bass: [0, null, null, null, null, null, null, null, null, null, 7, null, null, null, null, null],
+    arp: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+    arpOct: 12,
+    pad: true,
+    master: 0.46,
+  },
+};
+
 let ac: AudioContext | null = null;
 let master: GainNode | null = null;
 let bassBus: GainNode | null = null;
 let drumBus: GainNode | null = null;
-let stabBus: GainNode | null = null;
+let leadBus: GainNode | null = null;
+let padBus: GainNode | null = null;
 let timer: ReturnType<typeof setInterval> | null = null;
 let step = 0;
 let nextTime = 0;
 let playing = false;
-
-const BPM = 126;
-const STEP = 60 / BPM / 4; // 16th notes
+let preset: Preset = PRESETS.about;
+let presetName: MusicPreset = "about";
 
 const midi = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
-// acid bass — one note per 16th, A-minor riff with octave pops
-const BAS: (number | 0)[] = [
-  45, 0, 45, 45, 48, 0, 45, 0,
-  43, 0, 43, 43, 50, 0, 48, 0,
-  45, 0, 45, 45, 48, 0, 45, 0,
-  41, 0, 43, 0, 45, 48, 50, 0,
-];
-
-function noiseBuffer(dur: number) {
-  const len = Math.floor(ac!.sampleRate * dur);
-  const buf = ac!.createBuffer(1, len, ac!.sampleRate);
-  const d = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-  return buf;
+const noiseBufCache = new Map<number, AudioBuffer>();
+function noiseBuffer(dur: number): AudioBuffer | null {
+  const key = Math.round(dur * 1000);
+  let buf = noiseBufCache.get(key);
+  if (!buf && ac) {
+    const len = Math.floor(ac.sampleRate * dur);
+    buf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    noiseBufCache.set(key, buf);
+  }
+  return buf ?? null;
 }
 
-/* four-on-the-floor kick — sine pitch drop */
-function kick(t: number) {
+/* four-on-the-floor style kick — sine pitch drop */
+function kick(t: number, vel = 0.5) {
   if (!ac || !drumBus) return;
   const o = ac.createOscillator();
   const g = ac.createGain();
   o.type = "sine";
   o.frequency.setValueAtTime(150, t);
   o.frequency.exponentialRampToValueAtTime(42, t + 0.11);
-  g.gain.setValueAtTime(0.55, t);
+  g.gain.setValueAtTime(vel, t);
   g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
   o.connect(g).connect(drumBus);
   o.start(t);
@@ -73,95 +152,177 @@ function hat(t: number, open = false) {
   f.type = "highpass";
   f.frequency.value = open ? 5500 : 7500;
   const g = ac.createGain();
-  g.gain.setValueAtTime(open ? 0.06 : 0.035, t);
+  g.gain.setValueAtTime(open ? 0.05 : 0.028, t);
   g.gain.exponentialRampToValueAtTime(0.0001, t + (open ? 0.22 : 0.035));
   src.connect(f).connect(g).connect(drumBus);
   src.start(t);
 }
 
-/* acid bass — saw through a closing lowpass, 16ths */
-function bass(freq: number, t: number, dur: number) {
+/* snare/clap — bandpassed noise snap */
+function clap(t: number) {
+  if (!ac || !drumBus) return;
+  const src = ac.createBufferSource();
+  src.buffer = noiseBuffer(0.09);
+  const f = ac.createBiquadFilter();
+  f.type = "bandpass";
+  f.frequency.value = 1900;
+  f.Q.value = 1.1;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.14, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+  src.connect(f).connect(g).connect(drumBus);
+  src.start(t);
+}
+
+/* bass — filtered saw/square with quick decay */
+function bassN(freq: number, t: number, dur: number, wave: OscillatorType = "sawtooth") {
   if (!ac || !bassBus) return;
   const o = ac.createOscillator();
-  o.type = "sawtooth";
+  o.type = wave;
   o.frequency.value = freq;
   const f = ac.createBiquadFilter();
   f.type = "lowpass";
-  f.Q.value = 6;
-  f.frequency.setValueAtTime(1400, t);
-  f.frequency.exponentialRampToValueAtTime(220, t + dur);
+  f.Q.value = 5;
+  f.frequency.setValueAtTime(1200, t);
+  f.frequency.exponentialRampToValueAtTime(200, t + dur);
   const g = ac.createGain();
   g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(0.2, t + 0.008);
+  g.gain.linearRampToValueAtTime(0.22, t + 0.008);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(f).connect(g).connect(bassBus);
   o.start(t);
   o.stop(t + dur + 0.03);
 }
 
-/* detuned minor stab — the Y2K cherry on top */
-function stab(t: number) {
-  if (!ac || !stabBus) return;
+/* plucky lead — triangle + octave shimmer, fast decay */
+function pluck(freq: number, t: number) {
+  if (!ac || !leadBus) return;
   const g = ac.createGain();
   g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(0.07, t + 0.01);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+  g.gain.linearRampToValueAtTime(0.12, t + 0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+  for (const [type, det, gv] of [["triangle", 0, 1], ["sine", 1200, 0.4]] as const) {
+    const o = ac.createOscillator();
+    o.type = type as OscillatorType;
+    o.frequency.value = type === "sine" ? freq * 2 : freq;
+    o.detune.value = det;
+    const og = ac.createGain();
+    og.gain.value = gv;
+    o.connect(og).connect(g);
+    o.start(t);
+    o.stop(t + 0.24);
+  }
+  g.connect(leadBus);
+}
+
+/* warm pad — detuned saws through a soft lowpass, one per bar */
+function pad(freqs: number[], t: number, dur: number) {
+  if (!ac || !padBus) return;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.05, t + dur * 0.35);
+  g.gain.linearRampToValueAtTime(0.0001, t + dur);
   const f = ac.createBiquadFilter();
   f.type = "lowpass";
-  f.frequency.value = 3200;
-  for (const [m, det] of [
-    [45, -8],
-    [48, 7],
-    [52, -5],
-  ] as const) {
-    const o = ac.createOscillator();
-    o.type = "sawtooth";
-    o.frequency.value = midi(m);
-    o.detune.value = det;
-    o.connect(f);
-    o.start(t);
-    o.stop(t + 0.16);
+  f.frequency.value = 1100;
+  for (const fr of freqs) {
+    for (const det of [-7, 7]) {
+      const o = ac.createOscillator();
+      o.type = "sawtooth";
+      o.frequency.value = fr;
+      o.detune.value = det;
+      o.connect(f);
+      o.start(t);
+      o.stop(t + dur + 0.05);
+    }
   }
-  f.connect(g).connect(stabBus);
+  f.connect(g).connect(padBus);
 }
 
 function schedule() {
   if (!ac) return;
+  const STEP = 60 / preset.bpm / 4;
   while (nextTime < ac.currentTime + 0.2) {
-    const s = step % 32;
-    if (s % 4 === 0) kick(nextTime);
-    if (s % 4 === 2) hat(nextTime, true);
-    else if (s % 2 === 0) hat(nextTime);
-    const b = BAS[s % 16];
-    if (b) bass(midi(b), nextTime, STEP * 0.9);
-    if (s === 6 || s === 22) stab(nextTime);
+    const s16 = step % 16;
+    const bar = Math.floor(step / 16) % 4;
+    const chord = preset.chords[bar];
+    const t = nextTime + (s16 % 4 === 2 ? preset.swing : 0);
+
+    if (preset.kick[s16]) kick(t, presetName === "contact" ? 0.32 : 0.5);
+    if (preset.clap[s16]) clap(t);
+    if (preset.hat[s16]) hat(t);
+    if (preset.openHat[s16]) hat(t, true);
+
+    const b = preset.bass[s16];
+    if (b !== null && b !== undefined) {
+      const root = chord[0] - 12;
+      bassN(midi(root + b), t, STEP * 1.8, presetName === "contact" ? "triangle" : "sawtooth");
+    }
+
+    if (preset.arp[s16]) {
+      const tone = chord[(Math.floor(step / 2) + bar) % chord.length] + preset.arpOct;
+      pluck(midi(tone), t);
+    }
+
+    if (preset.pad && s16 === 0) {
+      pad(chord.map((m) => midi(m + 12)), t, STEP * 16);
+    }
+
     nextTime += STEP;
     step++;
   }
 }
 
-export function startSound() {
-  if (playing) return;
-  playing = true;
-  if (!ac) {
-    ac = new AudioContext();
-    master = ac.createGain();
-    master.gain.value = 0.55;
-    master.connect(ac.destination);
+function ensureCtx() {
+  if (ac) return;
+  ac = new AudioContext();
+  master = ac.createGain();
+  master.gain.value = preset.master;
+  master.connect(ac.destination);
 
-    bassBus = ac.createGain();
-    drumBus = ac.createGain();
-    stabBus = ac.createGain();
-    bassBus.connect(master);
-    drumBus.connect(master);
-    stabBus.connect(master);
+  bassBus = ac.createGain();
+  bassBus.gain.value = 0.9;
+  drumBus = ac.createGain();
+  drumBus.gain.value = 0.9;
+  leadBus = ac.createGain();
+  leadBus.gain.value = 0.8;
+  padBus = ac.createGain();
+  padBus.gain.value = 0.9;
+  bassBus.connect(master);
+  drumBus.connect(master);
+  leadBus.connect(master);
+  padBus.connect(master);
+}
+
+export function startSound(name: MusicPreset = "about") {
+  presetName = name;
+  preset = PRESETS[name];
+  if (master) master.gain.value = preset.master;
+  if (playing) {
+    step = 0;
+    nextTime = ac ? ac.currentTime + 0.08 : 0;
+    return;
   }
-  ac.resume();
+  playing = true;
+  ensureCtx();
+  ac!.resume();
   step = 0;
-  nextTime = ac.currentTime + 0.08;
+  nextTime = ac!.currentTime + 0.08;
   timer = setInterval(schedule, 25);
   G.__chiptuneAc = ac;
   G.__chiptuneTimer = timer;
+}
+
+/* switch track while playing — keeps the AudioContext alive */
+export function switchPreset(name: MusicPreset) {
+  if (presetName === name) return;
+  presetName = name;
+  preset = PRESETS[name];
+  if (master) master.gain.value = preset.master;
+  if (playing && ac) {
+    step = 0;
+    nextTime = ac.currentTime + 0.08;
+  }
 }
 
 export function stopSound() {
