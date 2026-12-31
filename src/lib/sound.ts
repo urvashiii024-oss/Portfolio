@@ -58,30 +58,31 @@ const PRESETS: Record<MusicPreset, Preset> = {
     pad: true,
     master: 0.5,
   },
-  /* upbeat Y2K pop — Am F C G, driving bass, 16th plucks, clap on 2&4 */
+  /* driving techno — Am F Dm, four-floor kick, offbeat open hats,
+     16th-note acid bass riff, sparse chord stabs */
   work: {
-    bpm: 122,
+    bpm: 126,
     swing: 0,
     chords: [
       [57, 60, 64], // Am
       [65, 69, 72], // F
-      [60, 64, 67], // C
-      [59, 62, 67], // G
+      [62, 65, 69], // Dm
+      [57, 60, 64], // Am
     ],
     kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
     clap: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-    hat: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    openHat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-    bass: [0, null, 0, null, 0, null, 12, null, 0, null, 0, null, 7, null, 12, null],
-    arp: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    hat: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    openHat: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+    bass: [0, null, 0, 0, 3, null, 0, null, -2, null, -2, -2, 5, null, 3, null],
+    arp: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
     arpOct: 12,
     pad: false,
-    master: 0.5,
+    master: 0.55,
   },
-  /* late-night lofi — Dm F C Am7, swung hats, sparse kick, warm pad */
+  /* slow late-night lofi — Dm F C Am7, heavy swing, sparse everything */
   contact: {
-    bpm: 78,
-    swing: 0.028,
+    bpm: 70,
+    swing: 0.034,
     chords: [
       [62, 65, 69, 72], // Dm7
       [65, 69, 72, 76], // Fmaj7
@@ -89,11 +90,11 @@ const PRESETS: Record<MusicPreset, Preset> = {
       [69, 72, 76, 79], // Am7
     ],
     kick: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-    clap: [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-    hat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+    clap: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    hat: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1],
     openHat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
     bass: [0, null, null, null, null, null, null, null, null, null, 7, null, null, null, null, null],
-    arp: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+    arp: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
     arpOct: 12,
     pad: true,
     master: 0.46,
