@@ -21,21 +21,31 @@ function Thumb({ project, className }: { project: Project; className?: string })
     >
       <ProjectArt project={project} className="absolute inset-0 h-full w-full" />
       {project.file ? (
-        <img
-          src={project.file.replace("/files/", "/files/thumbs/").replace(/\.pdf$/, ".png")}
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 h-full w-full bg-white object-contain"
-        />
+        <span className="absolute inset-0 flex items-center justify-center bg-[#ece7e0] p-2 dark:bg-[#221d24]">
+          <img
+            src={project.file.replace("/files/", "/files/thumbs/").replace(/\.pdf$/, ".png")}
+            alt=""
+            loading="lazy"
+            className="max-h-full max-w-full rounded-sm object-contain shadow-md"
+          />
+        </span>
       ) : project.videos?.[0] ? (
-        <video
-          src={project.videos[0]}
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full bg-black object-contain"
-        />
+        <>
+          <video
+            src={project.videos[0]}
+            poster={project.videos[0].replace("/videos/", "/videos/posters/").replace(/\.[^.]+$/, ".jpg")}
+            muted
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full bg-black object-contain"
+          />
+          <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink text-[11px] shadow-md">
+              ▶
+            </span>
+          </span>
+        </>
       ) : null}
       <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-full bg-ink/85 px-2 py-0.5 font-mono text-[8px] tracking-[0.18em] uppercase text-white">
         open ↗
@@ -164,7 +174,7 @@ function Row({
         </span>
 
         {/* field sticker — the whimsy */}
-        <span className="prow-sticker pointer-events-none absolute right-4 top-4 rotate-6 rounded-full border border-line bg-card px-3 py-1 font-mono text-[9px] tracking-[0.22em] uppercase text-muted shadow-sm md:right-8 md:top-6 md:text-[10px]">
+        <span className="prow-sticker pointer-events-none absolute right-4 top-4 hidden rotate-6 rounded-full border border-line bg-card px-3 py-1 font-mono text-[9px] tracking-[0.22em] uppercase text-muted shadow-sm md:right-8 md:top-6 md:block md:text-[10px]">
           {project.field.split(" ")[0]} ✦
         </span>
       </button>

@@ -151,11 +151,13 @@ export default function CaseFile({
                     aria-label={`Open ${project.title} full file`}
                     className="block"
                   >
-                    <img
-                      src={project.file.replace("/files/", "/files/thumbs/").replace(/\.pdf$/, ".png")}
-                      alt={`${project.title} preview`}
-                      className="aspect-[4/3] w-full rounded-xl border border-line bg-white object-contain md:aspect-auto md:h-[62vh]"
-                    />
+                    <span className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-line bg-[#ece7e0] p-3 dark:bg-[#221d24] md:aspect-auto md:h-[62vh] md:p-4">
+                      <img
+                        src={project.file.replace("/files/", "/files/thumbs/").replace(/\.pdf$/, ".png")}
+                        alt={`${project.title} preview`}
+                        className="max-h-full max-w-full rounded-sm bg-white object-contain shadow-md"
+                      />
+                    </span>
                   </a>
                 ) : project.audio ? (
                   <div className="flex aspect-[4/3] flex-col items-center justify-center gap-6 rounded-xl border border-line bg-gradient-to-br from-[#fff7ed] to-[#fde8d8] p-8 text-center dark:from-[#2a1a12] dark:to-[#1c1210] md:aspect-auto md:h-[62vh]">
