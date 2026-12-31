@@ -82,10 +82,10 @@ const PRESETS: Record<MusicPreset, Preset> = {
     pad: true,
     master: 0.5,
   },
-  /* cheerful lo-fi — Fmaj7 Em7 Dm7 Cmaj7, boom-bap kick, swung hats,
-     head-nodding groove: calming but happy, not dragging */
+  /* upbeat lo-fi — Fmaj7 Em7 Dm7 Cmaj7, boom-bap kick, swung hats,
+     easy head-nod groove: cheerful and cozy, not dragging */
   contact: {
-    bpm: 82,
+    bpm: 95,
     swing: 0.03,
     chords: [
       [65, 69, 72, 76], // Fmaj7
