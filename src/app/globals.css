@@ -177,6 +177,26 @@ body {
   max-width: 56rem;
   margin-inline: auto;
 }
+/* desktop variant — fixed-height canvas for the dense absolute collage */
+.cf-desktop { height: clamp(440px, 54vw, 600px); }
+.cf-desktop .cf-wrap {
+  position: absolute;
+  filter: drop-shadow(8px 10px 0 rgba(20,10,25,.45)) saturate(1.1) contrast(1.03);
+}
+.cf-desktop .cf-hero {
+  left: 50%; top: 63%;
+  transform: translate(-50%,-50%) rotate(-2deg);
+  z-index: 6;
+}
+.cf-desktop .cf1 { height: 182px; left: 2%; top: 46%; transform: rotate(-6deg); z-index: 2; }
+.cf-desktop .cf3 { height: 188px; left: 1%; top: 8%; transform: rotate(-8deg); z-index: 2; }
+.cf-desktop .cf2 { height: 298px; right: 4.5%; top: 2%; transform: rotate(3deg); z-index: 2; }
+.cf-desktop .cf4 { height: 162px; right: 4%; bottom: 7%; transform: rotate(4deg); z-index: 1; }
+.cf-desktop .ec-graffiti {
+  position: absolute; left: 50%; top: 15%;
+  transform: translate(-50%,-50%) rotate(-6deg);
+  font-size: clamp(64px, 8vw, 110px); z-index: 0; margin: 0;
+}
 /* faint graph-paper texture so the empty margins read as a notebook page */
 .cf-field::before {
   content: ""; position: absolute; inset: 0; z-index: 0;
@@ -289,7 +309,7 @@ body {
 /* vintage print clippings — corner accents */
 .ec-seam { position: absolute; z-index: 0; pointer-events: none; }
 .ec-check {
-  width: 106px;
+  right: 30%; top: 37%; width: 106px; transform: rotate(4deg);
   background: #fffdf4; padding: 9px 10px 12px;
   font-family: var(--font-plex-mono), monospace; color: #2b1530;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 95% 100%, 90% calc(100% - 7px), 85% 100%, 80% calc(100% - 7px), 75% 100%, 70% calc(100% - 7px), 65% 100%, 60% calc(100% - 7px), 55% 100%, 50% calc(100% - 7px), 45% 100%, 40% calc(100% - 7px), 35% 100%, 30% calc(100% - 7px), 25% 100%, 20% calc(100% - 7px), 15% 100%, 10% calc(100% - 7px), 5% 100%, 0 calc(100% - 7px));
@@ -302,15 +322,90 @@ body {
 .ck-lines i { height: 1px; background: repeating-linear-gradient(90deg, #2b1530 0 3px, transparent 3px 6px); opacity: .5; }
 .ck-total { font-size: 9px; font-weight: 700; text-align: right; }
 
-/* CANON IXY digicam tag — top-right corner accent */
+/* CANON IXY digicam tag */
 .ec-d4 { width: 96px; }
+.cf-desktop .ec-d4 { left: 28%; bottom: 12%; }
 
-/* corner zine accents — pinned to the frame edges, tucked on photo corners */
-.zc-canon { top: 4px; right: 1.2%; width: 88px; z-index: 4; transform: rotate(5deg); }
-.zc-check {
-  right: 0.5%; bottom: 1.5%; width: 96px; z-index: 4;
-  transform: rotate(5deg);
+/* ---------- dense desktop collage ephemera ---------- */
+/* hand-drawn chalk loop traced around each photo (lives inside .cf-wrap) */
+.chalk {
+  position: absolute; inset: -7% -5%; width: 110%; height: 114%;
+  z-index: -1; pointer-events: none;
 }
+.ec-note {
+  position: absolute; font-family: var(--font-marker), cursive;
+  color: #2b1530; z-index: 4;
+  background: #fffdf2; padding: 2px 9px 3px; border-radius: 3px;
+  box-shadow: 0 3px 0 rgba(20,10,25,.13);
+}
+.ec-n1 { top: 11%; left: 27%; font-size: clamp(18px,2.4vw,30px); color: #7c3aed; transform: rotate(-8deg); }
+.ec-n2 { top: 10%; right: 26%; font-size: clamp(16px,2vw,26px); color: #0e7490; transform: rotate(7deg); }
+.ec-word {
+  position: absolute; z-index: 5;
+  font-family: var(--font-marker), cursive;
+  font-size: clamp(17px,2.2vw,28px); color: #2b1530;
+  background: #fffdf2; padding: 4px 12px 5px; border-radius: 3px;
+  box-shadow: 0 4px 0 rgba(20,10,25,.15);
+  white-space: nowrap; line-height: 1.15;
+}
+.ec-word small { display: block; font-size: .62em; opacity: .75; }
+.ec-w-pink { color: #d61f7f; } .ec-w-teal { color: #0e7490; }
+.ec-w-green { color: #15803d; }
+.ec-wo { left: 26%; top: 47%; transform: rotate(-6deg); }
+.ec-wc { right: 3%; bottom: 0.5%; transform: rotate(-3deg); font-size: clamp(15px,1.8vw,22px); }
+.ec-wd { left: 1.5%; bottom: 3%; transform: rotate(3deg); }
+.ec-scrib-a { width: 250px; left: 22%; top: 42%; transform: rotate(-5deg); }
+.ec-scrib-b { width: 150px; right: 23%; top: 14.5%; transform: rotate(4deg); }
+.ec-x2 { width: 66px; right: 22%; bottom: 12%; transform: rotate(-9deg); }
+.ec-x3 { width: 48px; left: 27%; top: 27%; transform: rotate(12deg); }
+.ec-x4 { width: 40px; height: 40px; left: 9%; bottom: 13%; transform: rotate(-12deg); }
+.ec-x4 svg { width: 100%; height: auto; display: block; }
+.ec-d1 { width: 38px; left: 36%; top: 20%; }
+.ec-d2 { width: 52px; right: 27%; top: 12%; }
+.ec-d3 { width: 26px; right: 23%; bottom: 19%; }
+.ec-d5 { width: 44px; right: 26%; top: 40%; filter: drop-shadow(0 0 7px rgba(255,79,163,.75)); }
+.ec-d6 { width: 46px; left: 29%; top: 59%; }
+.ec-scrap {
+  padding: 4px 10px 5px; background: #fffdf4; color: #2b1530;
+  font-family: var(--font-marker), cursive; font-size: 15px; line-height: 1.1;
+  box-shadow: 0 4px 0 rgba(20,10,25,.14); border-radius: 2px;
+  white-space: nowrap;
+}
+.ec-s1 { left: 63%; top: 21%; transform: rotate(-7deg); font-family: Georgia, serif; font-style: italic; font-size: 13px; }
+.ec-s2 { left: 33%; bottom: 12%; transform: rotate(5deg); color: #d61f7f; }
+.ec-s4 { left: 30%; top: 33%; transform: rotate(3deg); font-size: 13px; color: #15803d; }
+.ec-sticker {
+  padding: 6px 14px 7px; border-radius: 999px;
+  font-family: var(--font-marker), cursive; font-size: 13px; line-height: 1.15;
+  color: #2b1530; border: 2px solid #2b1530;
+  box-shadow: 3px 3px 0 rgba(20,10,25,.8);
+  white-space: nowrap;
+}
+.ec-st1 { right: 24%; top: 12%; transform: rotate(-5deg); background: #ffd9ec; }
+.ec-st2 { right: 25%; top: 26%; transform: rotate(3deg); background: #e3d4ff; font-size: 12px; }
+.ec-st3 { left: 33%; top: 4.5%; transform: rotate(-2deg); background: #d2f5e3; font-size: 12px; }
+.ec-st4 { left: 3%; bottom: 13%; transform: rotate(-3deg); background: #fff0bf; font-size: 11.5px; max-width: 34%; white-space: normal; text-align: center; line-height: 1.2; }
+.ec-sun { width: 58px; height: 58px; right: 31%; top: 33%; transform: rotate(-8deg); filter: drop-shadow(0 0 6px rgba(255,210,63,.5)); }
+.ec-sun svg, .ec-star1 svg, .ec-star2 svg { width: 100%; height: auto; display: block; }
+.ec-star1 { width: 34px; height: 34px; left: 23%; top: 15%; transform: rotate(12deg); }
+.ec-star2 { width: 30px; height: 30px; right: 33%; bottom: 16%; transform: rotate(-14deg); }
+.ec-arrow { position: absolute; top: 24%; left: 30%; width: 44px; height: 44px; z-index: 5; transform: rotate(-15deg); }
+.ec-scrib {
+  position: absolute; bottom: 26px; right: 26%; z-index: 4;
+  font-family: var(--font-marker), cursive;
+  font-size: clamp(20px,2.6vw,34px); color: #ff4fa3;
+  transform: rotate(-3deg); text-shadow: 2px 2px 0 #fff;
+}
+/* dark mode — dense collage */
+.dark .ec-note, .dark .ec-word { color: #2b1530; text-shadow: none; background: #fffdf2; }
+.dark .ec-n1 { color: #c4b5fd; } .dark .ec-n2 { color: #7dd3fc; }
+.dark .ec-w-pink { color: #ff8fc7; } .dark .ec-w-teal { color: #67e8f9; }
+.dark .ec-w-green { color: #86efac; }
+.dark .ec-scrib { color: #ff9ecb; text-shadow: 2px 2px 0 rgba(15,8,20,.85); }
+.dark .ec-arrow path { fill: #f7f7f8; }
+
+/* corner zine accents — mobile variant only */
+.zc-canon { top: 4px; right: 1.2%; width: 88px; z-index: 4; transform: rotate(5deg); }
 .zc-iconic {
   position: absolute; top: 8px; left: 1.2%; z-index: 4;
   font-family: var(--font-marker), cursive; font-size: clamp(20px, 2.6vw, 30px);
@@ -362,8 +457,8 @@ body {
   z-index: 2;
 }
 
-@media (max-width: 700px) {
-  /* collage flows as a clean column — hero first, then photo pairs, strips wrap */
+@media (max-width: 767px) {
+  /* mobile collage — clean column flow, hero first then photo pairs */
   .cf-field { padding: 4px 2px 30px; }
   .cf-grid {
     grid-template-columns: 1fr;
@@ -379,9 +474,9 @@ body {
   .cf4 { height: 132px; transform: rotate(2deg); }
   .card-tag { font-size: 10px; padding: 2px 7px 3px; bottom: -9px; }
   .ec-graffiti { font-size: 44px; margin-bottom: 4px; }
-  .zc-canon { width: 62px; top: 0; right: 0; }
-  .zc-check { width: 74px; right: 0; bottom: 0; }
-  .zc-iconic { font-size: 19px; top: 0; left: 0; padding: 3px 9px 4px; }
+  .zc-canon { width: 62px; top: 14px; right: 0; }
+  .cf-mobile .ec-graffiti { margin-top: 12px; }
+  .zc-iconic { font-size: 19px; top: 12px; left: 0; padding: 3px 9px 4px; }
   .zc-star { position: absolute; }
   .zs1 { top: auto; bottom: 5%; left: 22%; width: 28px; }
   .zs2 { bottom: 1%; left: 3%; width: 26px; }
