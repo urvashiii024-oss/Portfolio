@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { projects } from "@/lib/projects";
+import { playSparkle } from "@/lib/sound";
 import { ViewfinderCorners } from "./Viewfinder";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -344,27 +345,27 @@ export default function About() {
 
           {/* tight editorial spread — hero polaroid centre, cutouts flanking */}
           <div className="cf-grid">
-            <span className="cf-wrap cf-hero">
+            <span className="cf-wrap cf-hero" onClick={playSparkle}>
               <img src="/photos/mem-07.jpg" alt="" draggable={false} />
               <i className="tape tl" /><i className="tape tr" />
               <span className="card-tag tag-hero">this one!! ↴</span>
             </span>
             <div className="cf-col cf-col-l">
-              <span className="cf-wrap cf3">
+              <span className="cf-wrap cf3" onClick={playSparkle}>
                 <img src="/photos/cutout3.png" alt="" draggable={false} />
                 <span className="card-tag tag-green">deadline<br />survivor</span>
               </span>
-              <span className="cf-wrap cf1">
+              <span className="cf-wrap cf1" onClick={playSparkle}>
                 <img src="/photos/cutout1.png" alt="" draggable={false} />
                 <span className="card-tag tag-pink">professional<br />overthinker</span>
               </span>
             </div>
             <div className="cf-col cf-col-r">
-              <span className="cf-wrap cf2">
+              <span className="cf-wrap cf2" onClick={playSparkle}>
                 <img src="/photos/cutout2.png" alt="" draggable={false} />
                 <span className="card-tag tag-teal">camera roll menace</span>
               </span>
-              <span className="cf-wrap cf4">
+              <span className="cf-wrap cf4" onClick={playSparkle}>
                 <img src="/photos/cutout4-v2.png" alt="" draggable={false} />
                 <span className="card-tag tag-purple tag-est">urvashi ✿<br />est. mmxxiv</span>
               </span>
@@ -389,27 +390,27 @@ export default function About() {
           <span className="ec-spark s3 floaty" style={{ left: "2%", top: "55%", "--r": "-14deg", "--fd": "5.2s", "--depth": 0.85 } as CSSProperties}>✧</span>
 
           {/* hero formal portrait — big taped print at centre stage */}
-          <span className="cf-wrap cf-hero">
+          <span className="cf-wrap cf-hero" onClick={playSparkle}>
             <img src="/photos/mem-07.jpg" alt="" draggable={false} />
             {chalkOutline}
             <i className="tape tl" /><i className="tape tr" />
           </span>
-          <span className="cf-wrap cf3">
+          <span className="cf-wrap cf3" onClick={playSparkle}>
             <img src="/photos/cutout3.png" alt="" draggable={false} />
             {chalkOutline}
             <i className="tape tl" />
           </span>
-          <span className="cf-wrap cf4">
+          <span className="cf-wrap cf4" onClick={playSparkle}>
             <img src="/photos/cutout4-v2.png" alt="" draggable={false} />
             {chalkOutline}
             <i className="tape br" />
           </span>
-          <span className="cf-wrap cf2">
+          <span className="cf-wrap cf2" onClick={playSparkle}>
             <img src="/photos/cutout2.png" alt="" draggable={false} />
             {chalkOutline}
             <i className="tape tr" />
           </span>
-          <span className="cf-wrap cf1">
+          <span className="cf-wrap cf1" onClick={playSparkle}>
             <img src="/photos/cutout1.png" alt="" draggable={false} />
             {chalkOutline}
             <i className="tape tl" />
@@ -488,6 +489,7 @@ export default function About() {
             <figure
               key={src}
               className="mem-ph"
+              onClick={playSparkle}
               style={{ "--mr": `${[-5, 4, -3, 6, -6, 3, -4][i]}deg` } as CSSProperties}
             >
               <img src={src} alt="" loading="lazy" draggable={false} />

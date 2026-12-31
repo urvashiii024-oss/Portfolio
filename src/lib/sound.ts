@@ -343,3 +343,14 @@ export function stopSound() {
   G.__chiptuneTimer = null;
   ac?.suspend();
 }
+
+/* one-shot "barbie shimmer" chime — ascending plucky arpeggio plus a
+   sparkle chord, rides the master bus so it works with or without music */
+export function playSparkle() {
+  ensureCtx();
+  if (!ac) return;
+  void ac.resume();
+  const t0 = ac.currentTime + 0.02;
+  [84, 88, 91, 96].forEach((m, i) => pluck(midi(m), t0 + i * 0.07, true, 0.9));
+  [96, 100, 103, 108].forEach((m) => pluck(midi(m), t0 + 0.34, true, 0.45));
+}
