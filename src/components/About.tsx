@@ -106,7 +106,6 @@ const memories = [
   "/photos/mem-02.jpg",
   "/photos/mem-03.jpg",
   "/photos/mem-04.jpg",
-  "/photos/mem-05.jpg",
   "/photos/mem-06.jpg",
   "/photos/mem-07.jpg",
 ];
