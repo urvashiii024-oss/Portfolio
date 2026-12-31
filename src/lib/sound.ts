@@ -82,9 +82,9 @@ const PRESETS: Record<MusicPreset, Preset> = {
     pad: true,
     master: 0.5,
   },
-  /* slow late-night lofi — Dm F C Am7, heavy swing, sparse everything */
+  /* very slow late-night lofi — Dm F C Am7, heavy swing, sparse everything */
   contact: {
-    bpm: 70,
+    bpm: 58,
     swing: 0.034,
     chords: [
       [62, 65, 69, 72], // Dm7
