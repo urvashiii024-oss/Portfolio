@@ -106,7 +106,6 @@ const memories = [
   "/photos/mem-02.jpg",
   "/photos/mem-03.jpg",
   "/photos/mem-04.jpg",
-  "/photos/mem-06.jpg",
   "/photos/mem-07.jpg",
 ];
 
@@ -328,10 +327,27 @@ export default function About() {
           <span className="ec-spark s4 floaty" style={{ right: "8%", top: "38%", "--r": "10deg", "--fd": "5.8s", "--depth": 1 } as CSSProperties}>✧</span>
           <span className="ec-spark floaty" style={{ left: "34%", bottom: "4%", "--r": "6deg", "--fd": "6s", "--depth": 0.7 } as CSSProperties}>✦</span>
           <span className="ec-spark s3 floaty" style={{ left: "2%", top: "55%", "--r": "-14deg", "--fd": "5.2s", "--depth": 0.85 } as CSSProperties}>✧</span>
-          <img className="cf-cut cf3" src="/photos/cutout3.png" alt="" draggable={false} data-drag style={{ "--depth": 0.5 } as CSSProperties} />
-          <img className="cf-cut cf4" src="/photos/cutout4-v2.png" alt="" draggable={false} data-drag style={{ "--depth": 0.7 } as CSSProperties} />
-          <img className="cf-cut cf2" src="/photos/cutout2.png" alt="" draggable={false} data-drag style={{ "--depth": 0.9 } as CSSProperties} />
-          <img className="cf-cut cf1" src="/photos/cutout1.png" alt="" draggable={false} data-drag style={{ "--depth": 0.6 } as CSSProperties} />
+          {/* hero formal portrait — big taped print at centre stage */}
+          <span className="cf-wrap cf-hero" data-drag>
+            <img src="/photos/mem-06.jpg" alt="" draggable={false} />
+            <i className="tape tl" /><i className="tape tr" />
+          </span>
+          <span className="cf-wrap cf3" data-drag>
+            <img src="/photos/cutout3.png" alt="" draggable={false} />
+            <i className="tape tl" />
+          </span>
+          <span className="cf-wrap cf4" data-drag>
+            <img src="/photos/cutout4-v2.png" alt="" draggable={false} />
+            <i className="tape br" />
+          </span>
+          <span className="cf-wrap cf2" data-drag>
+            <img src="/photos/cutout2.png" alt="" draggable={false} />
+            <i className="tape tr" />
+          </span>
+          <span className="cf-wrap cf1" data-drag>
+            <img src="/photos/cutout1.png" alt="" draggable={false} />
+            <i className="tape tl" />
+          </span>
           <svg className="ec-arrow" viewBox="0 0 24 24" fill="#2b1530" style={{ "--depth": 0.75 } as CSSProperties}><path d="M4 2 L4 19 L8.5 15.5 L11.5 21 L14 19.8 L11 14.5 L17 14 Z" /></svg>
           <div className="ec-note ec-n1" data-drag style={{ "--depth": 1 } as CSSProperties}>this one!! ↴</div>
           <div className="ec-note ec-n2" data-drag style={{ "--depth": 0.9 } as CSSProperties}>iconic.</div>
@@ -339,6 +355,36 @@ export default function About() {
           <div className="ec-word ec-w-pink ec-wo" data-drag style={{ "--depth": 1.1 } as CSSProperties}>professional<br />overthinker</div>
           <div className="ec-word ec-w-teal ec-wc" data-drag style={{ "--depth": 0.8 } as CSSProperties}>camera roll menace</div>
           <div className="ec-word ec-w-green ec-wd" data-drag style={{ "--depth": 0.95 } as CSSProperties}>deadline<br />survivor</div>
+
+          {/* hand-drawn zine scribbles */}
+          <svg className="ec-extra ec-scrib-a" viewBox="0 0 220 90" fill="none" aria-hidden="true">
+            <path d="M14 52 C 30 30, 70 22, 112 26 C 160 30, 196 40, 208 58 C 200 74, 150 82, 100 78 C 60 75, 26 68, 14 52 Z" stroke="#ff4fa3" strokeWidth="3.5" strokeLinecap="round" opacity="0.75" />
+          </svg>
+          <svg className="ec-extra ec-scrib-b" viewBox="0 0 160 30" fill="none" aria-hidden="true">
+            <path d="M6 18 C 30 8, 55 24, 82 14 C 108 6, 132 20, 154 12" stroke="#0e7490" strokeWidth="3.5" strokeLinecap="round" opacity="0.7" />
+          </svg>
+
+          {/* retro ephemera */}
+          <svg className="ec-extra ec-x1" viewBox="0 0 120 48" aria-hidden="true">
+            <rect x="4" y="4" width="112" height="40" rx="4" fill="#fff6df" stroke="#2b1530" strokeWidth="2" />
+            <line x1="30" y1="4" x2="30" y2="44" stroke="#2b1530" strokeWidth="1.5" strokeDasharray="3 3" />
+            <circle cx="17" cy="24" r="6" fill="#fff6df" stroke="#2b1530" strokeWidth="1.5" />
+            <text x="40" y="21" fontFamily="var(--font-plex-mono), monospace" fontSize="10" letterSpacing="2" fill="#2b1530">ADMIT ONE</text>
+            <text x="40" y="36" fontFamily="var(--font-marker), cursive" fontSize="12" fill="#d61f7f">★ lucky you ★</text>
+          </svg>
+          <svg className="ec-extra ec-x2" viewBox="0 0 66 42" aria-hidden="true">
+            <rect x="2" y="4" width="62" height="34" rx="5" fill="#c9a7f5" stroke="#2b1530" strokeWidth="2" />
+            <rect x="8" y="10" width="50" height="12" rx="2" fill="#fffdf4" stroke="#2b1530" strokeWidth="1.2" />
+            <circle cx="20" cy="30" r="6" fill="#2b1530" /><circle cx="46" cy="30" r="6" fill="#2b1530" />
+            <circle cx="20" cy="30" r="2" fill="#c9a7f5" /><circle cx="46" cy="30" r="2" fill="#c9a7f5" />
+            <path d="M10 4 L22 4 M44 4 L56 4" stroke="#2b1530" strokeWidth="2" />
+          </svg>
+          <svg className="ec-extra ec-x3" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" fill="#fdf4f8" stroke="#2b1530" strokeWidth="2" />
+            <circle cx="24" cy="24" r="6" fill="#2b1530" />
+            <path d="M24 6 A 18 18 0 0 1 41 15" stroke="#ff4fa3" strokeWidth="3" fill="none" strokeLinecap="round" />
+          </svg>
+          <span className="ec-extra ec-x4 floaty" style={{ "--r": "-10deg", "--fd": "6s" } as CSSProperties}>{icons.flower}</span>
         </motion.div>
 
         {/* memory roll — polaroid prints from the archives */}
