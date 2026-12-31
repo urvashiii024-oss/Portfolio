@@ -139,14 +139,14 @@ const sunflowerSticker = (
 
 const EMAIL = "urvashiii024@gmail.com";
 
-const twinkles = Array.from({ length: 26 }, (_, i) => ({
+const twinkles = Array.from({ length: 48 }, (_, i) => ({
   left: `${(i * 37 + 11) % 96}%`,
   top: `${(i * 53 + 7) % 90}%`,
   size: 8 + ((i * 13) % 14),
   delay: (i * 0.37) % 3,
   dur: 2.4 + ((i * 7) % 20) / 10,
-  char: ["✦", "✧", "✩", "·"][i % 4],
-  color: ["#ff4fa3", "#6fc3ff", "#c9a7f5", "#a855f7"][i % 4],
+  char: ["✦", "✧", "✩", "·", "✿"][i % 5],
+  color: ["#ff4fa3", "#6fc3ff", "#c9a7f5", "#a855f7", "#ffd23f", "#fff0c8"][i % 6],
 }));
 
 const crosshairs = [
@@ -388,6 +388,13 @@ export default function About() {
           <span className="ec-spark s4 floaty" style={{ right: "8%", top: "38%", "--r": "10deg", "--fd": "5.8s", "--depth": 1 } as CSSProperties}>✧</span>
           <span className="ec-spark floaty" style={{ left: "34%", bottom: "4%", "--r": "6deg", "--fd": "6s", "--depth": 0.7 } as CSSProperties}>✦</span>
           <span className="ec-spark s3 floaty" style={{ left: "2%", top: "55%", "--r": "-14deg", "--fd": "5.2s", "--depth": 0.85 } as CSSProperties}>✧</span>
+          <span className="ec-spark s2 floaty" style={{ left: "34%", top: "9%", "--r": "8deg", "--fd": "5.4s", "--depth": 0.7 } as CSSProperties}>✦</span>
+          <span className="ec-spark s4 floaty" style={{ left: "35.5%", top: "19%", "--r": "-12deg", "--fd": "6.2s", "--depth": 0.8 } as CSSProperties}>✧</span>
+          <span className="ec-spark floaty" style={{ left: "62%", top: "14%", "--r": "10deg", "--fd": "5s", "--depth": 0.6 } as CSSProperties}>✦</span>
+          <span className="ec-spark s3 floaty" style={{ left: "66%", top: "67%", "--r": "-9deg", "--fd": "6.8s", "--depth": 0.9 } as CSSProperties}>✧</span>
+          <span className="ec-spark s4 floaty" style={{ left: "68%", top: "76%", "--r": "12deg", "--fd": "5.6s", "--depth": 0.7 } as CSSProperties}>✦</span>
+          <span className="ec-spark s2 floaty" style={{ left: "55%", top: "85%", "--r": "-7deg", "--fd": "6.4s", "--depth": 0.8 } as CSSProperties}>✧</span>
+          <span className="ec-spark floaty" style={{ left: "30%", top: "91%", "--r": "9deg", "--fd": "5.9s", "--depth": 0.6 } as CSSProperties}>✦</span>
 
           {/* hero formal portrait — big taped print at centre stage */}
           <span className="cf-wrap cf-hero" onClick={playSparkle}>
@@ -462,6 +469,7 @@ export default function About() {
           <span className="ec-extra ec-sun">{sunflowerSticker}</span>
           <span className="ec-extra ec-star1">{starSticker}</span>
           <span className="ec-extra ec-star2">{starSticker}</span>
+          <span className="ec-extra ec-star3">{starSticker}</span>
 
           {/* y2k digicam doodles tucked into the seams */}
           <svg className="ec-extra ec-d1" viewBox="0 0 40 40" fill="none" aria-hidden="true">

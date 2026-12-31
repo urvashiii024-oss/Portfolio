@@ -107,6 +107,14 @@ body {
 }
 .floaty { animation: floaty var(--fd, 6s) ease-in-out infinite; }
 
+@keyframes graffiti-shine {
+  to { background-position: 100% 0; }
+}
+@keyframes photo-glint {
+  0%, 55% { transform: translateX(-135%); }
+  82%, 100% { transform: translateX(135%); }
+}
+
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -168,7 +176,7 @@ body {
 .casefile .case-tag { border-color: color-mix(in srgb, var(--acc) 45%, transparent); color: var(--acc); }
 
 @media (prefers-reduced-motion: reduce) {
-  .floaty, .marquee-track, .spin-slow, .pulse-dot { animation: none !important; }
+  .floaty, .marquee-track, .spin-slow, .pulse-dot, .ec-graffiti, .cf-wrap::after, .mem-ph::after { animation: none !important; }
 }
 
 /* ---------- about page — transparent cutout collage ---------- */
@@ -238,6 +246,25 @@ body {
 }
 .cf-wrap > img { display: block; height: 100%; width: auto; }
 
+/* golden shine sweep across every photo — subtle celebrity flash, staggered per print */
+.cf-wrap::after {
+  content: ""; position: absolute; inset: -12%; z-index: 4;
+  background: linear-gradient(115deg, transparent 44%, rgba(255,240,190,.55) 50%, transparent 56%);
+  transform: translateX(-135%);
+  animation: photo-glint 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.cf-hero::after { animation-delay: 0.7s; }
+.cf1::after { animation-delay: 1.3s; }
+.cf2::after { animation-delay: 2.1s; }
+.cf3::after { animation-delay: 2.9s; }
+.cf4::after { animation-delay: 3.7s; }
+.mem-ph::after { animation-delay: 1.8s; }
+.mem-ph:nth-child(2)::after { animation-delay: 2.6s; }
+.mem-ph:nth-child(3)::after { animation-delay: 3.4s; }
+.mem-ph:nth-child(4)::after { animation-delay: 4.2s; }
+.mem-ph:nth-child(n+5)::after { animation-delay: 5s; }
+
 /* structured photo grid — left/right columns of cutouts, hero dead centre */
 .cf-grid {
   position: relative; z-index: 2;
@@ -303,10 +330,15 @@ body {
   position: relative; z-index: 2;
   display: block; text-align: center;
   font-family: var(--font-marker), cursive;
-  font-size: clamp(58px, 7.5vw, 100px); color: #ff4fa3;
+  font-size: clamp(58px, 7.5vw, 100px);
+  background: linear-gradient(100deg, #ff4fa3 0%, #ffd23f 25%, #ff4fa3 50%, #ffd23f 75%, #ff4fa3 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
   text-shadow: 5px 5px 0 #c9a7f5, 10px 10px 0 rgba(43,21,48,.9);
   white-space: nowrap; user-select: none;
   transform: rotate(-6deg); margin: 0 auto 20px;
+  animation: graffiti-shine 4.5s linear infinite;
 }
 /* zine ephemera layer — only the corner accents remain */
 .ec-extra { position: absolute; z-index: 3; pointer-events: none; }
@@ -387,9 +419,10 @@ body {
 .ec-st3 { left: auto; right: 3%; top: 50%; transform: rotate(-2deg); background: #d2f5e3; font-size: 12px; }
 .ec-st4 { left: 3%; bottom: 20%; transform: rotate(-3deg); background: #fff0bf; font-size: 11.5px; max-width: 34%; white-space: normal; text-align: center; line-height: 1.2; }
 .ec-sun { width: 58px; height: 58px; right: 24%; bottom: 19%; transform: rotate(-8deg); filter: drop-shadow(0 0 6px rgba(255,210,63,.5)); }
-.ec-sun svg, .ec-star1 svg, .ec-star2 svg { width: 100%; height: auto; display: block; }
+.ec-sun svg, .ec-star1 svg, .ec-star2 svg, .ec-star3 svg { width: 100%; height: auto; display: block; }
 .ec-star1 { width: 34px; height: 34px; left: 23%; top: 15%; transform: rotate(12deg); }
 .ec-star2 { width: 30px; height: 30px; right: 33%; bottom: 16%; transform: rotate(-14deg); }
+.ec-star3 { width: 26px; height: 26px; left: 57.5%; top: 4.5%; transform: rotate(18deg); filter: drop-shadow(0 0 8px rgba(255,210,63,.7)); }
 .ec-arrow { position: absolute; top: 24%; left: 27%; width: 44px; height: 44px; z-index: 5; transform: rotate(-15deg); }
 .ec-scrib {
   position: absolute; bottom: 2%; right: 30%; z-index: 4;
