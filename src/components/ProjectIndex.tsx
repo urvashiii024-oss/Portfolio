@@ -17,18 +17,15 @@ const GLYPHS = "!<>-_/[]{}=+*^?#·—";
 function Thumb({ project, className }: { project: Project; className?: string }) {
   return (
     <span
-      className={`relative block overflow-hidden rounded-lg border border-line ${className ?? ""}`}
+      className={`pointer-events-none relative block overflow-hidden rounded-lg border border-line ${className ?? ""}`}
     >
-      <ProjectArt project={project} className="pointer-events-none absolute inset-0 h-full w-full" />
+      <ProjectArt project={project} className="absolute inset-0 h-full w-full" />
       {project.file ? (
-        <iframe
-          src={`${project.file}#toolbar=0&navpanes=0&view=Fit`}
-          title=""
+        <img
+          src={project.file.replace("/files/", "/files/thumbs/").replace(/\.pdf$/, ".png")}
+          alt=""
           loading="lazy"
-          tabIndex={-1}
-          aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 h-[200%] w-[200%] origin-top-left border-0 bg-white"
-          style={{ transform: "scale(0.5)" }}
+          className="absolute inset-0 h-full w-full bg-white object-contain"
         />
       ) : project.videos?.[0] ? (
         <video
