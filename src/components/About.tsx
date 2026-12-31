@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import type { CSSProperties, ReactNode } from "react";
+import { projects } from "@/lib/projects";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -380,6 +381,58 @@ export default function About() {
             ))}
           </div>
 
+        </div>
+      </section>
+
+      {/* credentials — moved here from the work index */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-[1600px] px-5 py-20 md:px-[6%] md:py-28">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease }}
+            className="mb-4 font-mono text-[11px] tracking-[0.28em] uppercase text-muted"
+          >
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-lilac align-middle" />
+            04 — The paperwork
+          </motion.p>
+          <motion.h2
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.08, ease }}
+            className="mb-12 max-w-3xl font-display text-4xl leading-[1.05] tracking-[-0.01em] md:text-6xl"
+          >
+            certificates &amp; <span className="italic text-bubble">coursework</span>
+          </motion.h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {projects.find((p) => p.id === "certificates")?.links?.map((l, i) => (
+              <motion.a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: i * 0.07, ease }}
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-card px-6 py-5 transition-transform duration-300 hover:-translate-y-1"
+              >
+                <span className="min-w-0">
+                  <span className="block font-mono text-[9px] tracking-[0.24em] uppercase text-bubble">
+                    credential ✦
+                  </span>
+                  <span className="mt-1 block truncate font-display text-xl italic">
+                    {l.label}
+                  </span>
+                </span>
+                <span className="shrink-0 font-mono text-lg text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-fg">
+                  ↗
+                </span>
+              </motion.a>
+            ))}
+          </div>
         </div>
       </section>
 

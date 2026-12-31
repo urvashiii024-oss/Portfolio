@@ -21,7 +21,7 @@ function Thumb({ project, className }: { project: Project; className?: string })
     >
       <ProjectArt project={project} className="absolute inset-0 h-full w-full" />
       {project.file ? (
-        <span className="absolute inset-0 flex items-center justify-center bg-[#ece7e0] p-2 dark:bg-[#221d24]">
+        <span className="absolute inset-0 flex items-center justify-center bg-white/5 p-2">
           <img
             src={project.file.replace("/files/", "/files/thumbs/").replace(/\.pdf$/, ".png")}
             alt=""

@@ -142,7 +142,7 @@ export default function GlassHero() {
               custom={4}
               className="block italic font-medium text-muted"
             >
-              periodt.
+              period.
             </motion.span>
           </span>
         </h1>
@@ -155,8 +155,8 @@ export default function GlassHero() {
           className="mt-8 max-w-md text-[15px] leading-relaxed text-muted"
         >
           Press releases, photo stories &amp; written words with a pulse —
-          shot, pitched and published with intent. Currently chasing media
-          production. Based in Ahmedabad, sending good vibes globally.
+          shot, pitched and published with intent. Media production, PR &amp;
+          visual storytelling — based in Ahmedabad, open to opportunities everywhere.
         </motion.p>
 
         <motion.div

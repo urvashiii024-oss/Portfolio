@@ -151,7 +151,7 @@ export default function CaseFile({
                     aria-label={`Open ${project.title} full file`}
                     className="block"
                   >
-                    <span className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-line bg-[#ece7e0] p-3 dark:bg-[#221d24] md:aspect-auto md:h-[62vh] md:p-4">
+                    <span className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-line bg-white/5 p-3 md:aspect-auto md:h-[62vh] md:p-4">
                       <img
                         src={project.file.replace("/files/", "/files/thumbs/").replace(/\.pdf$/, ".png")}
                         alt={`${project.title} preview`}

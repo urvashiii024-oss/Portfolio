@@ -41,13 +41,6 @@ export const categories: Category[] = [
     accentSoft: "rgba(168,85,247,0.12)",
   },
   {
-    id: "brand",
-    title: "Brand & Product",
-    blurb: "identities & objects — the stuff people actually keep",
-    accent: "#fbbf24",
-    accentSoft: "rgba(251,191,36,0.14)",
-  },
-  {
     id: "communications",
     title: "Communications",
     blurb: "words that travel — airwaves & press rooms",
@@ -55,25 +48,11 @@ export const categories: Category[] = [
     accentSoft: "rgba(251,146,60,0.13)",
   },
   {
-    id: "writing",
-    title: "Writing",
-    blurb: "scripts & stories — the words before the frames",
-    accent: "#818cf8",
-    accentSoft: "rgba(129,140,248,0.14)",
-  },
-  {
     id: "screen",
     title: "Screen & Motion",
     blurb: "scripts to final cut — words and frames in motion",
     accent: "#5eead4",
     accentSoft: "rgba(94,234,212,0.13)",
-  },
-  {
-    id: "academic",
-    title: "Academic Achievement",
-    blurb: "the paperwork that says you did the thing",
-    accent: "#a3e635",
-    accentSoft: "rgba(163,230,53,0.14)",
   },
 ];
 
@@ -124,7 +103,7 @@ export const projects: Project[] = [
   },
   {
     id: "editorial-story",
-    index: "06",
+    index: "07",
     title: "Editorial Story",
     year: "2025",
     field: "Photography & Editorial",
@@ -138,7 +117,7 @@ export const projects: Project[] = [
   },
   {
     id: "feature-story",
-    index: "07",
+    index: "08",
     title: "Feature Story",
     year: "2024",
     field: "Longform",
@@ -152,7 +131,7 @@ export const projects: Project[] = [
   },
   {
     id: "interview-story",
-    index: "08",
+    index: "09",
     title: "Interview Story",
     year: "2024",
     field: "Q&A Editorial",
@@ -180,11 +159,11 @@ export const projects: Project[] = [
   },
   {
     id: "product",
-    index: "09",
+    index: "05",
     title: "Product",
     year: "2025",
     field: "Product Photography",
-    category: "brand",
+    category: "photography",
     tags: ["Product Photography", "Packaging", "Print"],
     desc: "Identity and packaging system for a small-batch apothecary label — built on one idea: the bottle is the poster. A single wax seal, a hand-set wordmark, and a label grid strict enough to survive a printer.",
     palette: ["#c9a7f5", "#2b1530", "#ffffff"],
@@ -194,7 +173,7 @@ export const projects: Project[] = [
   },
   {
     id: "moodboard",
-    index: "05",
+    index: "06",
     title: "Moodboard",
     year: "2024",
     field: "Moodboard Photography",
@@ -243,7 +222,7 @@ export const projects: Project[] = [
     title: "Screenplay",
     year: "2025",
     field: "Writing & Format",
-    category: "writing",
+    category: "screen",
     tags: ["Screenwriting", "Story", "Format"],
     desc: "A short written in proper screenplay format — sluglines, beats and a third-act turn that survives being read aloud. Proof that the stories start on the page before they ever reach a lens.",
     palette: ["#818cf8", "#2b1530", "#fdf4f8"],
